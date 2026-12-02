@@ -329,7 +329,7 @@ a { color: inherit; }
   color: var(--wine);
 }
 
-/* Chờ JSON khách (tối đa 1.2s) để không nháy chữ */
+/* Chờ JSON khách (tối đa 2.5s) để không nháy chữ */
 .is-personalizing [data-personal] { visibility: hidden; }
 
 /* ---------- 3. Thông tin (bảng slate) ---------- */

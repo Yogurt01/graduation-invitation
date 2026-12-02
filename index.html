@@ -28,14 +28,16 @@
   <link rel="preload" href="assets/fonts/be-vietnam-pro-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
   <script>
-    /* Ẩn phần chữ cá nhân hóa tối đa 1.2s khi có ?id= hợp lệ, để không nháy từ bản chung sang bản riêng */
+    /* Ẩn phần chữ cá nhân hóa tối đa 2.5s (khối này nằm dưới màn hình đầu) khi có ?id= hợp lệ, để không nháy từ bản chung sang bản riêng */
     (function () {
       var d = document.documentElement;
       try {
         var id = new URLSearchParams(location.search).get("id");
         if (id && /^[a-z0-9-]{3,40}$/.test(id)) {
           d.classList.add("is-personalizing");
-          setTimeout(function () { d.classList.remove("is-personalizing"); }, 1200);
+          setTimeout(function () { d.classList.remove("is-personalizing"); }, 2500);
+          /* Gửi request ngay, song song với CSS/font; js/main.js dùng lại kết quả */
+          if (window.fetch) window.__guestReq = fetch("guests/" + id + ".json", { cache: "no-cache", credentials: "omit" });
         }
       } catch (e) {}
     })();

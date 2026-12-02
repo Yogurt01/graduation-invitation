@@ -101,7 +101,7 @@ Khoảng cách: thang 8px. Lề ngang mobile 24px (+ `env(safe-area-inset-*)`).
 - Lời nhắn riêng (nếu có): italic 19px `--muted`, cách lời chào 12px. Không ngoặc kép, không viền trái.
 - Thân thư theo nhóm (brief), 17px, đoạn thứ nhất là câu ngắn đứng riêng.
 - Ký tên: italic 24px theo nhóm ("Em, Nguyễn Hữu Bến" / "Bến"…).
-- Khi URL có `?id=` hợp lệ: khối này `visibility:hidden` tối đa 1.2s chờ JSON (tránh nháy chữ), hết giờ/lỗi thì hiện bản chung.
+- Khi URL có `?id=` hợp lệ: khối này `visibility:hidden` tối đa 2.5s chờ JSON (request gửi ngay trong `<head>`), hết giờ/lỗi thì hiện bản chung.
 
 **3. Thông tin sự kiện** (`--paper-2`, kiểu "bảng slate" — hàng nhãn/giá trị, ngăn bằng `--rule`)
 | Nhãn (13px HOA `--muted`) | Giá trị |

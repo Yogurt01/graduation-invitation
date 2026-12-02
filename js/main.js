@@ -101,8 +101,10 @@
     var done = function () { doc.classList.remove("is-personalizing"); };
     if (!id || !ID_RE.test(id)) { done(); return; }
 
-    fetch("guests/" + id + ".json", { cache: "no-cache", credentials: "omit" })
-      .then(function (r) { return r.ok ? r.json() : null; })
+    var req = window.__guestReq || fetch("guests/" + id + ".json", { cache: "no-cache", credentials: "omit" });
+    window.__guestReq = null;
+    Promise.resolve(req)
+      .then(function (r) { return r && r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || typeof d !== "object") return;
         var guest = {
