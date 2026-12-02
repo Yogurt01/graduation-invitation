@@ -1,0 +1,27 @@
+# Thư mời Lễ tốt nghiệp
+
+Site tĩnh (HTML/CSS/JS thuần) cho GitHub Pages. Script trong `scripts/` chỉ là công cụ, cần `python3` + Pillow.
+
+## Thêm / thay ảnh
+Thả ảnh (JPG/PNG/WebP) vào `assets/photos-src/` (thư mục này không lên git). Ảnh tên bắt đầu bằng `hero` sẽ làm ảnh nền; không có thì lấy ảnh đầu tiên theo tên. Rồi chạy:
+```
+python3 scripts/optimize_images.py
+```
+Muốn đổi chỗ cắt ảnh: sửa `focus` (dọc, %) / `focusX` (ngang, %) trong `assets/photos/photos.json` rồi chạy lại lệnh trên. Nhạc nền: thả 1 file `.m4a`/`.mp3` (< 1.5 MB) vào `assets/audio/` rồi chạy lại lệnh trên.
+
+## Thêm khách và sinh link
+```
+cp guests.sample.csv guests.csv        # lần đầu; guests.csv không lên git
+python3 scripts/make_links.py --prune  # sinh guests/<id>.json + links.csv, xóa file khách mẫu
+```
+Cột: `name, group (thayco|giadinh|banbe), greeting, note (≤ 40 chữ), id (để trống), lang (vi|en), self`. Cột khác (phone, email…) bị bỏ qua. Chạy lại bao nhiêu lần cũng được, id đã có không đổi. Link gửi khách nằm trong `links.csv`.
+
+## Deploy
+Sửa `BASE_URL` trong `scripts/config.py` thành `https://<user>.github.io/<repo>/`, chạy lại `make_links.py`, rồi:
+```
+git add -A && git commit -m "Cập nhật thư mời" && git push
+```
+GitHub → Settings → Pages → Deploy from a branch → `main` / `(root)`.
+
+## Kiểm tra
+`python3 scripts/check_contrast.py` — tương phản chữ trên ảnh hero (kể cả trường hợp ảnh trắng tuyệt đối).
