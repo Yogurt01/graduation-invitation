@@ -6,7 +6,7 @@ Dùng:
     python3 scripts/make_links.py --csv guests.sample.csv
     python3 scripts/make_links.py --prune         # xóa guests/*.json không còn trong CSV (vd. khách mẫu)
 
-Cột đọc: name, group, greeting, note, id, lang, self. Mọi cột khác (phone, email...) bị bỏ qua
+Cột đọc: name, group, greeting, note, id, lang, self, you. Mọi cột khác (phone, email...) bị bỏ qua
 và KHÔNG bao giờ được ghi vào guests/<id>.json.
 - id đã có thì giữ nguyên (link đã gửi không hỏng); id mới được ghi ngược vào CSV.
 - greeting để trống -> lấy mặc định theo nhóm (scripts/config.py).
@@ -30,7 +30,7 @@ ID_RE = re.compile(r"^[a-z0-9-]{3,40}$")
 ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789"  # bỏ 0/o/1/l
 PHONE_RE = re.compile(r"(?:\+?84|0)[\s.-]?\d(?:[\s.-]?\d){7,9}")
 EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
-FIELDS = ["name", "group", "greeting", "note", "id", "lang", "self"]
+FIELDS = ["name", "group", "greeting", "note", "id", "lang", "self", "you"]
 
 
 def slug(text):
@@ -141,6 +141,13 @@ def main():
         if note:
             data["note"] = note
         data["self"] = r.get("self", "") or g["self"]
+        # Danh xưng người nhận (nhóm thầy cô): cột you, hoặc tự suy từ "thầy …"/"cô …" ở tên/lời chào
+        you = r.get("you", "")
+        if not you and group == "thayco":
+            m = re.search(r"\b(thầy|cô)\b", f"{name} {greeting}", re.I)
+            you = m.group(1).lower() if m else ""
+        if you:
+            data["you"] = you
         data["signature"] = g["signature"]
         data["lang"] = lang
 

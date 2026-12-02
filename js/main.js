@@ -11,15 +11,16 @@
    * ------------------------------------------------------------------ */
   var ID_RE = /^[a-z0-9-]{3,40}$/;
 
-  // Thân thư theo nhóm (docs/brief.md). {self} / {Self} = đại từ tự xưng.
+  // Thân thư theo nhóm (docs/brief.md). {self}/{Self} = đại từ tự xưng; {you}/{You} = danh xưng người nhận.
   var COPY = {
     "default": {
       self: "mình",
+      you: "",
       greeting: "Thân mời bạn",
       signature: "Nguyễn Hữu Bến",
       body: [
         "{Self} tốt nghiệp rồi.",
-        "Chiều Chủ nhật này, {self} muốn được gặp những người đã đi cùng {self} suốt mấy năm qua. Ghé trường một lúc, chụp với {self} vài tấm ảnh, vậy là đủ vui."
+        "Chiều Chủ nhật này, {self} muốn được gặp những người đã đi cùng {self} suốt mấy năm qua. Ghé trường một lúc, chụp với {self} vài tấm ảnh, vậy là đủ\u00a0vui."
       ],
       arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh I.",
       closing: "Đến được hay không, nhắn {self} một tiếng là được."
@@ -27,13 +28,14 @@
     banbe: { signature: "Bến" },
     thayco: {
       self: "em",
+      you: "thầy cô",
       signature: "Em, Nguyễn Hữu Bến",
       body: [
         "{Self} đã hoàn thành chương trình cử nhân.",
-        "Chiều Chủ nhật này, {self} rất mong được gặp thầy cô ở trường, để nói lời cảm ơn trực tiếp và chụp cùng nhau vài tấm ảnh."
+        "Chiều Chủ nhật này, {self} rất mong được gặp {you} ở trường, để nói lời cảm ơn trực tiếp và chụp cùng nhau vài tấm ảnh."
       ],
-      arrive: "Khi đến trường, xin gọi cho {self}, {self} sẽ ra đón ở sảnh I.",
-      closing: "Đến được hay không, nhắn {self} một tiếng là được ạ."
+      arrive: "{You} đến trường thì gọi {self}, {self} ra đón ở sảnh I ạ.",
+      closing: "{You} có đến được không, nhắn {self} một tiếng ạ."
     },
     giadinh: {
       self: "con",
@@ -59,9 +61,11 @@
     return v.length > max ? v.slice(0, max) : v;
   }
 
-  function fill(tpl, self) {
-    var Self = self.charAt(0).toUpperCase() + self.slice(1);
-    return tpl.replace(/\{self\}/g, self).replace(/\{Self\}/g, Self);
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
+  function fill(tpl, self, you) {
+    return tpl.replace(/\{self\}/g, self).replace(/\{Self\}/g, cap(self))
+              .replace(/\{you\}/g, you).replace(/\{You\}/g, cap(you));
   }
 
   function setText(field, text) {
@@ -73,6 +77,7 @@
   function render(guest) {
     var c = pick(guest.group);
     var self = guest.self || c.self;
+    var you = guest.you || c.you;
 
     var greeting = guest.greeting || c.greeting;
     if (!/[,.:!?…]$/.test(greeting)) greeting += ",";
@@ -86,13 +91,13 @@
       body.textContent = "";
       c.body.forEach(function (line) {
         var p = document.createElement("p");
-        p.textContent = fill(line, self);
+        p.textContent = fill(line, self, you);
         body.appendChild(p);
       });
     }
     setText("signature", guest.signature || c.signature);
-    setText("arrive", fill(c.arrive, self));
-    setText("closing", fill(c.closing, self));
+    setText("arrive", fill(c.arrive, self, you));
+    setText("closing", fill(c.closing, self, you));
   }
 
   function personalize() {
@@ -113,6 +118,7 @@
           greeting: str(d.greeting, 120),
           note: str(d.note, 400),
           self: str(d.self, 12),
+          you: str(d.you, 20),
           signature: str(d.signature, 80),
           lang: d.lang === "en" ? "en" : "vi"
         };

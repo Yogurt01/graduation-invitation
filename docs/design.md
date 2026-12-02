@@ -12,6 +12,8 @@ Tránh "mùi template": căn trái (không căn giữa mọi thứ), không emoj
 4. Nút vang trên nền tối: thêm viền 1px `#C96B78`.
 5. `optimize_images.py` in tổng dung lượng dải phim và cảnh báo khi vượt ngân sách.
 
+Sau vòng design-critic 1: Cormorant subset lại giữ `lnum`/`tnum`, `body { font-variant-numeric: lining-nums }` (số kiểu cũ làm "16:00" đọc thành "i6:oo"); nền `body` màu mực, khối giấy tự mang nền; thư ≥768px rộng 40ch; nhóm thầy cô dùng danh xưng `you` ("thầy"/"cô", mặc định "thầy cô").
+
 Phát sinh khi dựng: biến thể khung 1-ảnh dùng `transform-origin` (ảnh 3:2 trong khung 3:2 không dư chỗ cho `object-position`); rail lỗ phim vẽ theo từng khung (10 lỗ/khung) để lặp liền mạch; vùng nhãn trên cùng của hero là 0–12% (chừa safe-area iPhone).
 
 ---

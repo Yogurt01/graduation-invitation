@@ -29,7 +29,8 @@ Kết quả phỏng vấn Bước 1 (03/12/2026). Mục cuối liệt kê giả 
 
 - Cột `greeting` trong CSV ghi đè lời chào; cột tùy chọn `self` ghi đè đại từ (vd. "cháu" trong nhóm gia đình).
 - Cột `note`: lời nhắn riêng, tùy chọn, tối đa 40 chữ (make_links.py cảnh báo nếu vượt), hiện chữ nghiêng nhỏ dưới lời chào, không icon, không ngoặc kép.
-- `guests/<id>.json`: `{name, greeting, note?, self, signature, lang}`. Không chứa điện thoại/email.
+- `guests/<id>.json`: `{name, group, greeting, note?, self, you?, signature, lang}`. Không chứa điện thoại/email.
+- Cột tùy chọn `you`: danh xưng người nhận nhóm thầy cô ("thầy"/"cô"); để trống thì make_links.py tự suy từ tên/lời chào, không suy được thì "thầy cô".
 
 ## Lời mời chính (đã duyệt)
 **banbe / thư mời chung** (mình):
@@ -38,7 +39,9 @@ Kết quả phỏng vấn Bước 1 (03/12/2026). Mục cuối liệt kê giả 
 
 **thayco** (em):
 > Em đã hoàn thành chương trình cử nhân.
-> Chiều Chủ nhật này, em rất mong được gặp thầy cô ở trường, để nói lời cảm ơn trực tiếp và chụp cùng nhau vài tấm ảnh.
+> Chiều Chủ nhật này, em rất mong được gặp {you} ở trường, để nói lời cảm ơn trực tiếp và chụp cùng nhau vài tấm ảnh.
+
+Khi đến / cuối thư (thayco, sửa sau design-critic): "{You} đến trường thì gọi em, em ra đón ở sảnh I ạ." · "{You} có đến được không, nhắn em một tiếng ạ."
 
 **giadinh** (con/cháu):
 > {Self} tốt nghiệp rồi.

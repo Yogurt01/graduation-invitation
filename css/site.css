@@ -81,7 +81,8 @@ body {
   margin: 0;
   font: 400 17px/1.65 var(--sans);
   color: var(--text);
-  background: var(--paper);
+  background: var(--ink); /* khe subpixel ở đáy trang (nếu có) cũng là màu mực */
+  font-variant-numeric: lining-nums; /* Cormorant mặc định số kiểu cũ: "16:00" đọc thành "i6:oo" */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -308,7 +309,7 @@ a { color: inherit; }
 }
 
 /* ---------- 2. Lời mời ---------- */
-.letter { padding: 72px 0 64px; }
+.letter { padding: 72px 0 64px; background: var(--paper); }
 .letter__greeting {
   font: italic 500 30px/1.3 var(--serif);
   color: var(--text);
@@ -323,6 +324,9 @@ a { color: inherit; }
 .letter__body { margin-top: 28px; max-width: 34ch; }
 .letter__body p + p { margin-top: 14px; }
 .letter__body p { text-wrap: pretty; }
+@media (min-width: 768px) {
+  .letter__note, .letter__body { max-width: 40ch; }
+}
 .letter__sign {
   margin-top: 32px;
   font: italic 500 30px/1.3 var(--serif);
@@ -346,6 +350,7 @@ a { color: inherit; }
 .slate dd p + p { margin-top: 2px; }
 .slate__big {
   font: 600 32px/1.22 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--text);
 }
 .slate__big--wine { color: var(--wine); }
@@ -441,7 +446,7 @@ a { color: inherit; }
 }
 
 /* ---------- 5. Đường đến ---------- */
-.route { padding: 64px 0; }
+.route { padding: 64px 0; background: var(--paper); }
 .route__addr { margin-top: 16px; font-size: 17px; }
 .route__addr strong { font-weight: 500; }
 .route__status { min-height: 28px; margin-top: 8px; font-size: 16px; color: var(--muted); }
