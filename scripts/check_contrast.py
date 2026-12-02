@@ -25,12 +25,12 @@ FILTER = {"contrast": 1.08, "brightness": 0.88}
 OVERLAY_RGB = (12, 11, 10)  # --ink
 # Mỗi vùng chữ: (tên, vùng theo tỉ lệ khung hero [y0, y1], alpha lớp phủ NHỎ NHẤT trong vùng, màu chữ, cỡ lớn?)
 ZONES = [
-    # Gradient lớp phủ hero (css): 0% .60 · 10% .60 · 30% .15 · 45% .15 · 55% .62 · 65% .72 · 80% .80 · 92% .86 · 100% .90
-    ("Nhãn trên cùng (13px caps)", (0.00, 0.10), 0.60, "#F2EDE3", False),
-    ("Tên dịp (14px caps)", (0.55, 0.65), 0.62, "#F2EDE3", False),
+    # Gradient lớp phủ hero (css/site.css .hero__shade): 0% .60 · 12% .60 · 32% .15 · 45% .15 · 55% .62 · 65% .72 · 80% .80 · 92% .86 · 100% .90
+    ("Nhãn trên cùng (16px caps)", (0.00, 0.12), 0.60, "#F2EDE3", False),
+    ("Tên dịp (16px caps)", (0.55, 0.65), 0.62, "#F2EDE3", False),
     ("Tên người mời (44-64px)", (0.62, 0.80), 0.69, "#F2EDE3", True),
-    ("Dòng phụ (15px)", (0.80, 0.92), 0.80, "#D9D3C7", False),
-    ("Gợi ý cuộn (13px)", (0.92, 1.00), 0.86, "#B8B2A6", False),
+    ("Dòng phụ (16px)", (0.80, 0.92), 0.80, "#D9D3C7", False),
+    ("Gợi ý cuộn (16px)", (0.92, 1.00), 0.86, "#B8B2A6", False),
 ]
 P = 95
 # Cặp màu chữ/nền cố định của bảng màu: (tên, chữ, nền, cỡ lớn?)

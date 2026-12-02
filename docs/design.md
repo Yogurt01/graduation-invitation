@@ -5,6 +5,15 @@
 
 Tránh "mùi template": căn trái (không căn giữa mọi thứ), không emoji, không icon trang trí, không card đổ bóng bo tròn, không gradient màu. Biểu tượng duy nhất: mũi tên `↗` cho link mở app/tab mới.
 
+## Điều chỉnh khi duyệt (03/12) — ưu tiên hơn phần dưới nếu khác
+1. Bản đồ: không iframe. Địa chỉ đầy đủ dạng chữ + nút "Sao chép địa chỉ". Bản đồ bấm-mới-tải: P2.
+2. Font: **4 file woff2** (latin + tiếng Việt gộp, subset bằng fonttools từ TTF đầy đủ): Cormorant 600, Cormorant 500 italic, Be Vietnam Pro 400, 500 — tổng 80 KB. Chỉ preload 2 file dùng ở hero (Cormorant 600, Be Vietnam Pro 500 — 40 KB). **Cormorant chỉ dùng từ 28px**, trên nền tối độ đậm ≥ 500. **Mọi chữ nhỏ dùng Be Vietnam Pro ≥ 16px** (lời nhắn riêng chuyển sang Be Vietnam Pro 17px, không nghiêng).
+3. Dải phim: dừng animation khi ra khỏi viewport hoặc tab ẩn; `will-change` chỉ bật khi đang chạy. Tối đa 14 ảnh mỗi hàng, ảnh khung ≤ 20 KB. `photos.json` có `focus` (object-position dọc, mặc định 30%) và `focusX` (ngang, mặc định 50%). **Khung 180×120** (≥768px: 240×160), tốc độ tỉ lệ theo: **29 / 22 px/s** (≥768px: 38 / 29 px/s).
+4. Nút vang trên nền tối: thêm viền 1px `#C96B78`.
+5. `optimize_images.py` in tổng dung lượng dải phim và cảnh báo khi vượt ngân sách.
+
+Phát sinh khi dựng: biến thể khung 1-ảnh dùng `transform-origin` (ảnh 3:2 trong khung 3:2 không dư chỗ cho `object-position`); rail lỗ phim vẽ theo từng khung (10 lỗ/khung) để lặp liền mạch; vùng nhãn trên cùng của hero là 0–12% (chừa safe-area iPhone).
+
 ---
 
 ## 1. Bảng màu
