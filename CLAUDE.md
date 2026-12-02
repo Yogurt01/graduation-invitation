@@ -16,4 +16,5 @@ Script Python/Node trong `scripts/` chỉ là công cụ, không phải build st
 - **Làm tuần tự**. Không viết code site trước khi người dùng duyệt `docs/design.md` (Bước 2).
 - Ảnh luôn phải chạy đúng với số ảnh >= 1.
 - Không đưa số điện thoại, email, link Zalo vào repo. `guests.csv`, `links.csv`, `assets/photos-src/` nằm trong `.gitignore`.
+- Ngôn ngữ: tiếng Việt mặc định. `guests.csv` và `guests/<id>.json` có trường `lang` (`vi`|`en`, mặc định `vi`). Làm bản Việt chạy được trước. Bản Anh chỉ làm sau khi người dùng duyệt bản Việt, và chỉ gồm lời chào, thông tin sự kiện và các nút.
 - Hạn chót cứng 06/12/2026: ưu tiên bản chạy được trước, trang trí sau.
