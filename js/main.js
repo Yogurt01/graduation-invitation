@@ -22,8 +22,8 @@
         "{Self} tốt nghiệp rồi.",
         "Chiều Chủ nhật này, {self} muốn được gặp những người đã đi cùng {self} suốt mấy năm qua. Ghé trường một lúc, chụp với {self} vài tấm ảnh, vậy là đủ\u00a0vui."
       ],
-      arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh I.",
-      closing: "Đến được hay không, nhắn {self} một tiếng là được."
+      arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh\u00a0I.",
+      closing: "Đến được hay không, nhắn {self} một tiếng là\u00a0được."
     },
     banbe: { signature: "Bến" },
     thayco: {
@@ -34,8 +34,8 @@
         "{Self} đã hoàn thành chương trình cử nhân.",
         "Chiều Chủ nhật này, {self} rất mong được gặp {you} ở trường, để nói lời cảm ơn trực tiếp và chụp cùng nhau vài tấm ảnh."
       ],
-      arrive: "{You} đến trường thì gọi {self}, {self} ra đón ở sảnh I ạ.",
-      closing: "{You} có đến được không, nhắn {self} một tiếng ạ."
+      arrive: "{You} đến trường thì gọi {self}, {self} ra đón ở\u00a0sảnh\u00a0I\u00a0ạ.",
+      closing: "{You} có đến được không, nhắn {self} một\u00a0tiếng\u00a0ạ."
     },
     giadinh: {
       self: "con",
@@ -43,7 +43,7 @@
         "{Self} tốt nghiệp rồi.",
         "Chiều Chủ nhật này, {self} mong được đón người nhà ở trường, cùng chụp vài tấm ảnh kỷ niệm."
       ],
-      arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh I."
+      arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh\u00a0I."
     }
   };
 
