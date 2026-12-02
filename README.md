@@ -11,7 +11,7 @@ Muốn đổi chỗ cắt ảnh: sửa `focus` (dọc, %) / `focusX` (ngang, %) 
 
 ## Thêm khách và sinh link
 ```
-cp guests.sample.csv guests.csv        # lần đầu; guests.csv không lên git
+cp guests.sample.csv guests.csv        # lần đầu: xóa 5 dòng mẫu, điền khách thật (guests.csv không lên git)
 python3 scripts/make_links.py --prune  # sinh guests/<id>.json + links.csv, xóa file khách mẫu
 ```
 Cột: `name, group (thayco|giadinh|banbe), greeting, note (≤ 40 chữ), id (để trống), lang (vi|en), self, you (thầy|cô, chỉ nhóm thayco)`. Cột khác (phone, email…) bị bỏ qua. Chạy lại bao nhiêu lần cũng được, id đã có không đổi. Link gửi khách nằm trong `links.csv`.
