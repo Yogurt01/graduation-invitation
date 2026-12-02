@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Đo tương phản chữ trên ảnh nền (hero) sau CSS filter + lớp phủ gradient.
+
+Mô phỏng đúng thứ tự trình duyệt làm:
+  1. CSS filter trên <img>: grayscale(1) -> contrast(c) -> brightness(b)  (tính trên giá trị sRGB)
+  2. Lớp phủ màu overlay với độ mờ alpha tại vùng có chữ (alpha-blend trong sRGB)
+  3. Lấy điểm sáng nhất "thực tế" = percentile 95 độ chói của vùng đó
+  4. Tỉ lệ tương phản WCAG giữa màu chữ và điểm đó
+
+Ngoài ảnh thật, script luôn chạy thêm "ảnh trắng tuyệt đối" (worst case),
+để chứng minh lớp phủ đủ dày cho BẤT KỲ ảnh nào thả vào sau này.
+
+Dùng:  python3 scripts/check_contrast.py [ảnh ...]
+       (mặc định: mọi ảnh trong assets/photos-src/)
+"""
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# --- Phải khớp với css (xem docs/design.md) ---------------------------------
+FILTER = {"contrast": 1.08, "brightness": 0.88}
+OVERLAY_RGB = (12, 11, 10)  # --ink
+# Mỗi vùng chữ: (tên, vùng theo tỉ lệ khung hero [y0, y1], alpha lớp phủ NHỎ NHẤT trong vùng, màu chữ, cỡ lớn?)
+ZONES = [
+    # Gradient lớp phủ hero (css): 0% .60 · 10% .60 · 30% .15 · 45% .15 · 55% .62 · 65% .72 · 80% .80 · 92% .86 · 100% .90
+    ("Nhãn trên cùng (13px caps)", (0.00, 0.10), 0.60, "#F2EDE3", False),
+    ("Tên dịp (14px caps)", (0.55, 0.65), 0.62, "#F2EDE3", False),
+    ("Tên người mời (44-64px)", (0.62, 0.80), 0.69, "#F2EDE3", True),
+    ("Dòng phụ (15px)", (0.80, 0.92), 0.80, "#D9D3C7", False),
+    ("Gợi ý cuộn (13px)", (0.92, 1.00), 0.86, "#B8B2A6", False),
+]
+P = 95
+# Cặp màu chữ/nền cố định của bảng màu: (tên, chữ, nền, cỡ lớn?)
+PALETTE = [
+    ("Chữ chính trên giấy", "#1A1816", "#F2EDE3", False),
+    ("Chữ phụ trên giấy", "#5E574E", "#F2EDE3", False),
+    ("Vang (ngày giờ, tiêu đề) trên giấy", "#7A1F2B", "#F2EDE3", False),
+    ("Chữ chính trên giấy sẫm (khối thông tin)", "#1A1816", "#E8E1D3", False),
+    ("Chữ phụ trên giấy sẫm", "#5E574E", "#E8E1D3", False),
+    ("Vang trên giấy sẫm", "#7A1F2B", "#E8E1D3", False),
+    ("Chữ ngà trên nút vang", "#F2EDE3", "#7A1F2B", False),
+    ("Chữ ngà trên nền mực", "#F2EDE3", "#0C0B0A", False),
+    ("Chữ phụ trên nền mực", "#B8B2A6", "#0C0B0A", False),
+    ("Vang sáng trên nền mực", "#C96B78", "#0C0B0A", False),
+    ("Lỗ phim (giấy) trên đế phim — đồ họa 3:1", "#E8E1D3", "#1E1915", True),
+    ("Viền nút phụ (vang) trên giấy — UI 3:1", "#7A1F2B", "#F2EDE3", True),
+]
+# ---------------------------------------------------------------------------
+
+
+def hex_rgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def lin(c):
+    c = c / 255
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def lum(rgb):
+    r, g, b = (lin(v) for v in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def ratio(a, b):
+    la, lb = sorted((lum(a), lum(b)))
+    return (lb + 0.05) / (la + 0.05)
+
+
+def css_filter(gray):
+    """gray: giá trị 0..255 sau grayscale(1). Áp contrast rồi brightness như CSS."""
+    v = gray / 255
+    v = (v - 0.5) * FILTER["contrast"] + 0.5
+    v = min(max(v, 0), 1) * FILTER["brightness"]
+    return min(max(v, 0), 1) * 255
+
+
+def grayscale_css(im):
+    # CSS grayscale(1): 0.2126R + 0.7152G + 0.0722B trên giá trị sRGB
+    r, g, b = im.split()
+    return Image.merge("RGB", (r, g, b)).convert(
+        "L", (0.2126, 0.7152, 0.0722, 0)
+    )
+
+
+def percentile(hist, p):
+    total = sum(hist)
+    target = total * p / 100
+    acc = 0
+    for i, n in enumerate(hist):
+        acc += n
+        if acc >= target:
+            return i
+    return 255
+
+
+def measure(name, gray_img):
+    w, h = gray_img.size
+    rows = []
+    for zname, (y0, y1), alpha, text, large in ZONES:
+        crop = gray_img.crop((0, int(h * y0), w, max(int(h * y1), int(h * y0) + 1)))
+        g95 = percentile(crop.histogram(), P)
+        v = css_filter(g95)
+        bg = tuple(round(o * alpha + v * (1 - alpha)) for o in OVERLAY_RGB)
+        r = ratio(hex_rgb(text), bg)
+        need = 3.0 if large else 4.5
+        rows.append((zname, g95, alpha, bg, text, r, need, r >= need))
+    print(f"\n## {name}")
+    print(f"| Vùng | P{P} gốc | alpha phủ | nền sau phủ | chữ | tương phản | yêu cầu | |")
+    print("|---|---|---|---|---|---|---|---|")
+    ok = True
+    for zname, g95, alpha, bg, text, r, need, passed in rows:
+        ok &= passed
+        print(f"| {zname} | {g95} | {alpha:.2f} | #{bg[0]:02X}{bg[1]:02X}{bg[2]:02X} | {text} | "
+              f"**{r:.2f}:1** | {need}:1 | {'đạt' if passed else 'KHÔNG ĐẠT'} |")
+    return ok
+
+
+def hero_crop(im, aspect=390 / 844, pos_x=0.4):
+    """Mô phỏng object-fit: cover trên màn hình dọc điện thoại."""
+    w, h = im.size
+    if w / h > aspect:
+        nw = int(h * aspect)
+        x = int((w - nw) * pos_x)
+        return im.crop((x, 0, x + nw, h))
+    nh = int(w / aspect)
+    return im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+
+
+def main():
+    paths = [Path(p) for p in sys.argv[1:]] or sorted(
+        p for p in (ROOT / "assets/photos-src").iterdir()
+        if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".heic", ".tif", ".tiff"}
+    )
+    all_ok = True
+    print("## Bảng màu (nền phẳng)")
+    print("| Cặp | chữ | nền | tương phản | yêu cầu | |")
+    print("|---|---|---|---|---|---|")
+    for n, t, b, large in PALETTE:
+        r = ratio(hex_rgb(t), hex_rgb(b)); need = 3.0 if large else 4.5
+        all_ok &= r >= need
+        print(f"| {n} | {t} | {b} | **{r:.2f}:1** | {need}:1 | {'đạt' if r >= need else 'KHÔNG ĐẠT'} |")
+    for p in paths:
+        im = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
+        im.thumbnail((1600, 1600))
+        g = grayscale_css(im)
+        all_ok &= measure(f"{p.name} — cả khung ảnh (màn hình ngang/tablet)", g)
+        all_ok &= measure(f"{p.name} — cắt dọc 390x844 (object-fit: cover)", hero_crop(g))
+    all_ok &= measure("Ảnh trắng tuyệt đối (worst case cho mọi ảnh)", Image.new("L", (100, 100), 255))
+    print("\nKẾT QUẢ:", "tất cả đạt" if all_ok else "có vùng KHÔNG ĐẠT")
+    sys.exit(0 if all_ok else 1)
+
+
+if __name__ == "__main__":
+    main()
