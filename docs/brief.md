@@ -1,0 +1,72 @@
+# Brief — Thư mời Lễ tốt nghiệp
+
+Kết quả phỏng vấn Bước 1 (03/12/2026). Mục cuối liệt kê giả định tạm.
+
+## Dịp và người mời
+- Tên dịp: **Lễ tốt nghiệp**
+- Tên hiển thị: **Nguyễn Hữu Bến**
+- Dòng phụ: **Cử nhân ngành Khoa học Máy tính · Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM**
+
+## Thời gian và địa điểm
+- **16:00 – 17:00, Chủ nhật 06/12/2026** (UTC+7). Không ghi lịch trình.
+- File lịch: DTSTART 20261206T090000Z, DTEND 20261206T100000Z.
+- Điểm hẹn: **Sảnh I**, Trường ĐH Khoa học Tự nhiên, 227 Nguyễn Văn Cừ, Quận 5, TP.HCM.
+- Hướng dẫn trên thư mời: đến trường thì gọi cho {tự xưng}, {tự xưng} ra đón; ngồi chờ ở sảnh I. **Không ghi số điện thoại** (khách đã có số qua kênh nhận link).
+- Gửi xe (chọn một): trong trường KHTN · TTTM Nowzone · Trường ĐH Sư phạm · Trường THPT Lê Hồng Phong.
+- Trang phục: thoải mái, lịch sự.
+
+## Ngôn ngữ
+- Tiếng Việt mặc định. Trường `lang` (`vi`|`en`, mặc định `vi`) có trong `guests.csv` và `guests/<id>.json`.
+- Làm bản Việt trước. Bản Anh chỉ làm sau khi duyệt bản Việt, gồm lời chào, thông tin sự kiện và các nút.
+
+## Nhóm khách và xưng hô
+| group | Lời chào mặc định | Tự xưng (`self`) | Ký tên |
+|---|---|---|---|
+| `thayco` | Kính gửi thầy/cô {name} | em | Em, Nguyễn Hữu Bến |
+| `giadinh` | Gửi {name} | con | Nguyễn Hữu Bến |
+| `banbe` | Gửi {name} | mình | Bến |
+| (không id / id sai) | Thân mời bạn | mình | Nguyễn Hữu Bến |
+
+- Cột `greeting` trong CSV ghi đè lời chào; cột tùy chọn `self` ghi đè đại từ (vd. "cháu" trong nhóm gia đình).
+- Cột `note`: lời nhắn riêng, tùy chọn, tối đa 40 chữ (make_links.py cảnh báo nếu vượt), hiện chữ nghiêng nhỏ dưới lời chào, không icon, không ngoặc kép.
+- `guests/<id>.json`: `{name, greeting, note?, self, signature, lang}`. Không chứa điện thoại/email.
+
+## Lời mời chính (đã duyệt)
+**banbe / thư mời chung** (mình):
+> Mình tốt nghiệp rồi.
+> Chiều Chủ nhật này, mình muốn được gặp những người đã đi cùng mình suốt mấy năm qua. Ghé trường một lúc, chụp với mình vài tấm ảnh, vậy là đủ vui.
+
+**thayco** (em):
+> Em đã hoàn thành chương trình cử nhân.
+> Chiều Chủ nhật này, em rất mong được gặp thầy cô ở trường, để nói lời cảm ơn trực tiếp và chụp cùng nhau vài tấm ảnh.
+
+**giadinh** (con/cháu):
+> {Self} tốt nghiệp rồi.
+> Chiều Chủ nhật này, {self} mong cả nhà ghé trường một chút, chụp với {self} vài tấm ảnh kỷ niệm.
+
+Dòng cuối thay RSVP: "Đến được hay không, nhắn {self} một tiếng là được."
+
+## Ảnh
+- Dự kiến ~27 ảnh thật; hiện có 1 ảnh tạm. Site phải đúng với >= 1 ảnh.
+- Hero: file tên bắt đầu `hero`, không có thì ảnh đầu tiên theo tên.
+- Dải phim: ảnh còn lại (1 ảnh thì dùng chính hero, mỗi khung đổi object-position/scale). Chia xen kẽ: ảnh lẻ hàng 1, ảnh chẵn hàng 2.
+- Không chú thích; chỉ số khung kiểu phim (in mờ) để trang trí.
+- Biến thể: 320w (dải phim), 480w, 960w WebP; dải phim lazy-load.
+
+## Hình ảnh và màu
+- Cinematic / vintage, ảnh đen trắng bằng CSS filter, dải phim 2 hàng chạy ngược chiều, ưu tiên mobile.
+- Màu nhấn: **rượu vang đỏ** (`#7A1F2B` trên nền giấy ngà; tông sáng `#C96B78` nếu cần chữ trên nền tối).
+
+## Nhạc nền
+- Có. Nút bật/tắt nhỏ, cố định, >= 44px, **không tự phát**, `preload="none"`, phát lặp, fade khi tắt.
+- File đặt trong `assets/audio/`. Chưa có file thì nút tự ẩn.
+
+## RSVP
+- Không có. Thay bằng một dòng nhắn nhẹ (xem trên).
+
+## Giả định tạm
+- Cổng vào: cổng chính 227 Nguyễn Văn Cừ.
+- Bài nhạc: chưa chọn; gợi ý piano/jazz không lời, người dùng tự đảm bảo quyền dùng, `.m4a`/`.mp3` < 1.5MB.
+- Tự xưng nhóm `giadinh` mặc định "con".
+- Năm học / số năm không ghi (tránh sai).
+- BASE_URL: `https://yogurt01.github.io/<repo>/`, sửa sau khi tạo repo.
