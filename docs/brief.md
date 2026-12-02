@@ -42,7 +42,9 @@ Kết quả phỏng vấn Bước 1 (03/12/2026). Mục cuối liệt kê giả 
 
 **giadinh** (con/cháu):
 > {Self} tốt nghiệp rồi.
-> Chiều Chủ nhật này, {self} mong cả nhà ghé trường một chút, chụp với {self} vài tấm ảnh kỷ niệm.
+> Chiều Chủ nhật này, {self} mong được đón người nhà ở trường, cùng chụp vài tấm ảnh kỷ niệm.
+
+(Sửa 03/12: bản đã duyệt viết "mong cả nhà ghé trường", lệch khi thư gửi riêng một người như "Kính gửi bác Năm".)
 
 Dòng cuối thay RSVP: "Đến được hay không, nhắn {self} một tiếng là được."
 

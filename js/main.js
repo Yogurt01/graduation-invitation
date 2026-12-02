@@ -39,9 +39,9 @@
       self: "con",
       body: [
         "{Self} tốt nghiệp rồi.",
-        "Chiều Chủ nhật này, {self} mong cả nhà ghé trường một chút, chụp với {self} vài tấm ảnh kỷ niệm."
+        "Chiều Chủ nhật này, {self} mong được đón người nhà ở trường, cùng chụp vài tấm ảnh kỷ niệm."
       ],
-      arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cả nhà cứ ngồi chờ ở sảnh I."
+      arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh I."
     }
   };
 
@@ -164,20 +164,31 @@
     return parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
   }
 
+  // Ảnh dải phim chỉ tải khi dải phim cách màn hình <= 600px (không phụ thuộc ngưỡng lazy của trình duyệt)
+  function loadImg(img) {
+    var src = img.getAttribute("data-src");
+    if (!src) return;
+    img.srcset = img.getAttribute("data-srcset");
+    img.src = src;
+    img.removeAttribute("data-src");
+    img.removeAttribute("data-srcset");
+  }
+
   function makeFrame(p, i, vary, eager, hidden) {
     var cell = document.createElement("div");
     cell.className = "frame";
     var win = document.createElement("div");
     win.className = "frame__win";
     var img = document.createElement("img");
-    img.src = "assets/photos/" + p.id + "-360.webp";
-    img.srcset = "assets/photos/" + p.id + "-360.webp 360w, assets/photos/" + p.id + "-480.webp 480w";
+    // Gán thuộc tính trước, src sau cùng: gán src là trình duyệt tải ngay
     img.sizes = "(min-width: 768px) 240px, 180px";
     img.width = 360;
     img.height = 240;
     img.alt = "";
     img.decoding = "async";
-    img.loading = eager ? "eager" : "lazy";
+    img.setAttribute("data-src", "assets/photos/" + p.id + "-360.webp");
+    img.setAttribute("data-srcset", "assets/photos/" + p.id + "-360.webp 360w, assets/photos/" + p.id + "-480.webp 480w");
+    if (eager) loadImg(img);
     if (vary) {
       var v = VARIANTS[i % VARIANTS.length];
       img.style.transformOrigin = v[0];
@@ -259,12 +270,12 @@
     if (!film) return;
     watchRunning(film);
 
-    // Ảnh khung tải khi dải phim sắp vào màn hình (ảnh lệch ngang trong overflow có thể không tự tải)
+    // Ảnh khung tải khi dải phim sắp vào màn hình
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
         if (!entries.some(function (e) { return e.isIntersecting; })) return;
         eagerImages = true;
-        film.querySelectorAll("img").forEach(function (img) { img.loading = "eager"; });
+        film.querySelectorAll("img[data-src]").forEach(loadImg);
         io.disconnect();
       }, { rootMargin: "600px 0px" });
       io.observe(film);
