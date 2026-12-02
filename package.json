@@ -1,0 +1,8 @@
+{
+  "name": "graduation-invitation-tools",
+  "private": true,
+  "description": "Chỉ dùng cho công cụ kiểm thử (Playwright), không phải build step của site.",
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
