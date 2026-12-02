@@ -1,0 +1,394 @@
+/* Thư mời Lễ tốt nghiệp — JS thuần, không thư viện.
+   Quy tắc: mọi dữ liệu từ URL/JSON chỉ gán bằng textContent; mọi đường dẫn tương đối. */
+(function () {
+  "use strict";
+
+  var doc = document.documentElement;
+  var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ------------------------------------------------------------------
+   * 1. Cá nhân hóa: ?id=<id> -> guests/<id>.json
+   * ------------------------------------------------------------------ */
+  var ID_RE = /^[a-z0-9-]{3,40}$/;
+
+  // Thân thư theo nhóm (docs/brief.md). {self} / {Self} = đại từ tự xưng.
+  var COPY = {
+    "default": {
+      self: "mình",
+      greeting: "Thân mời bạn",
+      signature: "Nguyễn Hữu Bến",
+      body: [
+        "{Self} tốt nghiệp rồi.",
+        "Chiều Chủ nhật này, {self} muốn được gặp những người đã đi cùng {self} suốt mấy năm qua. Ghé trường một lúc, chụp với {self} vài tấm ảnh, vậy là đủ vui."
+      ],
+      arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh I.",
+      closing: "Đến được hay không, nhắn {self} một tiếng là được."
+    },
+    banbe: { signature: "Bến" },
+    thayco: {
+      self: "em",
+      signature: "Em, Nguyễn Hữu Bến",
+      body: [
+        "{Self} đã hoàn thành chương trình cử nhân.",
+        "Chiều Chủ nhật này, {self} rất mong được gặp thầy cô ở trường, để nói lời cảm ơn trực tiếp và chụp cùng nhau vài tấm ảnh."
+      ],
+      arrive: "Khi đến trường, xin gọi cho {self}, {self} sẽ ra đón ở sảnh I.",
+      closing: "Đến được hay không, nhắn {self} một tiếng là được ạ."
+    },
+    giadinh: {
+      self: "con",
+      body: [
+        "{Self} tốt nghiệp rồi.",
+        "Chiều Chủ nhật này, {self} mong cả nhà ghé trường một chút, chụp với {self} vài tấm ảnh kỷ niệm."
+      ],
+      arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cả nhà cứ ngồi chờ ở sảnh I."
+    }
+  };
+
+  function pick(group) {
+    var base = COPY["default"];
+    var g = Object.prototype.hasOwnProperty.call(COPY, group) ? COPY[group] : {};
+    var out = {};
+    for (var k in base) out[k] = Object.prototype.hasOwnProperty.call(g, k) ? g[k] : base[k];
+    return out;
+  }
+
+  function str(v, max) {
+    if (typeof v !== "string") return "";
+    v = v.replace(/[\u0000-\u001F\u007F]/g, " ").trim();
+    return v.length > max ? v.slice(0, max) : v;
+  }
+
+  function fill(tpl, self) {
+    var Self = self.charAt(0).toUpperCase() + self.slice(1);
+    return tpl.replace(/\{self\}/g, self).replace(/\{Self\}/g, Self);
+  }
+
+  function setText(field, text) {
+    var el = document.querySelector('[data-f="' + field + '"]');
+    if (el) el.textContent = text;
+    return el;
+  }
+
+  function render(guest) {
+    var c = pick(guest.group);
+    var self = guest.self || c.self;
+
+    var greeting = guest.greeting || c.greeting;
+    if (!/[,.:!?…]$/.test(greeting)) greeting += ",";
+    setText("greeting", greeting);
+
+    var note = setText("note", guest.note || "");
+    if (note) note.hidden = !guest.note;
+
+    var body = document.querySelector('[data-f="body"]');
+    if (body) {
+      body.textContent = "";
+      c.body.forEach(function (line) {
+        var p = document.createElement("p");
+        p.textContent = fill(line, self);
+        body.appendChild(p);
+      });
+    }
+    setText("signature", guest.signature || c.signature);
+    setText("arrive", fill(c.arrive, self));
+    setText("closing", fill(c.closing, self));
+  }
+
+  function personalize() {
+    var id = null;
+    try { id = new URLSearchParams(location.search).get("id"); } catch (e) { /* URL lạ: bỏ qua */ }
+    var done = function () { doc.classList.remove("is-personalizing"); };
+    if (!id || !ID_RE.test(id)) { done(); return; }
+
+    fetch("guests/" + id + ".json", { cache: "no-cache", credentials: "omit" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d !== "object") return;
+        var guest = {
+          name: str(d.name, 80),
+          group: str(d.group, 20),
+          greeting: str(d.greeting, 120),
+          note: str(d.note, 400),
+          self: str(d.self, 12),
+          signature: str(d.signature, 80),
+          lang: d.lang === "en" ? "en" : "vi"
+        };
+        if (!guest.greeting && guest.name) guest.greeting = "Gửi " + guest.name;
+        if (!guest.greeting) return;
+        // lang "en": bản tiếng Anh làm sau khi duyệt bản Việt -> tạm dùng tiếng Việt
+        render(guest);
+      })
+      .catch(function () { /* id sai/404/mạng lỗi: giữ thư mời chung, không báo lỗi */ })
+      .then(done);
+  }
+
+  /* ------------------------------------------------------------------
+   * 2. Chạy/dừng chuyển động theo khả kiến (viewport + tab)
+   * ------------------------------------------------------------------ */
+  function watchRunning(el) {
+    var inView = false;
+    function update() {
+      var run = inView && !document.hidden && !reduceMQ.matches;
+      el.classList.toggle("is-running", run);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[entries.length - 1].isIntersecting;
+        update();
+      }).observe(el);
+    } else {
+      inView = true;
+    }
+    document.addEventListener("visibilitychange", update);
+    if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", update);
+    update();
+  }
+
+  /* ------------------------------------------------------------------
+   * 3. Dải phim
+   * ------------------------------------------------------------------ */
+  // Biến thể cho ảnh lặp (ít ảnh): điểm nhìn + độ phóng. Ảnh 3:2 trong khung 3:2 không dư chỗ,
+  // nên điểm nhìn đặt bằng transform-origin (phóng về phía điểm đó) chứ không chỉ object-position.
+  var VARIANTS = [
+    ["50% 50%", 1.0], ["20% 25%", 1.6], ["75% 35%", 1.35],
+    ["40% 80%", 1.8], ["85% 70%", 1.5], ["30% 45%", 2.1]
+  ];
+  var MAX_PER_ROW = 14;
+  var film = document.querySelector(".film");
+  var photos = null;
+
+  function px(el, name) {
+    return parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
+  }
+
+  function makeFrame(p, i, vary, eager, hidden) {
+    var cell = document.createElement("div");
+    cell.className = "frame";
+    var win = document.createElement("div");
+    win.className = "frame__win";
+    var img = document.createElement("img");
+    img.src = "assets/photos/" + p.id + "-360.webp";
+    img.srcset = "assets/photos/" + p.id + "-360.webp 360w, assets/photos/" + p.id + "-480.webp 480w";
+    img.sizes = "(min-width: 768px) 240px, 180px";
+    img.width = 360;
+    img.height = 240;
+    img.alt = "";
+    img.decoding = "async";
+    img.loading = eager ? "eager" : "lazy";
+    if (vary) {
+      var v = VARIANTS[i % VARIANTS.length];
+      img.style.transformOrigin = v[0];
+      img.style.transform = "scale(" + v[1] + ")";
+    }
+    win.appendChild(img);
+    cell.appendChild(win);
+    if (hidden) cell.setAttribute("aria-hidden", "true");
+    return cell;
+  }
+
+  function rowLists(strip) {
+    // Chỉ nhận id đúng mẫu do optimize_images.py sinh ra (dùng để ghép đường dẫn ảnh)
+    var list = strip.filter(function (p) { return p && /^strip-\d{2,3}$/.test(p.id); });
+    if (!list.length) return [[], []];
+    var a, b;
+    if (list.length <= 2) {
+      a = list.slice();
+      b = list.slice().reverse();
+    } else {
+      a = list.filter(function (_, i) { return i % 2 === 0; });
+      b = list.filter(function (_, i) { return i % 2 === 1; });
+    }
+    return [a.slice(0, MAX_PER_ROW), b.slice(0, MAX_PER_ROW)];
+  }
+
+  var eagerImages = false;
+
+  function buildFilm() {
+    if (!film || !photos) return;
+    var rows = film.querySelectorAll(".film__row");
+    var lists = rowLists(photos.strip || []);
+    var reduce = reduceMQ.matches;
+
+    rows.forEach(function (row, r) {
+      var track = row.querySelector(".film__track");
+      var list = lists[r];
+      track.textContent = "";
+      if (!list.length) return;
+
+      var cellW = px(film, "--frame-w") + px(film, "--gap");
+      var speed = px(film, r === 0 ? "--speed-1" : "--speed-2") || 25;
+      var vary = list.length < 4;
+      // Hàng 2 bắt đầu ở biến thể khác hàng 1 khi chỉ có 1 ảnh
+      var offset = r * 3;
+
+      // Một nửa track: lặp danh sách đến khi >= chiều rộng màn hình + 1 khung
+      var need = reduce ? Math.max(list.length, vary ? VARIANTS.length : 0)
+                        : Math.max(list.length, Math.ceil((window.innerWidth + cellW) / cellW));
+      var half = [];
+      for (var i = 0; i < need; i++) half.push(list[i % list.length]);
+
+      var frag = document.createDocumentFragment();
+      half.forEach(function (p, i) { frag.appendChild(makeFrame(p, i + offset, vary, eagerImages, false)); });
+      if (!reduce) {
+        // Nửa thứ hai giống hệt -> translateX(-50%) khớp liền mạch
+        half.forEach(function (p, i) { frag.appendChild(makeFrame(p, i + offset, vary, eagerImages, true)); });
+      }
+      track.appendChild(frag);
+      track.style.setProperty("--dur", (half.length * cellW / speed).toFixed(2) + "s");
+    });
+
+    if (reduce) {
+      rows.forEach(function (row) {
+        row.setAttribute("tabindex", "0");
+        row.setAttribute("role", "region");
+        row.setAttribute("aria-label", "Dải ảnh, vuốt ngang để xem");
+      });
+    } else {
+      rows.forEach(function (row) {
+        row.removeAttribute("tabindex");
+        row.removeAttribute("role");
+        row.removeAttribute("aria-label");
+      });
+    }
+  }
+
+  function setupFilm() {
+    if (!film) return;
+    watchRunning(film);
+
+    // Ảnh khung tải khi dải phim sắp vào màn hình (ảnh lệch ngang trong overflow có thể không tự tải)
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (e) { return e.isIntersecting; })) return;
+        eagerImages = true;
+        film.querySelectorAll("img").forEach(function (img) { img.loading = "eager"; });
+        io.disconnect();
+      }, { rootMargin: "600px 0px" });
+      io.observe(film);
+    } else {
+      eagerImages = true;
+    }
+
+    var lastW = window.innerWidth;
+    var t;
+    window.addEventListener("resize", function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        if (window.innerWidth === lastW) return;
+        lastW = window.innerWidth;
+        buildFilm();
+      }, 200);
+    });
+    if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", buildFilm);
+  }
+
+  /* ------------------------------------------------------------------
+   * 4. Nhạc nền: nút bật/tắt, không tự phát, tải khi bấm
+   * ------------------------------------------------------------------ */
+  function setupMusic(src) {
+    var btn = document.querySelector(".music");
+    var audio = document.getElementById("bgm");
+    if (!btn || !audio || typeof src !== "string" || !/^assets\/audio\/[\w.-]+\.(m4a|mp3|ogg|opus)$/i.test(src)) return;
+    btn.hidden = false;
+    var TARGET = 0.6;
+    var raf;
+
+    function fade(to, ms, then) {
+      cancelAnimationFrame(raf);
+      var from = audio.volume, t0 = performance.now();
+      (function step(now) {
+        var k = Math.min(1, (now - t0) / ms);
+        try { audio.volume = from + (to - from) * k; } catch (e) { /* iOS: volume chỉ đọc */ }
+        if (k < 1) raf = requestAnimationFrame(step); else if (then) then();
+      })(t0);
+    }
+    function state(on) {
+      btn.classList.toggle("is-playing", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", on ? "Tắt nhạc nền" : "Bật nhạc nền");
+    }
+    btn.addEventListener("click", function () {
+      if (audio.paused) {
+        if (!audio.getAttribute("src")) audio.src = src;
+        try { audio.volume = 0; } catch (e) {}
+        var p = audio.play();
+        state(true);
+        if (p && p.then) {
+          p.then(function () { fade(TARGET, 800); }, function () { state(false); });
+        } else {
+          fade(TARGET, 800);
+        }
+      } else {
+        state(false);
+        fade(0, 500, function () { audio.pause(); });
+      }
+    });
+    audio.addEventListener("error", function () { state(false); btn.hidden = true; });
+  }
+
+  /* ------------------------------------------------------------------
+   * 5. Sao chép địa chỉ
+   * ------------------------------------------------------------------ */
+  function setupCopy() {
+    var btn = document.querySelector("[data-copy]");
+    var status = document.querySelector(".route__status");
+    if (!btn || !status) return;
+    var t;
+    function say(msg) {
+      status.textContent = msg;
+      clearTimeout(t);
+      t = setTimeout(function () { status.textContent = ""; }, 3000);
+    }
+    function fallback(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      var ok = function () { say("Đã sao chép địa chỉ."); };
+      var fail = function () {
+        if (fallback(text)) ok(); else say("Chưa sao chép được. Nhấn giữ vào địa chỉ phía trên để sao chép.");
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(ok, fail);
+      } else {
+        fail();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
+   * 6. Khởi động
+   * ------------------------------------------------------------------ */
+  personalize();
+  setupCopy();
+  var hero = document.querySelector(".hero");
+  if (hero) watchRunning(hero);
+  setupFilm();
+
+  fetch("assets/photos/photos.json", { cache: "no-cache" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .catch(function () { return null; })
+    .then(function (d) {
+      photos = d && Array.isArray(d.strip) ? d : { strip: [{ id: "strip-01" }] };
+      var h = photos.hero;
+      if (h && hero) {
+        var num = function (v, dflt) { v = Number(v); return isFinite(v) ? Math.max(0, Math.min(100, v)) : dflt; };
+        var fx = num(h.focusX, 50);
+        var fy = num(h.focus, 30);
+        hero.style.setProperty("--hero-pos", fx + "% " + fy + "%");
+      }
+      buildFilm();
+      if (photos.audio) setupMusic(photos.audio);
+    });
+})();

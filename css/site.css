@@ -1,0 +1,507 @@
+/* Thư mời Lễ tốt nghiệp — xem docs/design.md
+   Đường dẫn trong file này là tương đối với css/ */
+
+/* ---------- Font (4 file, latin + tiếng Việt gộp) ---------- */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/cormorant-garamond-600.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/cormorant-garamond-500-italic.woff2") format("woff2");
+  font-weight: 500; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../assets/fonts/be-vietnam-pro-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../assets/fonts/be-vietnam-pro-500.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+
+/* ---------- Token ---------- */
+:root {
+  --ink: #0C0B0A;
+  --film: #1E1915;
+  --paper: #F2EDE3;
+  --paper-2: #E8E1D3;
+  --text: #1A1816;
+  --muted: #5E574E;
+  --wine: #7A1F2B;
+  --wine-light: #C96B78;
+  --sub-dark: #D9D3C7;
+  --muted-dark: #B8B2A6;
+  --rule: rgba(26, 24, 22, .18);
+
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --pad: 24px;
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+
+  /* Dải phim (mobile) */
+  --frame-w: 180px;
+  --frame-h: 120px;
+  --gap: 8px;
+  --rail: 22px;
+  --hole-w: 8px;
+  --hole-h: 11px;
+  --holes: 10;          /* số lỗ mỗi khung -> rail liền mạch khi lặp */
+  --speed-1: 29;        /* px/s, hàng 1 sang trái */
+  --speed-2: 22;        /* px/s, hàng 2 sang phải */
+}
+@media (min-width: 768px) {
+  :root {
+    --pad: 40px;
+    --frame-w: 240px;
+    --frame-h: 160px;
+    --gap: 10px;
+    --rail: 26px;
+    --hole-w: 10px;
+    --hole-h: 13px;
+    --holes: 13;
+    --speed-1: 38;
+    --speed-2: 29;
+  }
+}
+
+/* ---------- Nền tảng ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--ink);
+}
+body {
+  margin: 0;
+  font: 400 17px/1.65 var(--sans);
+  color: var(--text);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; }
+p, h1, h2, h3, dl, dd, ul, address { margin: 0; }
+address { font-style: normal; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+.wrap {
+  max-width: calc(600px + 2 * var(--pad));
+  margin: 0 auto;
+  padding-left: max(var(--pad), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--pad), env(safe-area-inset-right, 0px));
+}
+
+/* Nhãn chữ hoa: Be Vietnam Pro, >=16px, line-height >= 1.75 (dấu chồng chữ hoa cao 1.21em) */
+.label {
+  font: 500 16px/1.75 var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.h2 {
+  font: 600 32px/1.22 var(--serif);
+  color: var(--wine);
+  text-wrap: balance;
+}
+
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--wine-light); }
+
+/* ---------- Nút ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1px solid var(--wine);
+  border-radius: 2px;
+  font: 500 16px/1.75 var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s, color .2s;
+}
+.btn--primary { background: var(--wine); color: var(--paper); }
+.btn--primary:hover { background: #64151F; }
+.btn--ghost { background: transparent; color: var(--wine); }
+.btn--ghost:hover { background: rgba(122, 31, 43, .07); }
+/* Nút vang trên nền tối: viền vang sáng để tách khỏi nền */
+.on-dark .btn--primary { border-color: var(--wine-light); }
+
+.actions { display: grid; gap: 12px; margin-top: 32px; }
+@media (min-width: 560px) {
+  .actions { display: flex; flex-wrap: wrap; align-items: center; }
+}
+
+.link-alt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 16px;
+  color: var(--muted);
+  text-underline-offset: 4px;
+}
+.arrow { width: 12px; height: 12px; flex: none; }
+
+/* ---------- Nút nhạc ---------- */
+.music {
+  position: fixed;
+  z-index: 20;
+  top: calc(12px + var(--sat));
+  right: max(12px, env(safe-area-inset-right, 0px));
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(242, 237, 227, .4);
+  border-radius: 50%;
+  background: rgba(12, 11, 10, .6);
+  color: var(--paper);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.music:focus-visible { outline-color: var(--wine-light); }
+.music__bars { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
+.music__bars i {
+  display: block;
+  width: 2px;
+  height: 14px;
+  background: currentColor;
+  transform-origin: 50% 100%;
+  transform: scaleY(.3);
+}
+.music__bars i:nth-child(2) { transform: scaleY(.55); }
+.music.is-playing .music__bars i { animation: bar 1.1s ease-in-out infinite alternate; }
+.music.is-playing .music__bars i:nth-child(2) { animation-duration: .8s; animation-delay: -.3s; }
+.music.is-playing .music__bars i:nth-child(3) { animation-duration: 1.3s; animation-delay: -.6s; }
+@keyframes bar { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+
+/* ---------- Hạt phim (SVG feTurbulence, tĩnh) ---------- */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* ---------- 1. Hero ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+}
+.hero__media {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.04);
+  animation: drift 24s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.hero.is-running .hero__media { animation-play-state: running; }
+@keyframes drift {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to   { transform: scale(1.10) translate3d(0, -1.5%, 0); }
+}
+.hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-pos, 50% 30%);
+  /* Đen trắng trên chính <img> (tĩnh); chuyển động nằm ở .hero__media */
+  filter: grayscale(1) contrast(1.08) brightness(.88);
+}
+@media (orientation: portrait) {
+  .hero__img { object-position: 50% 50%; } /* ảnh dọc đã được cắt quanh điểm focus */
+}
+/* Lớp phủ: số alpha khớp scripts/check_contrast.py */
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(0, 0, 0, .45) 100%),
+    linear-gradient(to bottom,
+      rgba(12, 11, 10, .60) 0%,
+      rgba(12, 11, 10, .60) 12%,
+      rgba(12, 11, 10, .15) 32%,
+      rgba(12, 11, 10, .15) 45%,
+      rgba(12, 11, 10, .62) 55%,
+      rgba(12, 11, 10, .72) 65%,
+      rgba(12, 11, 10, .80) 80%,
+      rgba(12, 11, 10, .86) 92%,
+      rgba(12, 11, 10, .90) 100%);
+}
+.hero__top {
+  position: absolute;
+  z-index: 3;
+  top: calc(14px + var(--sat));
+  left: 0;
+  right: 0;
+  padding-right: 72px; /* chừa chỗ nút nhạc */
+}
+.hero__top .label { color: var(--paper); }
+.hero__bottom {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: calc(24px + var(--sab));
+}
+.hero__occasion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--paper);
+}
+.hero__occasion::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--wine-light);
+}
+.hero__name {
+  margin-top: 6px;
+  font: 600 clamp(44px, 12.5vw, 64px)/1.2 var(--serif);
+  letter-spacing: -.005em;
+  text-wrap: balance;
+}
+.hero__sub {
+  margin-top: 12px;
+  font: 500 16px/1.6 var(--sans);
+  color: var(--sub-dark);
+  text-wrap: balance;
+}
+.hero__cue {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  font: 400 16px/1.75 var(--sans);
+  color: var(--muted-dark);
+}
+.hero__cue::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ---------- 2. Lời mời ---------- */
+.letter { padding: 72px 0 64px; }
+.letter__greeting {
+  font: italic 500 30px/1.3 var(--serif);
+  color: var(--text);
+  text-wrap: balance;
+}
+.letter__note {
+  margin-top: 12px;
+  max-width: 34ch;
+  font-size: 17px;
+  color: var(--muted);
+}
+.letter__body { margin-top: 28px; max-width: 34ch; }
+.letter__body p + p { margin-top: 14px; }
+.letter__body p { text-wrap: pretty; }
+.letter__sign {
+  margin-top: 32px;
+  font: italic 500 30px/1.3 var(--serif);
+  color: var(--wine);
+}
+
+/* Chờ JSON khách (tối đa 1.2s) để không nháy chữ */
+.is-personalizing [data-personal] { visibility: hidden; }
+
+/* ---------- 3. Thông tin (bảng slate) ---------- */
+.info { background: var(--paper-2); padding: 56px 0 64px; }
+.slate > div {
+  display: grid;
+  gap: 4px;
+  padding: 20px 0;
+  border-top: 1px solid var(--rule);
+}
+.slate > div:last-child { border-bottom: 1px solid var(--rule); }
+.slate dt { color: var(--muted); }
+.slate dd { margin: 0; }
+.slate dd p + p { margin-top: 2px; }
+.slate__big {
+  font: 600 32px/1.22 var(--serif);
+  color: var(--text);
+}
+.slate__big--wine { color: var(--wine); }
+@media (min-width: 560px) {
+  .slate > div { grid-template-columns: 160px 1fr; gap: 16px; align-items: baseline; }
+}
+
+/* ---------- 4. Dải phim ---------- */
+.film {
+  position: relative;
+  padding: 56px 0;
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+}
+.film__head { position: relative; z-index: 3; }
+.film__label { color: var(--muted-dark); }
+.film__hint { display: none; font-size: 16px; color: var(--muted-dark); }
+.film__rows { display: grid; gap: 16px; margin-top: 20px; }
+.film__row {
+  position: relative;
+  height: calc(var(--frame-h) + 2 * var(--rail));
+  overflow: hidden;
+}
+/* Mờ hai mép (tĩnh, nằm trên track) */
+.film__rows::before,
+.film__rows::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  pointer-events: none;
+}
+.film__rows { position: relative; }
+.film__rows::before { left: 0; background: linear-gradient(to right, var(--ink), transparent); }
+.film__rows::after { right: 0; background: linear-gradient(to left, var(--ink), transparent); }
+
+.film__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: film-left var(--dur, 60s) linear infinite;
+  animation-play-state: paused;
+}
+.film__row[data-dir="right"] .film__track {
+  animation-name: film-right;
+  animation-delay: calc(var(--dur, 60s) * -0.37); /* lệch pha với hàng 1 */
+}
+/* Chỉ chạy + will-change khi dải phim trong màn hình và tab đang hiện */
+.film.is-running .film__track { animation-play-state: running; will-change: transform; }
+@keyframes film-left  { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes film-right { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+
+/* Một ô = một khung + đế phim + lỗ phim của riêng nó -> lặp liền mạch */
+.frame {
+  --tile: calc((var(--frame-w) + var(--gap)) / var(--holes));
+  --hole: linear-gradient(90deg,
+      transparent calc(50% - var(--hole-w) / 2),
+      var(--paper-2) calc(50% - var(--hole-w) / 2) calc(50% + var(--hole-w) / 2),
+      transparent calc(50% + var(--hole-w) / 2));
+  --hole-n: linear-gradient(90deg,
+      transparent calc(50% - var(--hole-w) / 2 + 1px),
+      var(--paper-2) calc(50% - var(--hole-w) / 2 + 1px) calc(50% + var(--hole-w) / 2 - 1px),
+      transparent calc(50% + var(--hole-w) / 2 - 1px));
+  flex: none;
+  width: calc(var(--frame-w) + var(--gap));
+  height: 100%;
+  padding: var(--rail) calc(var(--gap) / 2);
+  /* Lỗ bo góc vát 1px = 2 lớp chồng (thấp-rộng + cao-hẹp), trên và dưới */
+  background:
+    var(--hole) 0 calc((var(--rail) - var(--hole-h)) / 2 + 1px) / var(--tile) calc(var(--hole-h) - 2px) repeat-x,
+    var(--hole-n) 0 calc((var(--rail) - var(--hole-h)) / 2) / var(--tile) var(--hole-h) repeat-x,
+    var(--hole) 0 calc(100% - (var(--rail) - var(--hole-h)) / 2 - 1px) / var(--tile) calc(var(--hole-h) - 2px) repeat-x,
+    var(--hole-n) 0 calc(100% - (var(--rail) - var(--hole-h)) / 2) / var(--tile) var(--hole-h) repeat-x,
+    var(--film);
+}
+.frame__win {
+  width: var(--frame-w);
+  height: var(--frame-h);
+  overflow: hidden;
+  border-radius: 2px;
+  background: #2A2420;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .5);
+}
+.frame__win img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Đen trắng trên từng <img> tĩnh: raster 1 lần vào layer của track, không chạy lại mỗi frame */
+  filter: grayscale(1) contrast(1.08) brightness(.88);
+}
+
+/* ---------- 5. Đường đến ---------- */
+.route { padding: 64px 0; }
+.route__addr { margin-top: 16px; font-size: 17px; }
+.route__addr strong { font-weight: 500; }
+.route__status { min-height: 28px; margin-top: 8px; font-size: 16px; color: var(--muted); }
+.route__parking-title { margin-top: 40px; color: var(--muted); }
+.parking { margin-top: 8px; border-top: 1px solid var(--rule); }
+.parking a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.parking a:hover { color: var(--wine); }
+.parking .arrow { color: var(--wine); }
+
+/* ---------- 6. Khung cuối ---------- */
+.end {
+  position: relative;
+  padding: 72px 0 calc(56px + var(--sab));
+  background: var(--ink);
+  color: var(--paper);
+}
+.end__see {
+  margin-top: 20px;
+  font: italic 500 36px/1.3 var(--serif);
+}
+.end__meta { margin-top: 28px; color: var(--muted-dark); }
+
+/* ---------- prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero__media { animation: none; transform: none; }
+  .music.is-playing .music__bars i { animation: none; transform: scaleY(.8); }
+  .film__hint { display: block; }
+  .film__rows::before, .film__rows::after { display: none; }
+  .film__track { animation: none !important; will-change: auto !important; }
+  .film__row {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted) transparent;
+    height: auto;
+  }
+  .film__row .film__track { height: calc(var(--frame-h) + 2 * var(--rail)); }
+  .frame { scroll-snap-align: start; }
+  .btn { transition: none; }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.nowrap { white-space: nowrap; }

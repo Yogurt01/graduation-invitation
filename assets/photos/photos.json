@@ -1,0 +1,18 @@
+{
+  "hero": {
+    "src": "DSC05219.JPG",
+    "focus": 30,
+    "focusX": 25,
+    "w": 6000,
+    "h": 4000
+  },
+  "strip": [
+    {
+      "id": "strip-01",
+      "src": "DSC05219.JPG",
+      "focus": 30,
+      "focusX": 50
+    }
+  ],
+  "audio": null
+}
