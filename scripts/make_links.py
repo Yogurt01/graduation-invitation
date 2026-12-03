@@ -52,6 +52,21 @@ def new_id(name, taken):
             return cand
 
 
+KIN = ["gia đình", "thầy", "cô", "ông", "bà", "bác", "chú", "thím", "cậu", "mợ", "dì", "dượng", "anh", "chị", "em"]
+
+
+def infer_you(group, name, greeting):
+    if group == "thayco":
+        m = re.search(r"\b(thầy|cô)\b", f"{name} {greeting}", re.I)
+        return m.group(1).lower() if m else ""
+    if group == "giadinh":
+        low = name.lower()
+        for k in KIN:
+            if low == k or low.startswith(k + " "):
+                return "cả nhà" if k == "gia đình" else k
+    return ""
+
+
 def has_contact(text):
     return bool(PHONE_RE.search(text) or EMAIL_RE.search(text))
 
@@ -141,11 +156,11 @@ def main():
         if note:
             data["note"] = note
         data["self"] = r.get("self", "") or g["self"]
-        # Danh xưng người nhận (nhóm thầy cô): cột you, hoặc tự suy từ "thầy …"/"cô …" ở tên/lời chào
-        you = r.get("you", "")
-        if not you and group == "thayco":
-            m = re.search(r"\b(thầy|cô)\b", f"{name} {greeting}", re.I)
-            you = m.group(1).lower() if m else ""
+        # Danh xưng người nhận (mọi nhóm): cột you; để trống thì tự suy từ chữ đầu của tên
+        # ("thầy …"/"cô …", "bác …", "gia đình …" -> "cả nhà"); không suy được thì dùng mặc định trong js/main.js
+        you = r.get("you", "") or infer_you(group, name, greeting)
+        if not you and group == "giadinh":
+            warns.append(f"Dòng {n} ({name}): không suy được cột you -> thư sẽ viết 'đón người nhà'; điền you (vd. bác, cả nhà) nếu muốn")
         if you:
             data["you"] = you
         data["signature"] = g["signature"]

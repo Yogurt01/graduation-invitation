@@ -30,7 +30,7 @@ Kết quả phỏng vấn Bước 1 (03/12/2026). Mục cuối liệt kê giả 
 - Cột `greeting` trong CSV ghi đè lời chào; cột tùy chọn `self` ghi đè đại từ (vd. "cháu" trong nhóm gia đình).
 - Cột `note`: lời nhắn riêng, tùy chọn, tối đa 40 chữ (make_links.py cảnh báo nếu vượt), hiện chữ nghiêng nhỏ dưới lời chào, không icon, không ngoặc kép.
 - `guests/<id>.json`: `{name, group, greeting, note?, self, you?, signature, lang}`. Không chứa điện thoại/email.
-- Cột tùy chọn `you`: danh xưng người nhận nhóm thầy cô ("thầy"/"cô"); để trống thì make_links.py tự suy từ tên/lời chào, không suy được thì "thầy cô".
+- Cột tùy chọn `you` (mọi nhóm): danh xưng người nhận. Để trống thì make_links.py tự suy từ chữ đầu của tên: "thầy …"/"cô …", "bác …", "chú …"…; "gia đình …" thành "cả nhà". Không suy được thì dùng mặc định: "thầy cô" (thayco), "người nhà" (giadinh).
 
 ## Lời mời chính (đã duyệt)
 **banbe / thư mời chung** (mình):
@@ -45,9 +45,9 @@ Khi đến / cuối thư (thayco, sửa sau design-critic): "{You} đến trư�
 
 **giadinh** (con/cháu):
 > {Self} tốt nghiệp rồi.
-> Chiều Chủ nhật này, {self} mong được đón người nhà ở trường, cùng chụp vài tấm ảnh kỷ niệm.
+> Chiều Chủ nhật này, {self} mong được đón {you} ở trường, cùng chụp vài tấm ảnh kỷ niệm.
 
-(Sửa 03/12: bản đã duyệt viết "mong cả nhà ghé trường", lệch khi thư gửi riêng một người như "Kính gửi bác Năm".)
+(Sửa 03/12: dùng cột `you`. Thư cho cả gia đình ghi name "gia đình …", you "cả nhà"; thư cho một người, vd. "bác Năm", you "bác".)
 
 Dòng cuối thay RSVP: "Đến được hay không, nhắn {self} một tiếng là được."
 

@@ -39,9 +39,10 @@
     },
     giadinh: {
       self: "con",
+      you: "người nhà",
       body: [
         "{Self} tốt nghiệp rồi.",
-        "Chiều Chủ nhật này, {self} mong được đón người nhà ở trường, cùng chụp vài tấm ảnh kỷ niệm."
+        "Chiều Chủ nhật này, {self} mong được đón {you} ở trường, cùng chụp vài tấm ảnh kỷ niệm."
       ],
       arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh\u00a0I."
     }
