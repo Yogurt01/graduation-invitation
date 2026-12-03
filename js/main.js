@@ -75,6 +75,23 @@
     return el;
   }
 
+  // Như setText, nhưng chữ "I" sau "sảnh" bọc trong span.serif-i (Cormorant). Chỉ dùng text node.
+  var HALL_RE = /[Ss]ảnh\u00a0I(?![A-Za-z])/;
+  function setHallText(field, text) {
+    var el = document.querySelector('[data-f="' + field + '"]');
+    if (!el) return;
+    var m = HALL_RE.exec(text);
+    if (!m) { el.textContent = text; return; }
+    var cut = m.index + m[0].length - 1;
+    var span = document.createElement("span");
+    span.className = "serif-i";
+    span.textContent = "I";
+    el.textContent = "";
+    el.appendChild(document.createTextNode(text.slice(0, cut)));
+    el.appendChild(span);
+    el.appendChild(document.createTextNode(text.slice(cut + 1)));
+  }
+
   function render(guest) {
     var c = pick(guest.group);
     var self = guest.self || c.self;
@@ -97,8 +114,8 @@
       });
     }
     setText("signature", guest.signature || c.signature);
-    setText("arrive", fill(c.arrive, self, you));
-    setText("closing", fill(c.closing, self, you));
+    setHallText("arrive", fill(c.arrive, self, you));
+    setHallText("closing", fill(c.closing, self, you));
   }
 
   function personalize() {
