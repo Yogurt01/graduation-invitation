@@ -1,6 +1,6 @@
-﻿name,group,greeting,note,id,lang,self,phone,you
-thầy Trần Văn An,thayco,,Cảm ơn thầy đã kiên nhẫn với em suốt kỳ khóa luận.,an-u9fc,vi,,,
-Lâm Gia Minh,banbe,,,minh-2mtf,vi,,,
-Võ Thu Hà,banbe,Gửi Hà và Nam,Hai bạn ghé được thì vui lắm.,ha-8vah,vi,,,
-bác Năm,giadinh,Kính gửi bác Năm,,nam-x8c5,vi,cháu,,
-Daniel Pham,banbe,Gửi Daniel,,pham-4exc,en,,,
+﻿name,group,greeting,note,id,self,phone,you
+thầy Trần Văn An,thayco,,Cảm ơn thầy đã kiên nhẫn với em suốt kỳ khóa luận.,an-u9fc,,,
+Lâm Gia Minh,banbe,,,minh-2mtf,,,
+Võ Thu Hà,banbe,Gửi Hà và Nam,Hai bạn ghé được thì vui lắm.,ha-8vah,,,
+bác Năm,giadinh,Kính gửi bác Năm,,nam-x8c5,cháu,,
+Daniel Pham,banbe,Gửi Daniel,,pham-4exc,,,

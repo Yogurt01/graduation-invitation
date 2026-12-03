@@ -6,7 +6,7 @@ Dùng:
     python3 scripts/make_links.py --csv guests.sample.csv
     python3 scripts/make_links.py --prune         # xóa guests/*.json không còn trong CSV (vd. khách mẫu)
 
-Cột đọc: name, group, greeting, note, id, lang, self, you. Mọi cột khác (phone, email...) bị bỏ qua
+Cột đọc: name, group, greeting, note, id, self, you. Mọi cột khác (phone, email...) bị bỏ qua
 và KHÔNG bao giờ được ghi vào guests/<id>.json.
 - id đã có thì giữ nguyên (link đã gửi không hỏng); id mới được ghi ngược vào CSV.
 - greeting để trống -> lấy mặc định theo nhóm (scripts/config.py).
@@ -30,7 +30,7 @@ ID_RE = re.compile(r"^[a-z0-9-]{3,40}$")
 ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789"  # bỏ 0/o/1/l
 PHONE_RE = re.compile(r"(?:\+?84|0)[\s.-]?\d(?:[\s.-]?\d){7,9}")
 EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
-FIELDS = ["name", "group", "greeting", "note", "id", "lang", "self", "you"]
+FIELDS = ["name", "group", "greeting", "note", "id", "self", "you"]
 
 
 def slug(text):
@@ -146,12 +146,6 @@ def main():
         if words > C.NOTE_MAX_WORDS:
             warns.append(f"Dòng {n} ({name}): lời nhắn {words} chữ > {C.NOTE_MAX_WORDS}")
 
-        lang = (r.get("lang", "") or "vi").lower()
-        if lang not in ("vi", "en"):
-            warns.append(f"Dòng {n} ({name}): lang '{lang}' không hợp lệ -> vi")
-            lang = "vi"
-        r["lang"] = lang
-
         data = {"name": name, "group": group, "greeting": greeting}
         if note:
             data["note"] = note
@@ -164,7 +158,6 @@ def main():
         if you:
             data["you"] = you
         data["signature"] = g["signature"]
-        data["lang"] = lang
 
         bad = [k for k, v in data.items() if isinstance(v, str) and has_contact(v)]
         if bad:
@@ -173,7 +166,7 @@ def main():
 
         (GUESTS / f"{gid}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         written += 1
-        links.append({"name": name, "group": group, "lang": lang, "link": f"{base}?id={gid}"})
+        links.append({"name": name, "group": group, "link": f"{base}?id={gid}"})
 
     # Ghi id ngược vào CSV (giữ nguyên mọi cột khác)
     with src.open("w", encoding="utf-8-sig", newline="") as f:
@@ -184,7 +177,7 @@ def main():
 
     out = ROOT / "links.csv"
     with out.open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["name", "group", "lang", "link"])
+        w = csv.DictWriter(f, fieldnames=["name", "group", "link"])
         w.writeheader()
         w.writerows(links)
 

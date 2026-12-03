@@ -137,12 +137,10 @@
           note: str(d.note, 400),
           self: str(d.self, 12),
           you: str(d.you, 20),
-          signature: str(d.signature, 80),
-          lang: d.lang === "en" ? "en" : "vi"
+          signature: str(d.signature, 80)
         };
         if (!guest.greeting && guest.name) guest.greeting = "Gửi " + guest.name;
         if (!guest.greeting) return;
-        // lang "en": bản tiếng Anh làm sau khi duyệt bản Việt -> tạm dùng tiếng Việt
         render(guest);
       })
       .catch(function () { /* id sai/404/mạng lỗi: giữ thư mời chung, không báo lỗi */ })

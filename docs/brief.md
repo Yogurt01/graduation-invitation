@@ -16,8 +16,7 @@ Kết quả phỏng vấn Bước 1 (03/12/2026). Mục cuối liệt kê giả 
 - Trang phục: thoải mái, lịch sự.
 
 ## Ngôn ngữ
-- Tiếng Việt mặc định. Trường `lang` (`vi`|`en`, mặc định `vi`) có trong `guests.csv` và `guests/<id>.json`.
-- Làm bản Việt trước. Bản Anh chỉ làm sau khi duyệt bản Việt, gồm lời chào, thông tin sự kiện và các nút.
+- Chỉ tiếng Việt. Bỏ bản tiếng Anh và trường `lang` (03/12/2026).
 
 ## Nhóm khách và xưng hô
 | group | Lời chào mặc định | Tự xưng (`self`) | Ký tên |
@@ -29,7 +28,7 @@ Kết quả phỏng vấn Bước 1 (03/12/2026). Mục cuối liệt kê giả 
 
 - Cột `greeting` trong CSV ghi đè lời chào; cột tùy chọn `self` ghi đè đại từ (vd. "cháu" trong nhóm gia đình).
 - Cột `note`: lời nhắn riêng, tùy chọn, tối đa 40 chữ (make_links.py cảnh báo nếu vượt), hiện chữ nghiêng nhỏ dưới lời chào, không icon, không ngoặc kép.
-- `guests/<id>.json`: `{name, group, greeting, note?, self, you?, signature, lang}`. Không chứa điện thoại/email.
+- `guests/<id>.json`: `{name, group, greeting, note?, self, you?, signature}`. Không chứa điện thoại/email.
 - Cột tùy chọn `you` (mọi nhóm): danh xưng người nhận. Để trống thì make_links.py tự suy từ chữ đầu của tên: "thầy …"/"cô …", "bác …", "chú …"…; "gia đình …" thành "cả nhà". Không suy được thì dùng mặc định: "thầy cô" (thayco), "người nhà" (giadinh).
 
 ## Lời mời chính (đã duyệt)
