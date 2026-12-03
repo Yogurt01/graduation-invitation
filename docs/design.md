@@ -1,20 +1,15 @@
 # Design — Thư mời Lễ tốt nghiệp
 
-Đầu vào: `docs/brief.md`. Hướng: cinematic / vintage, ảnh đen trắng bằng CSS filter, dải phim 2 hàng ngược chiều, mobile trước.
+Đầu vào: `docs/brief.md`. Hướng: cinematic / vintage, ảnh đen trắng bằng CSS filter, dải phim 2 hàng ngược chiều, mobile trước. Chỉ tiếng Việt.
 Ý tưởng: trang mở như **khung đầu của một cuộn phim** (hero tối, ảnh xám, hạt phim), rồi chuyển sang **tờ chương trình in trên giấy ngà** (lời mời, thông tin), giữa là **dải phim**, kết bằng **khung cuối** tối.
 
 Tránh "mùi template": căn trái (không căn giữa mọi thứ), không emoji, không icon trang trí, không card đổ bóng bo tròn, không gradient màu. Biểu tượng duy nhất: mũi tên `↗` cho link mở app/tab mới.
 
-## Điều chỉnh khi duyệt (03/12) — ưu tiên hơn phần dưới nếu khác
-1. Bản đồ: không iframe. Địa chỉ đầy đủ dạng chữ + nút "Sao chép địa chỉ". Bản đồ bấm-mới-tải: P2.
-2. Font: **4 file woff2** (latin + tiếng Việt gộp, subset bằng fonttools từ TTF đầy đủ): Cormorant 600, Cormorant 500 italic, Be Vietnam Pro 400, 500 — tổng 80 KB. Chỉ preload 2 file dùng ở hero (Cormorant 600, Be Vietnam Pro 500 — 40 KB). **Cormorant chỉ dùng từ 28px**, trên nền tối độ đậm ≥ 500. **Mọi chữ nhỏ dùng Be Vietnam Pro ≥ 16px** (lời nhắn riêng chuyển sang Be Vietnam Pro 17px, không nghiêng).
-3. Dải phim: dừng animation khi ra khỏi viewport hoặc tab ẩn; `will-change` chỉ bật khi đang chạy. Tối đa 14 ảnh mỗi hàng, ảnh khung ≤ 20 KB. `photos.json` có `focus` (object-position dọc, mặc định 30%) và `focusX` (ngang, mặc định 50%). **Khung 180×120** (≥768px: 240×160), tốc độ tỉ lệ theo: **29 / 22 px/s** (≥768px: 38 / 29 px/s).
-4. Nút vang trên nền tối: thêm viền 1px `#C96B78`.
-5. `optimize_images.py` in tổng dung lượng dải phim và cảnh báo khi vượt ngân sách.
-
-Sau vòng design-critic 1: Cormorant subset lại giữ `lnum`/`tnum`, `body { font-variant-numeric: lining-nums }` (số kiểu cũ làm "16:00" đọc thành "i6:oo"); nền `body` màu mực, khối giấy tự mang nền; thư ≥768px rộng 40ch; nhóm thầy cô dùng danh xưng `you` ("thầy"/"cô", mặc định "thầy cô").
-
-Phát sinh khi dựng: biến thể khung 1-ảnh dùng `transform-origin` (ảnh 3:2 trong khung 3:2 không dư chỗ cho `object-position`); rail lỗ phim vẽ theo từng khung (10 lỗ/khung) để lặp liền mạch; vùng nhãn trên cùng của hero là 0–12% (chừa safe-area iPhone).
+## Lịch sử điều chỉnh (đã gộp vào phần thân)
+- **Khi duyệt (03/12)**: bỏ iframe bản đồ, thêm nút "Sao chép địa chỉ"; font còn 4 file, preload 2; Cormorant chỉ từ 28px, chữ nhỏ dùng Be Vietnam Pro ≥ 16px; dải phim dừng khi khuất, `will-change` chỉ khi chạy, khung 180×120, ≤ 14 ảnh/hàng, ảnh khung ≤ 20 KB, trường `focus`; nút vang trên nền tối có viền `#C96B78`; `optimize_images.py` in tổng dung lượng và cảnh báo ngân sách.
+- **Sau design-critic vòng 1**: Cormorant subset lại giữ `lnum`/`tnum`; nền `body` màu mực; thư ≥ 768px rộng 40ch; danh xưng `you`.
+- **Phát sinh khi dựng**: biến thể khung 1-ảnh dùng `transform-origin`; rail lỗ phim vẽ theo từng khung; nhãn trên cùng của hero nằm trong 0–12%.
+- **Sau khi duyệt bản Việt (03/12)**: cột `you` dùng cho mọi nhóm; chữ "I" trong "Sảnh I" dùng Cormorant có chân; bỏ bản tiếng Anh và trường `lang`.
 
 ---
 
@@ -22,19 +17,19 @@ Phát sinh khi dựng: biến thể khung 1-ảnh dùng `transform-origin` (ản
 
 | Token | Hex | Dùng cho |
 |---|---|---|
-| `--ink` | `#0C0B0A` | Nền hero, dải phim, khung cuối; màu lớp phủ |
-| `--film` | `#1E1915` | Đế phim (rail + viền khung) |
-| `--paper` | `#F2EDE3` | Nền giấy ngà; chữ trên nền tối; chữ trên nút vang |
+| `--ink` | `#0C0B0A` | Nền `html`/`body`, hero, dải phim, khung cuối; màu lớp phủ |
+| `--film` | `#1E1915` | Đế phim (rail + khe giữa khung) |
+| `--paper` | `#F2EDE3` | Nền khối thư và khối đường đến; chữ trên nền tối; chữ trên nút vang |
 | `--paper-2` | `#E8E1D3` | Khối thông tin (giấy sẫm hơn một bậc); lỗ phim |
 | `--text` | `#1A1816` | Chữ chính trên giấy |
 | `--muted` | `#5E574E` | Chữ phụ, nhãn trên giấy |
-| `--wine` | `#7A1F2B` | **Màu nhấn**: giờ, tiêu đề khối, nút chính, đường kẻ nhấn |
-| `--wine-light` | `#C96B78` | Vang khi cần đặt trên nền tối (đường kẻ, viền focus, chữ nhấn nhỏ) |
+| `--wine` | `#7A1F2B` | **Màu nhấn**: giờ, tiêu đề khối, ký tên, nút chính, viền nút phụ |
+| `--wine-light` | `#C96B78` | Vang trên nền tối: vạch trên tên hero, viền nút vang, viền focus |
 | `--sub-dark` | `#D9D3C7` | Dòng phụ trên hero |
 | `--muted-dark` | `#B8B2A6` | Chữ phụ trên nền tối |
 | `--rule` | `rgba(26,24,22,.18)` | Đường kẻ mảnh trên giấy |
 
-**Quy tắc màu vang**: `#7A1F2B` không bao giờ là chữ trên nền tối (chỉ 1.85:1). Trên nền tối dùng nó làm **nền nút** (chữ ngà) hoặc dùng `--wine-light`.
+**Quy tắc màu vang**: `#7A1F2B` không bao giờ là chữ trên nền tối (chỉ 1.85:1). Trên nền tối nó chỉ làm **nền nút** (chữ ngà, viền 1px `--wine-light`), còn lại dùng `--wine-light`.
 
 ### Tương phản đo thật (`python3 scripts/check_contrast.py`)
 | Cặp | Tỉ lệ | Yêu cầu |
@@ -50,83 +45,91 @@ Phát sinh khi dựng: biến thể khung 1-ảnh dùng `transform-origin` (ản
 | Chữ phụ / mực | **9.32:1** | 4.5 |
 | Vang sáng / mực | **5.49:1** | 4.5 |
 | Lỗ phim / đế phim (đồ họa) | **13.39:1** | 3 |
+| Viền nút phụ vang / giấy (UI) | **8.74:1** | 3 |
 
 ---
 
-## 2. Font (self-host, đã nằm trong `assets/fonts/`)
+## 2. Font (self-host trong `assets/fonts/`, giấy phép OFL kèm theo)
 
-| Vai trò | Font | File (latin + vietnamese) |
+4 file woff2, mỗi file gộp latin + tiếng Việt, subset bằng fonttools từ TTF đầy đủ, giữ feature `locl ccmp mark mkmk kern liga lnum tnum`.
+
+| Vai trò | Font | File |
 |---|---|---|
-| Tên, tiêu đề, giờ | Cormorant Garamond 600 | 23.4 KB + 6.8 KB |
-| Lời chào, lời nhắn, ký tên | Cormorant Garamond 500 italic | 23.9 KB + 6.9 KB |
-| Thân thư, chú thích | Be Vietnam Pro 400 | 21.2 KB + 11.5 KB |
-| Nhãn, nút (chữ hoa) | Be Vietnam Pro 500 | 21.9 KB + 12.2 KB |
+| Tên hero, tiêu đề khối, giờ, "Sảnh I" lớn, chữ "I" có chân | Cormorant Garamond 600 | `cormorant-garamond-600.woff2` — 25.3 KB |
+| Lời chào, ký tên, "Hẹn gặp ở sảnh I." | Cormorant Garamond 500 italic | `cormorant-garamond-500-italic.woff2` — 26.0 KB |
+| Thân thư, lời nhắn riêng, địa chỉ, chữ phụ | Be Vietnam Pro 400 | `be-vietnam-pro-400.woff2` — 14.6 KB |
+| Nhãn chữ hoa, nút, dòng phụ hero | Be Vietnam Pro 500 | `be-vietnam-pro-500.woff2` — 15.5 KB |
 
-Tổng **128 KB** (8 file woff2, từ gói `@fontsource/*`, giấy phép OFL kèm theo). Mỗi `@font-face` khai báo `unicode-range` đúng subset và `font-display: swap`.
-**Preload**: `cormorant-garamond-latin-600-normal.woff2` và `cormorant-garamond-vietnamese-600-normal.woff2` (tên trên hero, nhìn thấy đầu tiên). Font stack dự phòng: `Georgia, "Times New Roman", serif` / `system-ui, sans-serif`.
+Tổng **81 KB**. `font-display: swap`. **Preload 2 file dùng ở hero**: Cormorant 600 + Be Vietnam Pro 500 (41 KB). Font dự phòng: `Georgia, "Times New Roman", serif` / `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`. `body { font-variant-numeric: lining-nums }` để "16:00" không đọc thành "i6:oo".
 
-### Thang chữ (mobile → ≥768px)
-| Vai trò | Cỡ | line-height | Ghi chú |
+**Quy tắc**: Cormorant chỉ dùng từ **28px** trở lên; trên nền tối độ đậm ≥ 500. Mọi chữ nhỏ dùng **Be Vietnam Pro ≥ 16px**. Ngoại lệ duy nhất: `.serif-i`, chữ "I" của "Sảnh I" trong dòng chữ Be Vietnam Pro, dùng Cormorant 600 cỡ `1.18em` (= cap-height Be Vietnam Pro 0.74 / Cormorant 0.625) để không đọc thành "l".
+
+### Thang chữ (mobile; ≥ 768px giữ nguyên cỡ)
+| Vai trò | Font / cỡ | line-height | Ghi chú |
 |---|---|---|---|
-| Tên trên hero | `clamp(44px, 12.5vw, 64px)` | **1.2** | letter-spacing -0.005em |
-| Tiêu đề khối / giờ | 28 → 32px | **1.22** | |
-| Lời chào | 26 → 30px italic | **1.3** | |
-| Lời nhắn riêng | 19 → 20px italic | 1.45 | màu `--muted` |
-| Thân thư | 17px | 1.65 | max-width 34ch |
-| Nhãn / nút (CHỮ HOA) | 13–15px, tracking .12em | **1.75** | |
-| Chú thích nhỏ | 13–14px | 1.7 | |
+| Tên trên hero | Cormorant 600, `clamp(44px, 12.5vw, 64px)` | **1.2** | letter-spacing -0.005em |
+| Tiêu đề khối, giờ, "Sảnh I" | Cormorant 600, 32px | **1.22** | |
+| Lời chào, ký tên | Cormorant 500 italic, 30px | **1.3** | ký tên màu `--wine` |
+| "Hẹn gặp ở sảnh I." | Cormorant 500 italic, 36px | 1.3 | trên nền mực |
+| Thân thư, lời nhắn riêng | Be Vietnam Pro 400, 17px | 1.65 | max-width 34ch (≥ 768px: 40ch); lời nhắn màu `--muted`, không nghiêng |
+| Dòng phụ hero | Be Vietnam Pro 500, 16px | 1.6 | `--sub-dark` |
+| Nhãn / nút (CHỮ HOA) | Be Vietnam Pro 500, 16px | **1.75** | tracking .1em (nút .08em) |
+| Chữ phụ nhỏ (link phụ, trạng thái, gợi ý) | Be Vietnam Pro 400, 16px | 1.65–1.75 | |
 
 ### Kiểm chứng dấu tiếng Việt — `docs/font-specimen.png`
-Chuỗi thử "Thầy Lê Thanh Tùng · Nguyễn Hữu Bến · ẳ ẵ ỡ ợ ữ ự ỹ" (thường + HOA) ở mọi cỡ trên, trong ô `overflow:hidden`.
-- **Lần 1 phát hiện lỗi thật**: nhãn chữ hoa Be Vietnam Pro ở line-height 1.4 bị cắt dấu chồng: "NGUYỄN" hiện thành "NGUYÊN"; 10 ô bị tràn dọc.
-- Đo phần mực glyph (canvas `measureText`): Be Vietnam Pro HOA cao **1.21em** trên baseline (ascent của font chỉ 1.00em) → cần line-height ≥ 1.69; Cormorant HOA cần ≥ 1.22.
-- Sau khi áp bảng line-height trên: **0/52 ô bị cắt**, mọi dấu hiển thị đủ.
-- Quy tắc code: **không** đặt `overflow:hidden` hay `line-height` < bảng trên cho phần tử chứa chữ; nhãn chữ hoa luôn ≥ 1.75.
+Chuỗi thử "Thầy Lê Thanh Tùng · Nguyễn Hữu Bến · ẳ ẵ ỡ ợ ữ ự ỹ" (thường + HOA) ở mọi cỡ trên, trong ô `overflow:hidden`, với 4 file subset.
+- Lỗi thật đã gặp: nhãn chữ hoa Be Vietnam Pro ở line-height 1.4 bị cắt dấu chồng: "NGUYỄN" hiện thành "NGUYÊN".
+- Đo phần mực glyph: Be Vietnam Pro HOA cao **1.21em** trên baseline (ascent của font chỉ 1.00em) → cần line-height ≥ 1.69; Cormorant HOA cần ≥ 1.22.
+- Sau khi áp bảng line-height trên: **0 ô bị cắt**, mọi dấu hiển thị đủ.
+- Quy tắc code: **không** đặt `overflow:hidden` hay `line-height` nhỏ hơn bảng trên cho phần tử chứa chữ; nhãn chữ hoa luôn ≥ 1.75.
 
 ---
 
-## 3. Bố cục từ trên xuống (mobile 360–430px; ≥768px: cột nội dung max 600px, lề trái theo lưới)
+## 3. Bố cục từ trên xuống (mobile 360–430px; ≥ 768px: cột nội dung max 600px)
 
-Khoảng cách: thang 8px. Lề ngang mobile 24px (+ `env(safe-area-inset-*)`).
+Khoảng cách: thang 8px. Lề ngang 24px (≥ 768px: 40px), cộng `env(safe-area-inset-*)`.
 
-**0. Nút nhạc** — cố định góc trên phải (top 12px + safe-area), 44×44px, tròn, nền `rgba(12,11,10,.6)`, viền 1px `--paper` 40%. Bên trong 3 vạch dọc vẽ bằng CSS (khi phát: vạch dao động bằng `transform: scaleY`). `aria-pressed`, `aria-label="Bật nhạc nền"/"Tắt nhạc nền"`. Ẩn hoàn toàn nếu không có file nhạc (JS thử `HEAD`/`canplay` → lỗi thì giữ `hidden`).
+**0. Nút nhạc** — cố định góc trên phải (top 12px + safe-area), 44×44px, tròn, nền `rgba(12,11,10,.6)`, viền 1px `--paper` 40%. Bên trong 3 vạch dọc vẽ bằng CSS (khi phát: vạch dao động bằng `transform: scaleY`). `aria-pressed`, `aria-label="Bật nhạc nền"/"Tắt nhạc nền"`. Chỉ hiện khi `photos.json` có `audio` là đường dẫn hợp lệ trong `assets/audio/`; file lỗi thì ẩn lại. Không tự phát, `preload="none"`, fade khi bật/tắt.
 
 **1. Hero** (`--ink`, cao `100svh`, tối thiểu 600px)
-- Ảnh hero `object-fit: cover`, `object-position` lấy từ `photos.json` (mặc định `40% 50%`).
-- Lớp phủ gradient (từ trên xuống): `0% .60 · 10% .60 · 30% .15 · 45% .15 · 55% .62 · 65% .72 · 80% .80 · 92% .86 · 100% .90` (màu `--ink`), cộng vignette `radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(0,0,0,.45))`, cộng hạt phim.
-- Trên cùng (trong 10% đầu): trái "THƯ MỜI", phải "06 · 12 · 2026" — 13px HOA, `--paper`.
-- Dưới cùng (khối neo đáy, luôn nằm trong 45% dưới): vạch vang sáng 32×1px → "LỄ TỐT NGHIỆP" (14px HOA) → **Nguyễn Hữu Bến** (tên) → "Cử nhân ngành Khoa học Máy tính" / "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM" (15px `--sub-dark`) → "Kéo xuống" + vạch 24px (13px `--muted-dark`).
-- Chuyển động: ảnh trôi chậm `scale(1.04)→scale(1.10) translateY(-1.5%)`, 24s, `alternate`, chỉ `transform`, đặt trên **wrapper** của ảnh.
+- `<picture>`: màn hình dọc dùng ảnh đã cắt 9:16 quanh điểm focus (720w/1080w); màn hình ngang dùng 960w/1600w với `object-position: focusX% focus%` từ `photos.json` (mặc định `50% 30%`).
+- Lớp phủ gradient màu `--ink` (từ trên xuống): `0% .60 · 12% .60 · 32% .15 · 45% .15 · 55% .62 · 65% .72 · 80% .80 · 92% .86 · 100% .90`, cộng vignette `radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(0,0,0,.45))`, cộng hạt phim.
+- Trên cùng (trong 12% đầu, top 14px + safe-area, chừa 72px bên phải cho nút nhạc): nhãn "THƯ MỜI · 06.12.2026", 16px HOA, `--paper`.
+- Dưới cùng (khối neo đáy, bottom 24px + safe-area, luôn nằm trong 45% dưới): vạch `--wine-light` 32×1px + "LỄ TỐT NGHIỆP" (nhãn 16px) → **Nguyễn Hữu Bến** → "Cử nhân ngành Khoa học Máy tính" / "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM" (16px `--sub-dark`) → "Kéo xuống" + vạch 24px (16px `--muted-dark`).
+- Chuyển động: `scale(1.04)→scale(1.10) translateY(-1.5%)`, 24s, `alternate`, chỉ `transform`, đặt trên **wrapper** của ảnh; dừng khi hero khuất hoặc tab ẩn.
 
-**2. Lời mời** (`--paper`, padding 64px 24px)
-- Lời chào: "Gửi Minh," / "Kính gửi thầy Lê Thanh Tùng," (italic 26px, `--text`). Thư mời chung: "Thân mời bạn,".
-- Lời nhắn riêng (nếu có): italic 19px `--muted`, cách lời chào 12px. Không ngoặc kép, không viền trái.
-- Thân thư theo nhóm (brief), 17px, đoạn thứ nhất là câu ngắn đứng riêng.
-- Ký tên: italic 24px theo nhóm ("Em, Nguyễn Hữu Bến" / "Bến"…).
-- Khi URL có `?id=` hợp lệ: khối này `visibility:hidden` tối đa 2.5s chờ JSON (request gửi ngay trong `<head>`), hết giờ/lỗi thì hiện bản chung.
+**2. Lời mời** (`--paper`, padding 72px trên / 64px dưới)
+- Lời chào theo nhóm: "Gửi Minh," / "Kính gửi thầy Trần Văn An," / thư mời chung "Thân mời bạn,". Tự thêm dấu phẩy nếu thiếu.
+- Lời nhắn riêng (nếu có): Be Vietnam Pro 17px `--muted`, cách lời chào 12px. Không ngoặc kép, không viền trái, không nghiêng.
+- Thân thư theo nhóm (`docs/brief.md`), đoạn thứ nhất là câu ngắn đứng riêng. `{self}` = tự xưng, `{you}` = danh xưng người nhận (mặc định "thầy cô" cho thayco, "người nhà" cho giadinh).
+- Ký tên theo nhóm ("Em, Nguyễn Hữu Bến" / "Bến" / "Nguyễn Hữu Bến").
+- Khi URL có `?id=` hợp lệ: các phần `[data-personal]` `visibility:hidden` tối đa 2.5s chờ JSON (request gửi ngay trong `<head>`); hết giờ hay lỗi thì hiện bản chung.
 
-**3. Thông tin sự kiện** (`--paper-2`, kiểu "bảng slate" — hàng nhãn/giá trị, ngăn bằng `--rule`)
-| Nhãn (13px HOA `--muted`) | Giá trị |
+**3. Thông tin sự kiện** (`--paper-2`, kiểu "bảng slate": hàng nhãn/giá trị, ngăn bằng `--rule`; ≥ 560px nhãn cột 160px)
+| Nhãn (16px HOA `--muted`) | Giá trị |
 |---|---|
 | THỜI GIAN | **16:00 – 17:00** (32px, `--wine`) · "Chủ nhật, 06.12.2026" |
-| ĐỊA ĐIỂM | **Sảnh I** (28px) · "Trường ĐH Khoa học Tự nhiên" · "227 Nguyễn Văn Cừ, Quận 5, TP.HCM" |
-| KHI ĐẾN | "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh I." |
+| ĐỊA ĐIỂM | **Sảnh I** (32px) · "Trường Đại học Khoa học Tự nhiên" · "227 Nguyễn Văn Cừ, Quận 5, TP.HCM" |
+| KHI ĐẾN | theo nhóm, vd. "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh I." |
 | TRANG PHỤC | "Thoải mái, lịch sự." |
 - Nút **Thêm vào lịch** (nền `--wine`, chữ ngà, cao 52px, rộng 100% trên mobile) → `invitation.ics`.
-- Link phụ "Dùng Google Calendar ↗" (vùng chạm ≥44px, gạch chân) — cho trình duyệt Zalo/Messenger chặn .ics.
+- Link phụ "Dùng Google Calendar ↗" (16px, vùng chạm ≥ 44px, gạch chân) cho trình duyệt Zalo/Messenger chặn .ics.
 
-**4. Dải phim** (`--ink`, padding 56px 0) — nhãn nhỏ "MỘT VÀI KHUNG HÌNH" (13px HOA `--muted-dark`, lề trái 24px), rồi 2 hàng phim cách nhau 16px, tràn hết chiều ngang (spec ở mục 4). Không có chữ đè lên ảnh.
+**4. Dải phim** (`--ink`, padding 56px 0) — nhãn "MỘT VÀI KHUNG HÌNH" (16px HOA `--muted-dark`), rồi 2 hàng phim cách nhau 16px, tràn hết chiều ngang (spec ở mục 4). Không có chữ đè lên ảnh.
 
-**5. Đường đến + gửi xe** (`--paper`)
-- Tiêu đề "Đường đến" (28px vang).
-- Nút **Chỉ đường** (nền `--wine`, 52px) → `https://www.google.com/maps/search/?api=1&query=` + `encodeURIComponent("Trường Đại học Khoa học Tự nhiên, 227 Nguyễn Văn Cừ, Quận 5, TP.HCM")`, `target=_blank rel=noopener`.
-- "Gửi xe ở một trong các chỗ sau": 4 hàng (trong trường KHTN · TTTM Nowzone · Trường ĐH Sư phạm · Trường THPT Lê Hồng Phong), mỗi hàng là link mở Google Maps cho chỗ đó, cao ≥48px, `↗` bên phải.
-- **Không nhúng bản đồ** (iframe Google Maps là tài nguyên ngoài, nặng ~600KB+, và hay lỗi trong trình duyệt Zalo) — đi ngược quy tắc không CDN và ngân sách tải.
+**5. Đường đến + gửi xe** (`--paper`, padding 64px 0)
+- Tiêu đề "Đường đến" (32px vang).
+- Địa chỉ đầy đủ dạng chữ (17px): "**Sảnh I**, Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM / 227 Nguyễn Văn Cừ, Quận 5, TP.HCM".
+- Nút **Chỉ đường** (nền `--wine`, 52px) → `https://www.google.com/maps/search/?api=1&query=` + địa chỉ trường, `target=_blank rel=noopener`; nút phụ **Sao chép địa chỉ** (viền vang), kết quả báo trong ô `role="status"` (16px), tự xóa sau 3s.
+- "Gửi xe ở một trong các chỗ sau": 4 hàng (trong trường KHTN · TTTM Nowzone · Trường ĐH Sư phạm · Trường THPT Lê Hồng Phong), mỗi hàng là link Google Maps, cao ≥ 52px, `↗` bên phải.
+- **Không nhúng bản đồ** (iframe là tài nguyên ngoài, nặng, hay lỗi trong trình duyệt Zalo).
 
-**6. Khung cuối / chân trang** (`--ink`) — thay RSVP
-- "Đến được hay không, nhắn {self} một tiếng là được." (17px `--paper`)
-- "Hẹn gặp ở sảnh I." (italic 30px `--paper`)
-- "06.12.2026 · 16:00 · 227 Nguyễn Văn Cừ" (13px HOA `--muted-dark`), padding đáy + safe-area.
+**6. Khung cuối / chân trang** (`--ink`, padding 72px trên, 56px + safe-area dưới) — thay RSVP
+- Dòng cuối theo nhóm, vd. "Đến được hay không, nhắn {self} một tiếng là được." (17px `--paper`).
+- "Hẹn gặp ở sảnh I." (Cormorant italic 36px `--paper`).
+- "06.12.2026 · 16:00 · Sảnh I" (nhãn 16px HOA `--muted-dark`).
+
+**Chữ "I" trong "Sảnh I"**: chỗ nào "Sảnh I" nằm trong dòng chữ Be Vietnam Pro (dòng "Khi đến", địa chỉ, dòng cuối trang) thì chữ "I" bọc trong `<span class="serif-i">`; dòng "Khi đến" do JS dựng lại bằng text node + span, không dùng `innerHTML`. "Sảnh I" 32px và "Hẹn gặp ở sảnh I." vốn đã là Cormorant.
 
 **Focus**: `outline: 2px solid` (`--wine` trên giấy, `--wine-light` trên nền tối), offset 3px. Mọi nút/link ≥ 44×44px.
 
@@ -135,84 +138,80 @@ Khoảng cách: thang 8px. Lề ngang mobile 24px (+ `env(safe-area-inset-*)`).
 ## 4. Spec dải phim
 
 ### Kích thước
-| | Mobile (<768px) | ≥768px |
+| | Mobile (< 768px) | ≥ 768px |
 |---|---|---|
-| Khung ảnh | **150 × 100px** (tỉ lệ 3:2 cố định, `aspect-ratio: 3/2`) | 210 × 140px |
-| Khoảng cách giữa khung (đế phim) | 8px | 10px |
-| Rail lỗ phim (trên + dưới) | 20px mỗi bên | 24px |
-| Tổng chiều cao 1 hàng | 140px | 188px |
-| Ảnh | `object-fit: cover` — ảnh dọc/ngang nào cũng vừa | |
-| `sizes` | `150px` | `210px` (chọn 320w/480w) |
+| Khung ảnh | **180 × 120px** (3:2) | **240 × 160px** |
+| Khe giữa khung (đế phim) | 8px | 10px |
+| Rail lỗ phim (trên + dưới) | 22px mỗi bên | 26px |
+| Tổng chiều cao 1 hàng | 164px | 212px |
+| Lỗ phim | 8 × 11px, **10 lỗ/khung** | 10 × 13px, **13 lỗ/khung** |
+| Ảnh | `object-fit: cover`, `object-position` từ `focusX`/`focus` | |
+| `sizes` | `180px` | `240px` (chọn 360w/480w) |
 
 ### Lỗ phim (không dùng ảnh)
-Rail là `::before`/`::after` của **track** (chạy cùng khung, như phim thật), nền `--film`. Lỗ 8×11px, chu kỳ 18px, màu `--paper-2` (như phim soi trên bàn đèn). Bo góc vát 1px bằng 2 lớp gradient chồng:
-```css
-background:
-  repeating-linear-gradient(90deg, transparent 0 5px, var(--paper-2) 5px 13px, transparent 13px 18px) 0 50% / 100% 9px no-repeat,
-  repeating-linear-gradient(90deg, transparent 0 6px, var(--paper-2) 6px 12px, transparent 12px 18px) 0 50% / 100% 11px no-repeat,
-  var(--film);
-```
-Mép khung: `border-radius: 2px`, viền trong 1px `rgba(0,0,0,.5)` để tách ảnh khỏi đế.
+Mỗi ô (khung + nửa khe hai bên) tự vẽ rail của nó bằng nền `--film` + gradient, nên lặp bao nhiêu khung cũng liền mạch. Chu kỳ lỗ = (rộng khung + khe) / số lỗ. Lỗ màu `--paper-2` (như phim soi trên bàn đèn), bo góc vát 1px bằng 2 lớp chồng (thấp-rộng + cao-hẹp) cho mỗi rail. Mép khung: `border-radius: 2px`, viền trong 1px `rgba(0,0,0,.5)`.
 
 ### Chuyển động
 | | Hàng 1 | Hàng 2 |
 |---|---|---|
 | Hướng | sang trái | sang phải |
-| Tốc độ | **24 px/s** | **18 px/s** |
+| Tốc độ mobile | **29 px/s** | **22 px/s** |
+| Tốc độ ≥ 768px | **38 px/s** | **29 px/s** |
 | Keyframes | `translate3d(0,0,0) → translate3d(-50%,0,0)` | `translate3d(-50%,0,0) → translate3d(0,0,0)` |
 | Lệch pha | — | `animation-delay: calc(var(--dur) * -0.37)` |
 
-- `--dur` = (chiều rộng nửa track px) / (tốc độ px/s), JS tính và gán từng hàng → tốc độ đúng px/s ở mọi màn hình.
+- `--dur` = (số px của nửa track) / (tốc độ px/s), JS tính và gán từng hàng → đúng px/s ở mọi màn hình.
 - **Vòng lặp liền mạch**: track = [nửa A] + [nửa A nhân bản, `aria-hidden="true"`, `alt=""`]; `translateX(-50%)` đưa nửa sau về đúng vị trí nửa đầu.
-- **Tự lặp ảnh**: JS lặp danh sách ảnh của hàng cho đến khi nửa track ≥ `innerWidth + 1 khung`; tính lại khi đổi kích thước (debounce 200ms, chỉ khi bề rộng đổi).
-- **Chia ảnh**: ảnh lẻ → hàng 1, ảnh chẵn → hàng 2 (27 ảnh: hero + 13/13). Chỉ 1–2 ảnh thì cả hai hàng dùng chung danh sách, hàng 2 đảo thứ tự.
-- **Chỉ 1 ảnh**: mỗi khung lấy lần lượt 1 trong 6 biến thể `object-position` / `scale` (ảnh `transform: scale()` tĩnh trong khung `overflow:hidden`):
-  `20% 30% / 1.0 · 70% 40% / 1.15 · 45% 75% / 1.3 · 85% 25% / 1.1 · 30% 80% / 1.25 · 55% 50% / 1.45`.
-- Các khung lặp dùng **cùng URL** → trình duyệt tải mỗi ảnh một lần.
-- Chỉ animate `transform`; track có `will-change: transform`. IntersectionObserver đặt `animation-play-state: paused` khi dải phim ra khỏi màn hình.
-- Mép trái/phải section có 2 dải mờ 24px (`linear-gradient` từ `--ink` sang trong suốt), tĩnh, nằm trên track.
+- **Tự lặp ảnh**: JS lặp danh sách ảnh của hàng cho đến khi nửa track ≥ `innerWidth + 1 khung`; dựng lại khi bề rộng đổi (debounce 200ms).
+- **Chia ảnh**: ảnh lẻ → hàng 1, ảnh chẵn → hàng 2, **tối đa 14 ảnh mỗi hàng** (`optimize_images.py` lấy tối đa 28 ảnh dải phim, rải đều nếu nhiều hơn). 27 ảnh: hero + 13/13. Chỉ 1–2 ảnh thì hai hàng dùng chung danh sách, hàng 2 đảo thứ tự.
+- **Ít hơn 4 ảnh**: mỗi khung lấy lần lượt 1 trong 6 biến thể điểm nhìn / độ phóng, áp bằng `transform-origin` + `scale` trên `<img>` (ảnh 3:2 trong khung 3:2 không dư chỗ cho `object-position`):
+  `50% 50% / 1.0 · 20% 25% / 1.6 · 75% 35% / 1.35 · 40% 80% / 1.8 · 85% 70% / 1.5 · 30% 45% / 2.1`.
+- Các khung lặp dùng **cùng URL** → mỗi ảnh tải một lần. Ảnh đặt ở `data-src`, chỉ gán `src` khi dải phim cách viewport ≤ 600px.
+- **Dừng khi không cần**: IntersectionObserver + `visibilitychange` bật/tắt class `.is-running`. Chỉ khi có class này track mới `animation-play-state: running` và `will-change: transform`; khuất màn hình hoặc tab ẩn thì dừng và bỏ `will-change`.
+- Mép trái/phải có 2 dải mờ 24px (`--ink` sang trong suốt), tĩnh, nằm trên track.
 
 ### Áp grayscale ở lớp nào (để không giật trên máy tầm trung)
-- **Đúng**: `filter: grayscale(1) contrast(1.08) brightness(.88)` đặt trên **từng `<img>`** — phần tử tĩnh bên trong track. Track được nâng thành compositor layer (`will-change: transform`), filter chỉ raster **một lần** vào tile của layer; mỗi frame GPU chỉ dịch layer.
-- **Sai (cấm)**: filter trên track, trên `.film-row`, trên section hay `body` → filter chạy lại mỗi frame trên GPU / buộc raster lại layer.
-- Hero: filter trên `<img>`, chuyển động `transform` trên **wrapper** của ảnh, không trên chính `<img>`.
+- **Đúng**: `filter: grayscale(1) contrast(1.08) brightness(.88)` trên **từng `<img>`**, phần tử tĩnh bên trong track. Khi chạy, track là compositor layer; filter chỉ raster một lần vào tile của layer, mỗi frame GPU chỉ dịch layer.
+- **Sai (cấm)**: filter trên track, trên `.film__row`, trên section hay `body`.
+- Hero: filter trên `<img>`, chuyển động `transform` trên **wrapper**, không trên chính `<img>`.
 - Không bao giờ animate `filter`, `opacity` của lớp hạt, `background-position`.
 
 ### Hạt phim + vignette
-- Hạt: SVG `feTurbulence` (`baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"`) + `feColorMatrix` bão hòa 0, dạng data URI, tile 160px, `opacity: .07`. Chỉ phủ **hero và dải phim** (`::after` absolute trong section, `pointer-events:none`), không phủ khối giấy để chữ thân thư sắc nét. Hạt **tĩnh**.
-- Vignette: gradient radial ở hero (mục 3.1); dải phim dùng 2 dải mờ mép.
+- Hạt: SVG `feTurbulence` (`baseFrequency=".9" numOctaves="2" stitchTiles="stitch"`) + `feColorMatrix` bão hòa 0, dạng data URI, tile 160px, `opacity: .07`. Chỉ phủ **hero và dải phim** (`::after`, `pointer-events:none`), không phủ khối giấy. Hạt **tĩnh**.
+- Vignette: gradient radial ở hero; dải phim dùng 2 dải mờ mép.
 
 ---
 
 ## 5. Tương phản chữ trên nền ảnh chuyển động
 
-`scripts/check_contrast.py` mô phỏng: grayscale CSS (0.2126/0.7152/0.0722 trên sRGB) → `contrast(1.08)` → `brightness(.88)` → lấy **percentile 95** độ chói của từng vùng chữ → trộn lớp phủ `--ink` với alpha **nhỏ nhất** trong vùng → tỉ lệ WCAG. Chạy trên ảnh thật (cả khung và cắt dọc 390×844 như `object-fit: cover`) **và trên ảnh trắng tuyệt đối** → lớp phủ đủ cho mọi ảnh thay vào sau này.
+`scripts/check_contrast.py` mô phỏng: grayscale CSS (0.2126/0.7152/0.0722 trên sRGB) → `contrast(1.08)` → `brightness(.88)` → lấy **percentile 95** độ chói của từng vùng chữ → trộn lớp phủ `--ink` với alpha **nhỏ nhất** trong vùng → tỉ lệ WCAG. Chạy trên ảnh thật (cả khung và cắt dọc 390×844) **và trên ảnh trắng tuyệt đối**, nên lớp phủ đủ cho mọi ảnh thay vào sau này.
 
 | Vùng chữ (vị trí theo chiều cao hero) | alpha phủ tối thiểu | Ảnh tạm (cắt dọc) | **Worst case ảnh trắng** | Yêu cầu |
 |---|---|---|---|---|
-| Nhãn trên cùng 13px (0–10%) | .60 | 5.74:1 | **5.37:1** | 4.5 |
-| "LỄ TỐT NGHIỆP" 14px (55–65%) | .62 | 5.72:1 | **5.72:1** | 4.5 |
+| Nhãn trên cùng 16px (0–12%) | .60 | 5.80:1 | **5.37:1** | 4.5 |
+| "LỄ TỐT NGHIỆP" 16px (55–65%) | .62 | 5.72:1 | **5.72:1** | 4.5 |
 | Tên 44–64px (62–80%) | .69 | 7.23:1 | **7.23:1** | 3.0 |
-| Dòng phụ 15px (80–92%) | .80 | 8.58:1 | **8.12:1** | 4.5 |
-| "Kéo xuống" 13px (92–100%) | .86 | 7.44:1 | **6.88:1** | 4.5 |
+| Dòng phụ 16px (80–92%) | .80 | 8.58:1 | **8.12:1** | 4.5 |
+| "Kéo xuống" 16px (92–100%) | .86 | 7.44:1 | **6.88:1** | 4.5 |
 
-Ảnh tạm có P95 = 255 (áo trắng) ở hầu hết vùng — thực chất đã là worst case. Ràng buộc code: khối chữ dưới của hero **không được vượt lên trên 55%** chiều cao hero (CSS `max-height: 45%` cho khối đáy; hero tối thiểu 600px). Dải phim không có chữ đè ảnh.
+Ràng buộc code: khối chữ dưới của hero **không được vượt lên trên 55%** chiều cao hero (hero tối thiểu 600px). Dải phim không có chữ đè ảnh.
 
 ---
 
 ## 6. prefers-reduced-motion: reduce
-- Dừng mọi animation (hero trôi, dải phim, vạch nhạc).
-- JS **không nhân đôi** track; mỗi hàng thành vùng cuộn ngang thủ công: `overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain`, khung `scroll-snap-align: start`, `tabindex="0"`, `role="region"`, `aria-label="Dải ảnh, vuốt ngang để xem"`.
-- Hiện dòng gợi ý "Vuốt ngang để xem" (13px `--muted-dark`) dưới nhãn dải phim.
+- Dừng mọi animation (hero trôi, dải phim, vạch nhạc); không bật `will-change`.
+- JS **không nhân đôi** track; mỗi hàng thành vùng cuộn ngang thủ công: `overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain`, khung `scroll-snap-align: start`.
+- Hiện dòng gợi ý "Vuốt ngang để xem" (16px `--muted-dark`) dưới nhãn dải phim; ẩn 2 dải mờ mép.
 
 ---
 
 ## 7. Ảnh và ngân sách tải
-- `optimize_images.py` sinh: **hero** dạng `<picture>` — dọc (`orientation: portrait`) 720w/1080w cắt 9:16 quanh `object-position`; ngang 960w/1600w — WebP q≈78 (hero giảm q đến khi ≤150KB); **dải phim** 320w/480w cắt 3:2; `og.jpg` 1200×630 (đen trắng nung sẵn, vì ảnh preview Zalo/Facebook không có CSS filter); `photos.json`.
-- Mọi `<img>` có `width`/`height`, `decoding="async"`; `loading="lazy"` trừ hero (`fetchpriority="high"`).
-- Ước tính lần tải đầu: HTML+CSS+JS ~25KB + font 128KB + hero ≤150KB ≈ **≤300KB** (ngân sách 600KB). Dải phim (~26 × 15–20KB) tải sau khi cuộn tới.
-- Ảnh lưu màu, đen trắng bằng CSS. Phương án dự phòng nếu vượt ngân sách: nung grayscale vào file (giảm ~20–30%).
+- `optimize_images.py` sinh: **hero** dọc 720w/1080w (cắt 9:16 quanh `focusX`/`focus`) và ngang 960w/1600w, WebP, hạ quality đến khi **≤ 150 KB**; **dải phim** 360w/480w cắt 3:2, mỗi ảnh **≤ 20 KB**, in tổng dung lượng mỗi bộ và cảnh báo khi vượt **450 KB**; `og.jpg` 1200×630 (đen trắng nung sẵn, vì ảnh xem trước của Zalo/Facebook không có CSS filter); `photos.json` (`hero`, `strip[]` với `focus` dọc mặc định 30% và `focusX` ngang mặc định 50%, `audio`). Cờ `--gray` nung đen trắng vào file nếu cần giảm dung lượng.
+- Mọi `<img>` có `width`/`height`, `decoding="async"`; hero `fetchpriority="high"`.
+- Lần tải đầu: HTML + CSS + JS ~44 KB (chưa nén), font 81 KB, hero ≤ 150 KB → **≤ 300 KB** (ngân sách 600 KB). Đo Slow 4G: 194–260 KB, tải xong 2.4–2.6s. Dải phim tải sau khi cuộn tới.
+- Ảnh lưu màu, đen trắng bằng CSS.
 
-## 8. Ngoài phạm vi bản Việt đầu tiên (P2)
-- Số khung kiểu phim Kodak in trên rail (đã đề xuất ở Bước 1) — để sau khi bản chạy được ổn định.
-- Bản tiếng Anh (chỉ lời chào, thông tin sự kiện, nút) — sau khi duyệt bản Việt.
+## 8. Để sau (P2)
+- Bản đồ bấm-mới-tải.
+- Số khung kiểu phim Kodak in trên rail.
+- Địa chỉ đang xuất hiện 3 lần trên trang (khối thông tin, đường đến, file lịch).
