@@ -521,23 +521,32 @@ a { color: inherit; }
 .info { background: var(--bg-2); padding: 56px 0 64px; }
 .slate > div {
   display: grid;
-  gap: 4px;
+  grid-template-columns: 28px 1fr;
+  column-gap: 16px;
+  row-gap: 2px;
   padding: 20px 0;
   border-top: 1px solid var(--rule);
 }
 .slate > div:last-child { border-bottom: 1px solid var(--rule); }
-.slate dt { color: var(--fg-muted); }
-.slate dd { margin: 0; }
+.slate .ico {
+  grid-row: 1 / span 2;
+  width: 28px; height: 28px;
+  margin-top: 2px;
+  fill: none; stroke: var(--copper); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round;
+}
+.slate dt { grid-column: 2; color: var(--fg-muted); }
+.slate dd { grid-column: 2; margin: 0; }
 .slate dd p + p { margin-top: 2px; }
 .slate__big {
   font: 600 32px/1.22 var(--serif);
   font-variant-numeric: lining-nums tabular-nums;
   color: var(--fg);
 }
-.slate__big--wine { color: var(--fg); }
-@media (min-width: 560px) {
-  .slate > div { grid-template-columns: 160px 1fr; gap: 16px; align-items: baseline; }
-}
+/* Ngày: số to | tháng, năm · thứ */
+.date { display: flex; align-items: center; gap: 16px; }
+.date__num { font: 600 64px/1 var(--serif); font-variant-numeric: lining-nums; color: var(--fg); }
+.date__bar { width: 1px; height: 44px; background: var(--copper); flex: none; }
+.date__txt { font-size: 17px; line-height: 1.5; }
 
 /* ---------- 3b. Lời tri ân, Hẹn gặp (vị trí tạm, sẽ chỉnh theo thiết kế sau) ---------- */
 .thanks { padding: 64px 0; background: var(--bg); }
