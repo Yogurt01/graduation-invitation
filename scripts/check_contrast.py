@@ -22,35 +22,35 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # --- Phải khớp với css (xem docs/design.md) ---------------------------------
 FILTER = {"contrast": 1.08, "brightness": 0.88}
-OVERLAY_RGB = (12, 11, 10)  # --ink
+OVERLAY_RGB = (13, 20, 16)  # --hero-shade (rêu đêm rất sẫm, tối hơn --bg để giữ tương phản chữ trên ảnh)
 # Mỗi vùng chữ: (tên, vùng theo tỉ lệ khung hero [y0, y1], alpha lớp phủ NHỎ NHẤT trong vùng, màu chữ, cỡ lớn?)
 ZONES = [
     # Gradient lớp phủ hero (css/site.css .hero__shade): 0% .60 · 12% .60 · 32% .15 · 45% .15 · 55% .62 · 62% .78 · 80% .80 · 92% .86 · 100% .90
-    ("Nhãn trên cùng (16px caps)", (0.00, 0.12), 0.60, "#F2EDE3", False),
-    ("Tên dịp (16px caps)", (0.55, 0.65), 0.62, "#F2EDE3", False),
+    ("Nhãn trên cùng (16px caps)", (0.00, 0.12), 0.60, "#EFE8D8", False),
+    ("Tên dịp (16px caps)", (0.55, 0.65), 0.62, "#EFE8D8", False),
     ("Tên người mời (42-76px, đỏ sáng)", (0.62, 0.80), 0.78, "#E2665F", True),
-    ("Dòng phụ (16px)", (0.80, 0.92), 0.80, "#D9D3C7", False),
-    ("Gợi ý cuộn (16px)", (0.92, 1.00), 0.86, "#B8B2A6", False),
+    ("Dòng phụ (16px)", (0.80, 0.92), 0.80, "#D8D3C2", False),
+    ("Gợi ý cuộn (16px)", (0.92, 1.00), 0.86, "#BDBBA9", False),
 ]
 P = 95
 # Cặp màu chữ/nền cố định của bảng màu: (tên, chữ, nền, cỡ lớn?)
 PALETTE = [
-    ("Chữ chính trên giấy", "#1A1816", "#F2EDE3", False),
-    ("Chữ phụ trên giấy", "#5E574E", "#F2EDE3", False),
-    ("Vang (ngày giờ, tiêu đề) trên giấy", "#7A1F2B", "#F2EDE3", False),
-    ("Chữ chính trên giấy sẫm (khối thông tin)", "#1A1816", "#E8E1D3", False),
-    ("Chữ phụ trên giấy sẫm", "#5E574E", "#E8E1D3", False),
-    ("Vang trên giấy sẫm", "#7A1F2B", "#E8E1D3", False),
-    ("Chữ ngà trên nút vang", "#F2EDE3", "#7A1F2B", False),
-    ("Chữ ngà trên nền mực", "#F2EDE3", "#0C0B0A", False),
-    ("Tên riêng đỏ sáng trên nền mực", "#E2665F", "#0C0B0A", False),
-    ("Tên riêng đỏ sáng trên đế phim", "#E2665F", "#1E1915", False),
-    ("Tên riêng đỏ đậm trên giấy", "#A3242B", "#F2EDE3", False),
-    ("Tên riêng đỏ đậm trên giấy sẫm", "#A3242B", "#E8E1D3", False),
-    ("Chữ phụ trên nền mực", "#B8B2A6", "#0C0B0A", False),
-    ("Vang sáng trên nền mực", "#C96B78", "#0C0B0A", False),
-    ("Lỗ phim (giấy) trên đế phim — đồ họa 3:1", "#E8E1D3", "#1E1915", True),
-    ("Viền nút phụ (vang) trên giấy — UI 3:1", "#7A1F2B", "#F2EDE3", True),
+    ("Chữ chính trên nền", "#EFE8D8", "#1C2A23", False),
+    ("Chữ chính trên nền 2 (khối thông tin, hẹn gặp)", "#EFE8D8", "#22342A", False),
+    ("Chữ phụ trên nền", "#BDBBA9", "#1C2A23", False),
+    ("Chữ phụ trên nền 2", "#BDBBA9", "#22342A", False),
+    ("Chữ phụ trên nền sâu (dải phim, khung cuối)", "#BDBBA9", "#141F19", False),
+    ("Đồng (tiêu đề, nút) trên nền", "#C2A06A", "#1C2A23", False),
+    ("Đồng trên nền 2", "#C2A06A", "#22342A", False),
+    ("Chữ nền trên nút đồng", "#1C2A23", "#C2A06A", False),
+    ("Tên riêng đỏ trên nền (chữ lớn >= 40px)", "#E2665F", "#1C2A23", True),
+    ("Tên riêng đỏ trên nền 2 (chữ lớn >= 40px)", "#E2665F", "#22342A", True),
+    ("Tên riêng đỏ trên nền sâu (chữ lớn >= 40px)", "#E2665F", "#141F19", True),
+    ("Tên riêng đỏ đậm trên tờ giấy / phong bì", "#A3242B", "#F2EDE0", False),
+    ("Chữ trên tờ giấy", "#1D1F1B", "#F2EDE0", False),
+    ("Chữ phụ trên tờ giấy", "#5E574E", "#F2EDE0", False),
+    ("Lỗ phim (giấy) trên đế phim — đồ họa 3:1", "#E8E1D3", "#0F1712", True),
+    ("Đường kẻ đồng trên nền — đồ họa 3:1", "#C2A06A", "#1C2A23", True),
 ]
 # ---------------------------------------------------------------------------
 
