@@ -58,6 +58,14 @@ PALETTE = [
     ("Màn mở đầu: dòng chào ngà trên sao đã giảm còn 12% (worst case)", "#EFE8D8", "#23262C", False),
     ("Màn mở đầu: tên đỏ sáng trên sao đã giảm còn 12% (chữ lớn)", "#E2665F", "#23262C", True),
     ("Hẹn gặp: chữ ngà trên trời đêm", "#EFE8D8", "#070B14", False),
+    ("Kính (ảnh tối nhất (đen)): chữ chính", "#1D1F1B", "#9E9A8F", False),
+    ("Kính (ảnh tối nhất (đen)): chữ phụ #2F322B", "#2F322B", "#9E9A8F", False),
+    ("Kính (ảnh tối nhất (đen)): đồng đậm #5E4724 (icon, đồ họa 3:1)", "#5E4724", "#9E9A8F", True),
+    ("Kính (ảnh tối nhất (đen)): nút đồng, chữ nền #E3E6DC", "#E3E6DC", "#7D6232", False),
+    ("Kính (ảnh sáng nhất (trắng)): chữ chính", "#1D1F1B", "#F4F0E5", False),
+    ("Kính (ảnh sáng nhất (trắng)): chữ phụ #2F322B", "#2F322B", "#F4F0E5", False),
+    ("Kính (ảnh sáng nhất (trắng)): đồng đậm #5E4724 (icon, đồ họa 3:1)", "#5E4724", "#F4F0E5", True),
+    ("Kính (ảnh sáng nhất (trắng)): nút đồng, chữ nền #E3E6DC", "#E3E6DC", "#7D6232", False),
     ("Con dấu: chữ nhạt trên đỏ sáp", "#F3D9D3", "#A3242B", True),
 ]
 # ---------------------------------------------------------------------------

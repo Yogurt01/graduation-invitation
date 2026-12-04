@@ -305,6 +305,31 @@
   var eagerImages = false;
 
   // Nền lưới ảnh của "Lời tri ân": lặp ảnh dải phim từ photos.json, tải khi gần vào màn hình
+  // Dải ảnh dưới bảng kính của khối thông tin: ảnh đầu tiên trong photos.json
+  function buildInfoPhoto() {
+    var box = document.querySelector(".info__photo");
+    if (!box || !photos) return;
+    var p = (photos.strip || []).filter(function (q) { return q && /^strip-\d{2,3}$/.test(q.id); })[0];
+    if (!p) return;
+    var img = document.createElement("img");
+    img.alt = "";
+    img.decoding = "async";
+    img.width = 480;
+    img.height = 320;
+    img.setAttribute("data-src", "assets/photos/" + p.id + "-480.webp");
+    img.setAttribute("data-srcset", "assets/photos/" + p.id + "-480.webp 480w");
+    box.textContent = "";
+    box.appendChild(img);
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { loadImg(img); io.disconnect(); }
+      }, { rootMargin: "600px 0px" });
+      io.observe(box);
+    } else {
+      loadImg(img);
+    }
+  }
+
   function buildThanksBg() {
     var bg = document.querySelector(".thanks__bg");
     if (!bg || !photos) return;
@@ -898,6 +923,7 @@
       }
       buildFilm();
       buildThanksBg();
+      buildInfoPhoto();
       if (photos.audio) setupMusic(photos.audio);
     });
 })();

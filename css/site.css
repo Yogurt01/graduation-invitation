@@ -680,7 +680,29 @@ a { color: inherit; }
 .is-personalizing [data-personal] { visibility: hidden; }
 
 /* ---------- 3. Thông tin (bảng slate) ---------- */
-.info { background: var(--bg-2); padding: 56px 0 64px; }
+.info { position: relative; overflow: hidden; background: var(--bg-2); padding: 56px 0 64px; }
+/* Dải ảnh đen trắng dưới bảng kính (JS gắn ảnh từ photos.json). Lớp ngà 25% nâng đáy sáng để chữ trên kính luôn đủ tương phản. */
+.info__photo { position: absolute; inset: 0; overflow: hidden; }
+.info__photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.info__photo::after { content: ""; position: absolute; inset: 0; background: rgba(239, 232, 216, .25); }
+.info .wrap { position: relative; }
+/* Kính mờ (đặt lên ảnh tĩnh, không đặt lên phần tử đang chuyển động) */
+.glass-panel {
+  padding: 4px 22px 28px;
+  border-radius: 16px;
+  background: rgba(239, 232, 216, .55);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, .45);
+  box-shadow: 0 8px 24px -14px rgba(0, 0, 0, .3);
+  /* màu chữ phụ và đồng đậm hơn một bậc để đạt tương phản trên kính khi ảnh tối nhất */
+  --fg-muted: #2F322B;
+  --copper: #5E4724;
+  --rule: rgba(94, 71, 36, .55);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel { background: #D8D6CA; }
+}
 .slate > div {
   display: grid;
   grid-template-columns: 28px 1fr;
