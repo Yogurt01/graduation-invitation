@@ -259,6 +259,6 @@ Nền `--bg #E3E6DC`; nền khối phụ (thông tin, hẹn gặp) `--bg-2 #EEF0
 | Tên đỏ sáng `#E2665F` / `#1D1F1B` (chữ lớn) | 4.98:1 | 3 |
 | Màn mở đầu: ngà · tên đỏ / `#0C0B0A` | 16.11 · 5.90:1 | 4.5 |
 | Chữ nhạt `#F3D9D3` / sáp đỏ `#A3242B` | 5.51:1 | 3 |
-| Tên đỏ sáng trên ảnh hero (worst case ảnh trắng) | 3.12:1 | 3 |
+| Tên đỏ sáng trên ảnh hero (worst case ảnh trắng, lớp phủ .84) | 3.92:1 | 3 |
 
 `scripts/check_contrast.py` đã cập nhật: tất cả đạt.
