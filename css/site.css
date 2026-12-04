@@ -550,11 +550,43 @@ a { color: inherit; }
   background: var(--black);
   color: var(--fg);
 }
-/* Hiện từng phần (js/main.js, setupHeroSeq): nền 900ms, rồi từng phần tử data-seq fade + dịch 12px */
-.js .hero__media, .js .hero__shade { opacity: 0; transition: opacity .9s ease-out; }
+/* Hiện như đang viết tay (js/main.js, setupHeroSeq đặt --d = độ trễ, --dur = thời lượng cho từng phần tử):
+   1) ảnh nền mờ dần vào 800ms; 2) lớp tối phủ lên 1000ms; 3) từng dòng từ trên xuống: chữ viết tay (Imperial Script,
+   data-seq="write") quét mặt nạ trái -> phải 900ms, chữ in (data-seq="fade") fade + dịch lên 10px 300ms, cách nhau 150ms;
+   4) bảng ngày/giờ/địa điểm fade + dịch lên 500ms; 5) gợi ý cuộn. .is-done = hoàn tất ngay (cuộn/chạm/phím, reduced-motion). */
+.js .hero__media, .js .hero__shade { opacity: 0; }
+.js .hero__media { transition: opacity .8s ease-out; }
+.js .hero__shade { transition: opacity 1s ease-in-out .8s; }
 .js .hero.is-go .hero__media, .js .hero.is-go .hero__shade { opacity: 1; }
-.js .hero [data-seq] { opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity .6s ease-out, transform .6s ease-out; }
-.js .hero.is-go [data-seq] { opacity: 1; transform: none; }
+.js .hero [data-seq="fade"], .js .hero [data-seq="info"] {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity var(--dur, .3s) ease-out var(--d, 0s), transform var(--dur, .3s) ease-out var(--d, 0s);
+}
+.js .hero [data-seq="info"] { transform: translate3d(0, 16px, 0); }
+.js .hero.is-go [data-seq="fade"], .js .hero.is-go [data-seq="info"] { opacity: 1; transform: none; }
+/* Chữ viết tay: mặt nạ rộng 250%, đẩy hết sang phải (che kín 100%), quét về 0. Đệm ngang + margin âm để nét thừa của chữ không bị cắt khi đang quét. */
+.js .hero [data-seq="write"] {
+  padding-left: .3em;
+  padding-right: .3em;
+  margin-left: -.3em;
+  margin-right: -.3em;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 40%, transparent 48%);
+  mask-image: linear-gradient(90deg, #000 0, #000 40%, transparent 48%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  transition-property: -webkit-mask-position, mask-position;
+  transition-duration: var(--dur, .9s), var(--dur, .9s);
+  transition-timing-function: linear, linear;
+  transition-delay: var(--d, 0s), var(--d, 0s);
+}
+.js .hero.is-go [data-seq="write"] { -webkit-mask-position: 0 0; mask-position: 0 0; }
+.js .hero.is-written [data-seq="write"] { -webkit-mask-image: none; mask-image: none; }
+.js .hero.is-done .hero__media, .js .hero.is-done .hero__shade, .js .hero.is-done [data-seq], .js .hero.is-done .hero__scroll { transition: none !important; }
 .hero__media {
   position: absolute;
   inset: 0;
@@ -612,9 +644,10 @@ a { color: inherit; }
   padding-bottom: calc(72px + var(--sab));
 }
 .hero__text { display: flex; flex-direction: column; align-items: flex-start; }
-.hero__title { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 24px; font-weight: 400; }
-.hero__t1 { font: 400 clamp(60px, 8vw, 88px)/1.3 var(--script); }
-.hero__t2 { font: 500 clamp(18px, 2vw, 24px)/1.75 var(--serif); letter-spacing: .3em; text-transform: uppercase; color: var(--fg); }
+.hero__title { font: 400 clamp(56px, 7.2vw, 88px)/1.3 var(--script); text-wrap: balance; }
+.hero__t1 { color: var(--name); }
+.hero__t2 { color: var(--fg); }
+.hero__title { text-shadow: 0 0 14px rgba(14, 15, 13, .75), 0 1px 2px rgba(14, 15, 13, .6); }
 .hero__rule { display: block; width: 56px; height: 2px; margin: 4px 0 22px; background: var(--name); }
 .hero__invite, .hero__small, .hero__degree { color: var(--fg-soft); letter-spacing: .16em; }
 .hero__addr {
@@ -625,13 +658,13 @@ a { color: inherit; }
   color: var(--name);
   text-wrap: balance;
 }
-.hero__t1, .hero__addr, .hero__name { text-shadow: 0 0 14px rgba(14, 15, 13, .75), 0 1px 2px rgba(14, 15, 13, .6); }
+.hero__addr, .hero__name { text-shadow: 0 0 14px rgba(14, 15, 13, .75), 0 1px 2px rgba(14, 15, 13, .6); }
 .hero__addr::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 2px; background: var(--name); }
 .hero__small { margin-top: 18px; text-wrap: balance; }
 .hero__name {
   margin-top: 4px;
-  font: 400 clamp(56px, 9vw, 120px)/1.3 var(--script);
-  text-wrap: balance;
+  font: 400 clamp(56px, 9vw, 120px)/1.3 var(--script); /* JS (fitName) đặt lại font-size theo bề rộng khung chữ, 34-120px */
+  white-space: nowrap;
 }
 .hero__degree { margin-top: 10px; letter-spacing: .18em; font-weight: 500; color: var(--fg); }
 
@@ -661,7 +694,7 @@ a { color: inherit; }
 @keyframes scroll-dot { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(36px); opacity: 0; } }
 .hero__scroll.is-away { opacity: 0; }
 .js .hero__scroll { opacity: 0; }
-.js .hero.is-go .hero__scroll { opacity: 1; transition: opacity .6s ease-out 1.9s; }
+.js .hero.is-go .hero__scroll { opacity: 1; transition: opacity .6s ease-out var(--d, 0s); }
 .js .hero.is-go .hero__scroll.is-away { opacity: 0; transition-delay: 0s; transition-duration: .4s; }
 
 /* Bảng thông tin trong hero: kính mờ trong (tối), 3 dòng */
@@ -1054,7 +1087,7 @@ a { color: inherit; }
 /* ---------- prefers-reduced-motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hero__media { animation: none; transform: none; }
-  .js .hero__media, .js .hero__shade, .js .hero [data-seq] { opacity: 1; transform: none; transition: none !important; }
+  .js .hero__media, .js .hero__shade, .js .hero [data-seq] { opacity: 1; transform: none; transition: none !important; -webkit-mask-image: none; mask-image: none; }
   .intro__grain, .env, .intro__greet, .intro__greet.is-write, .intro .sky { animation: none; }
   .intro__greet { -webkit-mask-image: none; mask-image: none; }
   .seal__hand { display: none; }

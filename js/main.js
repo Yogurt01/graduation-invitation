@@ -892,7 +892,6 @@
    *    Chỉ ẩn khi <html class="js">; lỗi thì gỡ hết lớp .rv để nội dung hiện bình thường.
    * ------------------------------------------------------------------ */
   var REVEAL = [
-    ".hero__top .label", ".hero__occasion", ".hero__name", ".hero__sub", ".hero__cue",
     ".letter__greeting", ".letter__note", ".letter__body p", ".letter__sign",
     ".slate > div", ".info .actions > *",
     ".sheet", ".thanks__title", ".thanks__line", ".thanks__sign",
@@ -948,8 +947,10 @@
   }
   whenIntroDone(maybeReveal);
 
-  /* Hero hiện từng phần sau màn mở đầu: ảnh nền mờ dần vào 900ms, rồi mỗi phần tử [data-seq]
-     fade + dịch lên 12px, cách nhau 120ms (độ trễ đặt ở đây, hiệu ứng ở CSS .js .hero). */
+  /* Hero hiện như đang viết tay (hiệu ứng ở CSS .js .hero [data-seq]; ở đây chỉ tính độ trễ):
+     ảnh nền 800ms -> lớp tối 1000ms -> từng dòng từ trên xuống (viết tay 900ms, chữ in 300ms, cách nhau 150ms)
+     -> bảng thông tin 500ms -> gợi ý cuộn. Cuộn/chạm/bấm phím trong lúc đang hiện: hoàn tất ngay. */
+  var SEQ = { media: 800, shade: 1000, write: 900, fade: 300, info: 500, gap: 150 };
   function setupHeroSeq(hero) {
     var cue = hero.querySelector(".hero__scroll");
     if (cue) {
@@ -957,10 +958,60 @@
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
     }
-    hero.querySelectorAll("[data-seq]").forEach(function (el, i) {
-      el.style.transitionDelay = (900 + i * 120) + "ms";
+    var t = SEQ.media + SEQ.shade;
+    hero.querySelectorAll("[data-seq]").forEach(function (el) {
+      var kind = el.getAttribute("data-seq");
+      var dur = SEQ[kind] || SEQ.fade;
+      el.style.setProperty("--d", t + "ms");
+      el.style.setProperty("--dur", dur + "ms");
+      t += dur + SEQ.gap;
     });
-    whenIntroDone(function () { hero.classList.add("is-go"); });
+    if (cue) cue.style.setProperty("--d", t + "ms");
+    var total = t + 600;
+
+    var EVENTS = ["wheel", "touchstart", "pointerdown", "keydown", "scroll"];
+    var timer = 0, t0 = 0, finished = false;
+    function settle() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      EVENTS.forEach(function (n) { document.removeEventListener(n, complete, true); });
+      hero.classList.add("is-written"); // gỡ mặt nạ khỏi chữ viết tay
+    }
+    function complete() {
+      if (performance.now() - t0 < 80) return;   // bỏ qua chính cú chạm/phím vừa tắt màn mở đầu
+      hero.classList.add("is-done");
+      settle();
+    }
+    whenIntroDone(function () {
+      hero.classList.add("is-go");
+      if (reduceMQ.matches) { hero.classList.add("is-done"); settle(); return; }
+      t0 = performance.now();
+      EVENTS.forEach(function (n) { document.addEventListener(n, complete, { capture: true, passive: true }); });
+      timer = setTimeout(settle, total);
+    });
+  }
+
+  /* "Nguyễn Hữu Bền" luôn một hàng: cỡ chữ co theo bề rộng khung chữ (đo sau khi font tải), 34-120px. */
+  function fitName(hero) {
+    var p = hero.querySelector(".hero__name");
+    var box = hero.querySelector(".hero__text");
+    var span = p && p.querySelector(".name");
+    if (!p || !box || !span) return;
+    var MIN = 34, MAX = 120;
+    function fit() {
+      p.style.fontSize = "100px";
+      var inner = box.clientWidth;
+      var w = span.getBoundingClientRect().width;
+      if (!w || !inner) return;
+      var size = Math.floor(100 * inner / w * 0.985);  // chừa 1.5% cho nét chữ thừa
+      p.style.fontSize = Math.max(MIN, Math.min(MAX, size)) + "px";
+    }
+    fit();
+    var load = document.fonts && document.fonts.load ? document.fonts.load('400 100px "Imperial Script"', "Nguyễn Hữu Bền") : Promise.resolve();
+    Promise.resolve(load).then(function () { return document.fonts && document.fonts.ready; }).catch(function () {}).then(fit);
+    var rt;
+    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(fit, 120); });
   }
 
   /* ------------------------------------------------------------------
@@ -976,7 +1027,7 @@
   setupMeetSky();
   setupCopy();
   var hero = document.querySelector(".hero");
-  if (hero) { watchRunning(hero); setupHeroSeq(hero); }
+  if (hero) { watchRunning(hero); setupHeroSeq(hero); fitName(hero); }
   setupFilm();
 
   fetch("assets/photos/photos.json", { cache: "no-cache" })
