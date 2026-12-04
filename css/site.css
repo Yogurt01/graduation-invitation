@@ -69,7 +69,7 @@
   --sheet-muted: #5E574E;
   --name-sheet: #A3242B;    /* tên riêng trên nền sáng (tờ giấy, phong bì) */
   --film: #0F1712;
-  --hole-color-x: #E8E1D3;
+  --hole-color: #E8E1D3;
 
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --script: "Imperial Script", "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -685,11 +685,11 @@ a { color: inherit; }
   --tile: calc((var(--frame-w) + var(--gap)) / var(--holes));
   --hole: linear-gradient(90deg,
       transparent calc(50% - var(--hole-w) / 2),
-      var(--hole-color-x) calc(50% - var(--hole-w) / 2) calc(50% + var(--hole-w) / 2),
+      var(--hole-color) calc(50% - var(--hole-w) / 2) calc(50% + var(--hole-w) / 2),
       transparent calc(50% + var(--hole-w) / 2));
   --hole-n: linear-gradient(90deg,
       transparent calc(50% - var(--hole-w) / 2 + 1px),
-      var(--hole-color-x) calc(50% - var(--hole-w) / 2 + 1px) calc(50% + var(--hole-w) / 2 - 1px),
+      var(--hole-color) calc(50% - var(--hole-w) / 2 + 1px) calc(50% + var(--hole-w) / 2 - 1px),
       transparent calc(50% + var(--hole-w) / 2 - 1px));
   flex: none;
   width: calc(var(--frame-w) + var(--gap));
