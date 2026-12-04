@@ -26,5 +26,6 @@ GROUPS = {
     "thayco":  {"greeting": "Kính gửi {name}", "self": "em",   "signature": "Em, Nguyễn Hữu Bến"},
     "giadinh": {"greeting": "Gửi {name}",      "self": "con",  "signature": "Nguyễn Hữu Bến"},
     "banbe":   {"greeting": "Gửi {given}",      "self": "mình", "signature": "Bến"},
+    "banrieng": {"greeting": "Gửi {given}",     "self": "mình", "signature": "Bến"},  # bạn riêng: mình - cậu
 }
 NOTE_MAX_WORDS = 40

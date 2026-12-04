@@ -45,6 +45,16 @@
         "Chiều Chủ nhật này, {self} mong được đón {you} ở trường, cùng chụp vài tấm ảnh kỷ niệm."
       ],
       arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh\u00a0I."
+    },
+    // Bạn riêng (không thuộc nhóm bạn bè chung): mình - cậu, thân thư như giadinh
+    banrieng: {
+      self: "mình",
+      you: "cậu",
+      signature: "Bến",
+      body: [
+        "{Self} tốt nghiệp rồi.",
+        "Chiều Chủ nhật này, {self} mong được đón {you} ở trường, cùng chụp vài tấm ảnh kỷ niệm."
+      ]
     }
   };
 

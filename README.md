@@ -14,7 +14,7 @@ Muốn đổi chỗ cắt ảnh: sửa `focus` (dọc, %) / `focusX` (ngang, %) 
 cp guests.sample.csv guests.csv        # lần đầu: xóa 5 dòng mẫu, điền khách thật (guests.csv không lên git)
 python3 scripts/make_links.py --prune  # sinh guests/<id>.json + links.csv, xóa file khách mẫu
 ```
-Cột: `name, group (thayco|giadinh|banbe), greeting, note (≤ 40 chữ), id (để trống), self, you`. Cột `you` là danh xưng người nhận, vd. thầy, cô, bác, cả nhà. Để trống thì tự suy từ chữ đầu của tên ("gia đình …" thành "cả nhà"). Cột khác (phone, email…) bị bỏ qua. Chạy lại bao nhiêu lần cũng được, id đã có không đổi. Link gửi khách nằm trong `links.csv`.
+Cột: `name, group (thayco|giadinh|banbe|banrieng), greeting, note (≤ 40 chữ), id (để trống), self, you`. Cột `you` là danh xưng người nhận, vd. thầy, cô, bác, cả nhà. Để trống thì tự suy từ chữ đầu của tên ("gia đình …" thành "cả nhà"). Cột khác (phone, email…) bị bỏ qua. Chạy lại bao nhiêu lần cũng được, id đã có không đổi. Link gửi khách nằm trong `links.csv`.
 
 ## Deploy
 Sửa `BASE_URL` trong `scripts/config.py` thành `https://<user>.github.io/<repo>/`, chạy lại `make_links.py`, rồi:
