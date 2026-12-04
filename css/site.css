@@ -50,6 +50,8 @@
   --sub-dark: #D9D3C7;
   --muted-dark: #B8B2A6;
   --rule: rgba(26, 24, 22, .18);
+  --name: #A3242B;        /* tên riêng trên nền sáng */
+  --name-dark: #E2665F;   /* tên riêng trên nền tối */
 
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --script: "Great Vibes", "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -135,6 +137,10 @@ a { color: inherit; }
 
 :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
 .on-dark :focus-visible { outline-color: var(--wine-light); }
+
+/* Tên riêng (tên khách, tên chủ tiệc) */
+.name { color: var(--name); }
+.on-dark .name { color: var(--name-dark); }
 
 /* ---------- Nút ---------- */
 .btn {
@@ -269,7 +275,7 @@ a { color: inherit; }
       rgba(12, 11, 10, .15) 32%,
       rgba(12, 11, 10, .15) 45%,
       rgba(12, 11, 10, .62) 55%,
-      rgba(12, 11, 10, .72) 65%,
+      rgba(12, 11, 10, .78) 62%,
       rgba(12, 11, 10, .80) 80%,
       rgba(12, 11, 10, .86) 92%,
       rgba(12, 11, 10, .90) 100%);

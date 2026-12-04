@@ -25,10 +25,10 @@ FILTER = {"contrast": 1.08, "brightness": 0.88}
 OVERLAY_RGB = (12, 11, 10)  # --ink
 # Mỗi vùng chữ: (tên, vùng theo tỉ lệ khung hero [y0, y1], alpha lớp phủ NHỎ NHẤT trong vùng, màu chữ, cỡ lớn?)
 ZONES = [
-    # Gradient lớp phủ hero (css/site.css .hero__shade): 0% .60 · 12% .60 · 32% .15 · 45% .15 · 55% .62 · 65% .72 · 80% .80 · 92% .86 · 100% .90
+    # Gradient lớp phủ hero (css/site.css .hero__shade): 0% .60 · 12% .60 · 32% .15 · 45% .15 · 55% .62 · 62% .78 · 80% .80 · 92% .86 · 100% .90
     ("Nhãn trên cùng (16px caps)", (0.00, 0.12), 0.60, "#F2EDE3", False),
     ("Tên dịp (16px caps)", (0.55, 0.65), 0.62, "#F2EDE3", False),
-    ("Tên người mời (44-64px)", (0.62, 0.80), 0.69, "#F2EDE3", True),
+    ("Tên người mời (42-76px, đỏ sáng)", (0.62, 0.80), 0.78, "#E2665F", True),
     ("Dòng phụ (16px)", (0.80, 0.92), 0.80, "#D9D3C7", False),
     ("Gợi ý cuộn (16px)", (0.92, 1.00), 0.86, "#B8B2A6", False),
 ]
@@ -43,6 +43,10 @@ PALETTE = [
     ("Vang trên giấy sẫm", "#7A1F2B", "#E8E1D3", False),
     ("Chữ ngà trên nút vang", "#F2EDE3", "#7A1F2B", False),
     ("Chữ ngà trên nền mực", "#F2EDE3", "#0C0B0A", False),
+    ("Tên riêng đỏ sáng trên nền mực", "#E2665F", "#0C0B0A", False),
+    ("Tên riêng đỏ sáng trên đế phim", "#E2665F", "#1E1915", False),
+    ("Tên riêng đỏ đậm trên giấy", "#A3242B", "#F2EDE3", False),
+    ("Tên riêng đỏ đậm trên giấy sẫm", "#A3242B", "#E8E1D3", False),
     ("Chữ phụ trên nền mực", "#B8B2A6", "#0C0B0A", False),
     ("Vang sáng trên nền mực", "#C96B78", "#0C0B0A", False),
     ("Lỗ phim (giấy) trên đế phim — đồ họa 3:1", "#E8E1D3", "#1E1915", True),

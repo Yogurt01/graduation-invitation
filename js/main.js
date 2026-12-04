@@ -79,6 +79,43 @@
               .replace(/\{you\}/g, you).replace(/\{You\}/g, cap(you));
   }
 
+  // Gán text, bọc tên riêng (needle đầu tiên tìm thấy, đứng riêng như một từ) trong <span class="name">.
+  // Chỉ dùng createElement + textContent.
+  function isLetter(ch) { return !!ch && /\p{L}/u.test(ch); }
+  function findName(text, needles) {
+    for (var k = 0; k < needles.length; k++) {
+      var n = needles[k];
+      if (!n) continue;
+      var from = 0, i;
+      while ((i = text.indexOf(n, from)) !== -1) {
+        if (!isLetter(text.charAt(i - 1)) && !isLetter(text.charAt(i + n.length))) return [i, n.length];
+        from = i + 1;
+      }
+    }
+    return null;
+  }
+  function fillNamed(el, text, needles) {
+    el.textContent = "";
+    var m = findName(text, needles);
+    if (!m) { el.textContent = text; return; }
+    var span = document.createElement("span");
+    span.className = "name";
+    span.textContent = text.slice(m[0], m[0] + m[1]);
+    if (m[0]) el.appendChild(document.createTextNode(text.slice(0, m[0])));
+    el.appendChild(span);
+    if (m[0] + m[1] < text.length) el.appendChild(document.createTextNode(text.slice(m[0] + m[1])));
+  }
+  function setNamed(field, text, needles) {
+    var el = document.querySelector('[data-f="' + field + '"]');
+    if (el) fillNamed(el, text, needles);
+    return el;
+  }
+  var HOST_NAMES = ["Nguyễn Hữu Bền", "Bền"];
+  function guestNames(name) {
+    var words = name.split(/\s+/);
+    return [name, words[words.length - 1]];
+  }
+
   function setText(field, text) {
     var el = document.querySelector('[data-f="' + field + '"]');
     if (el) el.textContent = text;
@@ -109,7 +146,7 @@
 
     var greeting = guest.greeting || c.greeting;
     if (!/[,.:!?…]$/.test(greeting)) greeting += ",";
-    setText("greeting", greeting);
+    setNamed("greeting", greeting, guestNames(guest.name || ""));
 
     var note = setText("note", guest.note || "");
     if (note) note.hidden = !guest.note;
@@ -123,7 +160,7 @@
         body.appendChild(p);
       });
     }
-    setText("signature", guest.signature || c.signature);
+    setNamed("signature", guest.signature || c.signature, HOST_NAMES);
     setHallText("arrive", fill(c.arrive, self, you));
     setHallText("closing", fill(c.closing, self, you));
   }
