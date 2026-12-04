@@ -9,6 +9,14 @@
   <meta name="theme-color" content="#0C0B0A">
   <meta name="color-scheme" content="only light">
   <meta name="format-detection" content="telephone=no">
+  <script>
+    /* Chỉ khi có JS mới bật màn mở đầu và hiệu ứng hiện dần. Nếu js/main.js không chạy được sau 5s thì tắt hết, nội dung hiện bình thường. */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      setTimeout(function () { if (!d.classList.contains("js-ok")) d.classList.remove("js", "intro-on"); }, 5000);
+    })();
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -48,6 +56,25 @@
   <noscript><style>.film { display: none; }</style></noscript>
 </head>
 <body>
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Thư mời">
+    <div class="intro__stage">
+      <button class="env" type="button" aria-describedby="intro-hint">
+        <span class="env__glow" aria-hidden="true"></span>
+        <span class="env__box">
+          <span class="env__back" aria-hidden="true"></span>
+          <span class="env__letter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="env__front"></span>
+          <span class="env__greet"><span data-f="intro" data-personal>Gửi bạn</span></span>
+          <span class="env__flap" aria-hidden="true"><span class="env__flap-out"></span><span class="env__flap-in"></span></span>
+        </span>
+      </button>
+      <div class="intro__foot">
+        <p class="intro__hint" id="intro-hint">Chạm để mở thư</p>
+        <p class="intro__count" aria-hidden="true"></p>
+      </div>
+    </div>
+  </div>
+
   <button class="music" type="button" hidden aria-pressed="false" aria-label="Bật nhạc nền">
     <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i></span>
   </button>

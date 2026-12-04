@@ -4,6 +4,7 @@
   "use strict";
 
   var doc = document.documentElement;
+  doc.classList.add("js-ok"); // báo cho đoạn script trong <head>: main.js đã chạy, không cần tắt chế độ JS
   var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ------------------------------------------------------------------
@@ -147,6 +148,7 @@
     var greeting = guest.greeting || c.greeting;
     if (!/[,.:!?…]$/.test(greeting)) greeting += ",";
     setNamed("greeting", greeting, guestNames(guest.name || ""));
+    setNamed("intro", greeting.replace(/[,.:!?…]+$/, ""), guestNames(guest.name || ""));
 
     var note = setText("note", guest.note || "");
     if (note) note.hidden = !guest.note;
@@ -368,6 +370,7 @@
   /* ------------------------------------------------------------------
    * 4. Nhạc nền: nút bật/tắt, không tự phát, tải khi bấm
    * ------------------------------------------------------------------ */
+  var musicStart = null; // gọi trong cú chạm đầu tiên (màn mở đầu) để bắt đầu phát nhạc
   function setupMusic(src) {
     var btn = document.querySelector(".music");
     var audio = document.getElementById("bgm");
@@ -407,6 +410,7 @@
       }
     });
     audio.addEventListener("error", function () { state(false); btn.hidden = true; });
+    musicStart = function () { if (audio.paused && !btn.hidden) btn.click(); };
   }
 
   /* ------------------------------------------------------------------
@@ -450,8 +454,88 @@
   }
 
   /* ------------------------------------------------------------------
-   * 6. Khởi động
+   * 6. Màn mở đầu: phong bì -> đếm 3-2-1 -> lật nắp, thư trượt ra -> mờ vào trang
    * ------------------------------------------------------------------ */
+  var gate = { open: false, cbs: [] };      // các hiệu ứng vào màn chờ màn mở đầu xong
+  function whenIntroDone(fn) { if (gate.open) fn(); else gate.cbs.push(fn); }
+  function releaseGate() {
+    if (gate.open) return;
+    gate.open = true;
+    gate.cbs.splice(0).forEach(function (fn) { fn(); });
+  }
+
+  var PAGE_SEL = ".hero, main, footer, .music";
+  function setInert(on) {
+    document.querySelectorAll(PAGE_SEL).forEach(function (el) {
+      if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert");
+    });
+  }
+
+  function setupIntro() {
+    var intro = document.getElementById("intro");
+    if (!intro || !doc.classList.contains("js")) { releaseGate(); return; }
+    var env = intro.querySelector(".env");
+    var count = intro.querySelector(".intro__count");
+    if (!env || !count) { releaseGate(); return; }
+
+    var started = false, timers = [];
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+
+    function finish() {
+      intro.classList.add("is-gone");
+      doc.classList.remove("intro-on");
+      setInert(false);
+      var hero = document.querySelector(".hero");
+      if (hero) { hero.setAttribute("tabindex", "-1"); hero.focus({ preventScroll: true }); }
+    }
+    function leave() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      intro.classList.add("is-leaving");
+      releaseGate(); // hero và các khối hiện dần song song với lúc màn mở đầu mờ đi
+      later(finish, reduceMQ.matches ? 520 : 950);
+    }
+    function showCount(n) {
+      count.textContent = String(n);
+      count.classList.remove("tick");
+      void count.offsetWidth; // chạy lại animation cho mỗi số
+      count.classList.add("tick");
+    }
+    function start() {
+      if (started) return;
+      started = true;
+      if (musicStart) musicStart(); // cần nằm trong cú chạm của người dùng
+      if (reduceMQ.matches) { leave(); return; }
+      intro.classList.add("is-counting");
+      var n = 3;
+      showCount(n);
+      var iv = setInterval(function () {
+        n--;
+        if (n > 0) { showCount(n); return; }
+        clearInterval(iv);
+        intro.classList.add("is-open");
+        later(leave, 2400); // nắp lật 0.9s, thư trượt ra xong ~1.7s, giữ một nhịp rồi mờ
+      }, 700);
+    }
+
+    doc.classList.add("intro-on");
+    setInert(true);
+    env.addEventListener("click", start);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Tab") intro.classList.add("kbd");
+      if (e.key === "Escape" && !started && !intro.classList.contains("is-gone")) { started = true; leave(); }
+    });
+    try { env.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------------
+   * 7. Khởi động
+   * ------------------------------------------------------------------ */
+  try { setupIntro(); } catch (e) { // lỗi bất ngờ: bỏ màn mở đầu, hiện trang bình thường
+    doc.classList.remove("js", "intro-on");
+    setInert(false);
+    releaseGate();
+  }
   personalize();
   setupCopy();
   var hero = document.querySelector(".hero");

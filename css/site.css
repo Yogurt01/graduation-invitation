@@ -183,6 +183,131 @@ a { color: inherit; }
 }
 .arrow { width: 12px; height: 12px; flex: none; }
 
+/* ---------- Màn mở đầu: phong bì (chỉ có khi <html class="js">) ---------- */
+.intro { display: none; }
+.js .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  opacity: 1;
+}
+.js .intro.is-leaving { opacity: 0; pointer-events: none; transition: opacity .9s ease; }
+.js .intro.is-gone { display: none; }
+.intro-on, .intro-on body { overflow: hidden; }
+
+.intro__stage { display: flex; flex-direction: column; align-items: center; gap: 36px; padding: 24px; }
+
+.env {
+  --env-w: min(84vw, 360px);
+  position: relative;
+  width: var(--env-w);
+  aspect-ratio: 3 / 2;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  perspective: 900px;
+  -webkit-tap-highlight-color: transparent;
+}
+.env:focus-visible { outline: none; }
+.intro.kbd .env:focus-visible { outline: 2px solid var(--wine-light); outline-offset: 14px; } /* chỉ hiện viền khi dùng bàn phím (Tab) */
+.env__box { position: absolute; inset: 0; transform-style: preserve-3d; }
+.env__box > * { position: absolute; display: block; }
+
+/* Ánh sáng nhẹ quanh phong bì: chỉ opacity + scale, nhịp 2.8s */
+.env__glow {
+  inset: -34%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(242, 237, 227, .30), rgba(226, 102, 95, .14) 55%, transparent 100%);
+  opacity: .4;
+  animation: glow 2.8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes glow { from { opacity: .4; transform: scale(.96); } to { opacity: .95; transform: scale(1.04); } }
+
+.env__back { inset: 0; z-index: 0; background: #CDC4AF; border-radius: 3px; }
+.env__letter {
+  left: 6%; right: 6%; top: 8%; height: 84%;
+  z-index: 1;
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 20px;
+  background: #F7F3EA;
+  border-radius: 2px;
+}
+.env__letter i { display: block; height: 2px; background: rgba(26, 24, 22, .14); }
+.env__letter i:first-child { width: 38%; }
+.env__letter i:nth-child(3) { width: 82%; }
+.env__letter i:last-child { width: 56%; }
+/* Mặt trước: hình túi (khuyết chữ V ở trên) */
+.env__front {
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(to bottom, #EDE6D6, #E3DAC7);
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 3px;
+}
+.env__greet {
+  left: 8%; right: 8%; top: 58%; bottom: 5%;
+  z-index: 4;
+  display: grid !important;
+  place-items: center;
+  text-align: center;
+  font: 400 clamp(28px, 8.4vw, 36px)/1.4 var(--script);
+  color: var(--text);
+  text-wrap: balance;
+}
+.env__flap {
+  left: 0; right: 0; top: 0; height: 56%;
+  z-index: 3;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
+.env__flap > span {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  backface-visibility: hidden;
+}
+.env__flap-out { background: linear-gradient(to bottom, #E6DECB, #D9CFBA); }
+.env__flap-in { background: #BDB39D; transform: rotateY(180deg); }
+.is-open .env__flap { animation: flap .9s cubic-bezier(.55, 0, .2, 1) forwards; }
+@keyframes flap {
+  0%   { transform: rotateX(0); z-index: 3; }
+  49%  { z-index: 3; }
+  50%  { z-index: 0; }
+  100% { transform: rotateX(180deg); z-index: 0; }
+}
+.is-open .env__letter { animation: letter 1.1s .6s cubic-bezier(.3, .7, .2, 1) forwards; }
+@keyframes letter { from { transform: translateY(0); } to { transform: translateY(-58%); } }
+.is-open .env__greet { opacity: 0; transition: opacity .3s; }
+
+.intro__foot { position: relative; width: 100%; height: 96px; text-align: center; }
+.intro__hint, .intro__count { position: absolute; left: 0; right: 0; top: 0; }
+.intro__hint { font: 400 16px/1.75 var(--sans); letter-spacing: .04em; color: var(--muted-dark); transition: opacity .25s; }
+.is-counting .intro__hint { opacity: 0; }
+.intro__count {
+  font: 600 72px/1.2 var(--serif);
+  font-variant-numeric: lining-nums;
+  color: var(--paper);
+  opacity: 0;
+}
+.intro__count.tick { animation: tick .7s ease-out both; }
+@keyframes tick {
+  0%   { opacity: 0; transform: scale(.82); }
+  22%  { opacity: 1; transform: scale(1); }
+  78%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+
 /* ---------- Nút nhạc ---------- */
 .music {
   position: fixed;
@@ -509,6 +634,8 @@ a { color: inherit; }
 /* ---------- prefers-reduced-motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hero__media { animation: none; transform: none; }
+  .env__glow { animation: none; opacity: .6; }
+  .js .intro.is-leaving { transition-duration: .5s; }
   .music.is-playing .music__bars i { animation: none; transform: scaleY(.8); }
   .film__hint { display: block; }
   .film__rows::before, .film__rows::after { display: none; }
