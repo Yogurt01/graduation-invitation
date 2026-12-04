@@ -6,7 +6,7 @@ Dùng:
     python3 scripts/make_links.py --csv guests.sample.csv
     python3 scripts/make_links.py --prune         # xóa guests/*.json không còn trong CSV (vd. khách mẫu)
 
-Cột đọc: name, group, greeting, note, id, self, you. Mọi cột khác (phone, email...) bị bỏ qua
+Cột đọc: name, group, greeting, note, id, self, you, addr (cách gọi ở hero; trống thì theo nhóm). Mọi cột khác (phone, email...) bị bỏ qua
 và KHÔNG bao giờ được ghi vào guests/<id>.json.
 - id đã có thì giữ nguyên (link đã gửi không hỏng); id mới được ghi ngược vào CSV.
 - greeting để trống -> lấy mặc định theo nhóm (scripts/config.py).
@@ -30,7 +30,7 @@ ID_RE = re.compile(r"^[a-z0-9-]{3,40}$")
 ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789"  # bỏ 0/o/1/l
 PHONE_RE = re.compile(r"(?:\+?84|0)[\s.-]?\d(?:[\s.-]?\d){7,9}")
 EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
-FIELDS = ["name", "group", "greeting", "note", "id", "self", "you"]
+FIELDS = ["name", "group", "greeting", "note", "id", "self", "you", "addr"]
 
 
 def slug(text):
@@ -134,7 +134,7 @@ def main():
         group = r.get("group", "").lower()
         if group and group not in C.GROUPS:
             warns.append(f"Dòng {n} ({name}): nhóm '{group}' không có trong {list(C.GROUPS)} -> dùng lời mời chung")
-        g = C.GROUPS.get(group, {"greeting": "Gửi {name}", "self": "mình", "signature": "Nguyễn Hữu Bền"})
+        g = C.GROUPS.get(group, C.DEFAULT_GROUP)
 
         given = name.split()[-1]
         greeting = r.get("greeting", "") or g["greeting"].format(name=name, given=given)
@@ -158,6 +158,8 @@ def main():
         if you:
             data["you"] = you
         data["signature"] = g["signature"]
+        data["addr"] = r.get("addr", "") or g["addr"].format(name=name, given=given)
+        data["invite"] = g["invite"]
 
         bad = [k for k, v in data.items() if isinstance(v, str) and has_contact(v)]
         if bad:

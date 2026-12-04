@@ -22,10 +22,13 @@ DETAILS = (
 
 # Nhóm khách: lời chào mặc định (khi cột greeting để trống) và đại từ tự xưng.
 # {name} = cả cột name, {given} = tên gọi (chữ cuối, vd. "Lâm Gia Minh" -> "Minh")
+# addr = cách gọi khách ở hero (cột addr trong CSV; để trống thì dùng mặc định này),
+# invite = chữ in nhỏ phía trên cách gọi ("Thân mời," / "Kính mời," với thầy cô)
 GROUPS = {
-    "thayco":  {"greeting": "Kính gửi {name}", "self": "em",   "signature": "Em, Nguyễn Hữu Bền"},
-    "giadinh": {"greeting": "Gửi {name}",      "self": "con",  "signature": "Nguyễn Hữu Bền"},
-    "banbe":   {"greeting": "Gửi {given}",      "self": "mình", "signature": "Bền"},
-    "banrieng": {"greeting": "Gửi {given}",     "self": "mình", "signature": "Bền"},  # bạn riêng: mình - cậu
+    "thayco":  {"greeting": "Kính gửi {name}", "self": "em",   "signature": "Em, Nguyễn Hữu Bền", "addr": "{name}",     "invite": "Kính mời,"},
+    "giadinh": {"greeting": "Gửi {name}",      "self": "con",  "signature": "Nguyễn Hữu Bền",      "addr": "{name}",     "invite": "Thân mời,"},
+    "banbe":   {"greeting": "Gửi {given}",      "self": "mình", "signature": "Bền",                 "addr": "bạn {name}", "invite": "Thân mời,"},
+    "banrieng": {"greeting": "Gửi {given}",     "self": "mình", "signature": "Bền",                 "addr": "bạn {name}", "invite": "Thân mời,"},  # bạn riêng: mình - cậu
 }
+DEFAULT_GROUP = {"greeting": "Gửi {name}", "self": "mình", "signature": "Nguyễn Hữu Bền", "addr": "bạn {name}", "invite": "Thân mời,"}
 NOTE_MAX_WORDS = 40
