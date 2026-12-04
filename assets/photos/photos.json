@@ -2,7 +2,7 @@
   "hero": {
     "src": "indi_1.png",
     "focus": 50,
-    "focusX": 15,
+    "focusX": 32,
     "w": 1536,
     "h": 1024
   },
