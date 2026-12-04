@@ -66,6 +66,9 @@ PALETTE = [
     ("Kính (ảnh sáng nhất (trắng)): chữ phụ #2F322B", "#2F322B", "#F4F0E5", False),
     ("Kính (ảnh sáng nhất (trắng)): đồng đậm #5E4724 (icon, đồ họa 3:1)", "#5E4724", "#F4F0E5", True),
     ("Kính (ảnh sáng nhất (trắng)): nút đồng, chữ nền #E3E6DC", "#E3E6DC", "#7D6232", False),
+    ("Ô đếm ngược kính: ngà trên kính 8% trên trời đêm", "#EFE8D8", "#1B1F27", False),
+    ("Ô đếm ngược kính: ngà trên kính 8% khi sau blur có 5% sao ngà (rất dư: sao phủ < 0.2% diện tích)", "#EFE8D8", "#262930", False),
+    ("Ô đếm ngược kính: chữ phụ #BDBBA9 trên kính 8% trên trời đêm", "#BDBBA9", "#1B1F27", False),
     ("Con dấu: chữ nhạt trên đỏ sáp", "#F3D9D3", "#A3242B", True),
 ]
 # ---------------------------------------------------------------------------
