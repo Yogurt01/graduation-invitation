@@ -1,6 +1,7 @@
 guests.csv
 links.csv
 assets/photos-src/
+images/
 node_modules/
 __pycache__/
 .DS_Store

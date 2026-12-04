@@ -1,44 +1,65 @@
 #!/usr/bin/env python3
-"""assets/photos-src/* -> assets/photos/*.webp + assets/photos/photos.json + assets/og.jpg
+"""images/indi + images/group  ->  assets/photos/*.webp + assets/photos/photos.json + assets/og.jpg
 
 Chạy lại mỗi khi thay/thêm ảnh:   python3 scripts/optimize_images.py
 Tùy chọn:  --gray   nung đen trắng vào file (nhẹ hơn ~20-30%, dùng khi vượt ngân sách)
 
-- Hero: file tên bắt đầu bằng "hero" (không phân biệt hoa thường), không có thì ảnh đầu tiên theo tên.
-- Dải phim: các ảnh còn lại (nếu chỉ có 1 ảnh thì dùng chính ảnh hero). Tối đa 28 ảnh (14 mỗi hàng).
-- photos.json giữ lại "focus" (vị trí dọc, %, mặc định 30) và "focusX" (ngang, %, mặc định 50)
-  mà bạn đã sửa tay cho từng ảnh (theo tên file gốc). Sửa xong chạy lại lệnh này để cắt lại ảnh.
-- Nhạc: file đầu tiên trong assets/audio/ (.m4a/.mp3/.ogg/.opus) được ghi vào photos.json.
+Nguồn (ảnh gốc, nằm trong .gitignore):
+  images/indi/indi_N.ext    ảnh chân dung
+  images/group/group_N.ext  ảnh nhóm cho dải phim (khung 3:2), theo thứ tự số
+Chỗ dùng ảnh indi sửa ở HERO / ARCH / BAND / GRID bên dưới (và ghi lại trong docs/photos.md).
+
+photos.json giữ "focus" (vị trí dọc, %, mặc định 35) và "focusX" (ngang, %, mặc định 50) của từng ảnh
+theo vai trò + tên file gốc. Sửa số trong photos.json rồi chạy lại để cắt lại.
+Nhạc: file đầu tiên trong assets/audio/ (.m4a/.mp3/.ogg/.opus) được ghi vào photos.json.
 """
 import io
 import json
+import re
 import sys
 from pathlib import Path
 
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "assets/photos-src"
+SRC_INDI = ROOT / "images/indi"
+SRC_GROUP = ROOT / "images/group"
 OUT = ROOT / "assets/photos"
 AUDIO = ROOT / "assets/audio"
 OG = ROOT / "assets/og.jpg"
 
+# Chỗ dùng ảnh indi (tên không có đuôi)
+HERO = "indi_1"                    # hero + og.jpg
+ARCH = "indi_3"                    # khung vòm ở Hẹn gặp
+BAND = "indi_10"                   # dải ảnh nền dưới bảng kính của khối thông tin
+GRID = ["indi_2", "indi_4", "indi_5", "indi_6", "indi_7", "indi_8", "indi_9", "indi_13"]  # nền lưới Lời tri ân
+
 EXTS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
 AUDIO_EXTS = {".m4a", ".mp3", ".ogg", ".opus"}
-MAX_STRIP = 28                    # 14 ảnh mỗi hàng
 STRIP_WIDTHS = (360, 480)         # khung 180x120 (mobile) / 240x160 (>=768px), 3:2
-HERO_P = (720, 1080)              # dọc 9:16 cho điện thoại
+HERO_P = (720, 1080)              # dọc 9:16 cho điện thoại (không phóng to quá ảnh gốc)
 HERO_L = (960, 1600)              # ngang, giữ tỉ lệ ảnh gốc
+ARCH_W = (380, 760)               # khung vòm 8:9
+BAND_W = (800, 1280)              # dải nền, giữ tỉ lệ ảnh gốc
+GRID_W = 320                      # ô vuông
 # Ngân sách (KB)
 STRIP_FRAME_KB = 20
-STRIP_TOTAL_KB = 450              # mỗi bộ biến thể (360w hoặc 480w)
+STRIP_TOTAL_KB = 700              # mỗi bộ biến thể (360w hoặc 480w)
 HERO_KB = 150
-FONTS_KB = 80                     # 4 file woff2 trong assets/fonts
+BAND_KB = 120
+ARCH_KB = 60
+GRID_KB = 16
+FONTS_KB = 80                     # woff2 trong assets/fonts
 INITIAL_KB = 600
 AUDIO_KB = 1536
-DEFAULT_FOCUS, DEFAULT_FOCUS_X = 30, 50
+DEFAULT_FOCUS, DEFAULT_FOCUS_X = 35, 50
 
 GRAY = "--gray" in sys.argv
+
+
+def num(p):
+    m = re.search(r"_(\d+)", p.name)
+    return int(m.group(1)) if m else 10**6
 
 
 def load(p):
@@ -50,7 +71,7 @@ def load(p):
 
 
 def crop_to(im, aspect, fx, fy):
-    """Cắt về tỉ lệ aspect (w/h), giữ điểm (fx%, fy%) càng gần tâm càng tốt."""
+    """Cắt về tỉ lệ aspect (w/h); fx, fy là vị trí cửa sổ cắt (0 = sát trên/trái, 100 = sát dưới/phải)."""
     w, h = im.size
     if w / h > aspect:            # quá rộng -> cắt ngang
         nw = round(h * aspect)
@@ -83,95 +104,143 @@ def kb(n):
     return f"{n / 1024:.1f} KB"
 
 
+def find(folder, stem):
+    for p in folder.iterdir():
+        if p.stem == stem and p.suffix.lower() in EXTS:
+            return p
+    sys.exit(f"Không thấy {folder.name}/{stem}.*")
+
+
 def main():
     warns = []
-    if not SRC.is_dir():
-        sys.exit(f"Không thấy thư mục {SRC}")
-    files = sorted(p for p in SRC.iterdir() if p.suffix.lower() in EXTS)
-    skipped = sorted(p.name for p in SRC.iterdir() if p.is_file() and p.suffix.lower() not in EXTS and not p.name.startswith("."))
-    for n in skipped:
-        warns.append(f"Bỏ qua {n} (định dạng không hỗ trợ; HEIC hãy đổi sang JPG trước)")
-    if not files:
-        sys.exit("assets/photos-src/ chưa có ảnh nào.")
+    for d in (SRC_INDI, SRC_GROUP):
+        if not d.is_dir():
+            sys.exit(f"Không thấy thư mục {d}")
+    group = sorted((p for p in SRC_GROUP.iterdir() if p.suffix.lower() in EXTS), key=num)
+    if not group:
+        sys.exit("images/group/ chưa có ảnh nào.")
+    for d in (SRC_INDI, SRC_GROUP):
+        for p in d.iterdir():
+            if p.is_file() and p.suffix.lower() not in EXTS and not p.name.startswith("."):
+                warns.append(f"Bỏ qua {p.name} (định dạng không hỗ trợ; HEIC hãy đổi sang JPG trước)")
 
-    # Giữ focus đã chỉnh tay từ lần chạy trước
-    # Hero và dải phim giữ focus riêng (cùng một ảnh có thể cần cắt khác nhau)
-    old = {"hero": {}, "strip": {}}
+    # Giữ focus từ lần chạy trước, theo (vai trò, tên file gốc)
+    old = {}
     pj = OUT / "photos.json"
     if pj.exists():
         try:
             d = json.loads(pj.read_text(encoding="utf-8"))
-            for role, entries in (("hero", [d.get("hero") or {}]), ("strip", d.get("strip") or [])):
-                for e in entries:
+            for role in ("hero", "arch", "band"):
+                e = d.get(role) or {}
+                if e.get("src"):
+                    old[(role, e["src"])] = e
+            for role in ("strip", "grid"):
+                for e in d.get(role) or []:
                     if e.get("src"):
-                        old[role][e["src"]] = {k: e[k] for k in ("focus", "focusX") if k in e}
+                        old[(role, e["src"])] = e
         except (ValueError, AttributeError, TypeError):
             warns.append("photos.json cũ hỏng, dùng focus mặc định")
 
-    def focus(name, role="strip"):
-        o = old[role].get(name, {})
+    def focus(role, name):
+        o = old.get((role, name), {})
         fy = o.get("focus", DEFAULT_FOCUS)
         fx = o.get("focusX", DEFAULT_FOCUS_X)
         return max(0, min(100, int(fy))), max(0, min(100, int(fx)))
 
-    heroes = [p for p in files if p.name.lower().startswith("hero")]
-    hero = heroes[0] if heroes else files[0]
-    strip_src = [p for p in files if p != hero] or [hero]
-    if len(strip_src) > MAX_STRIP:
-        step = len(strip_src) / MAX_STRIP
-        strip_src = [strip_src[int(i * step)] for i in range(MAX_STRIP)]
-        warns.append(f"Có {len(files) - 1} ảnh cho dải phim, chỉ lấy {MAX_STRIP} ảnh rải đều")
-
     OUT.mkdir(parents=True, exist_ok=True)
     for f in OUT.glob("*.webp"):
         f.unlink()
+    total = 0
 
-    print(f"Ảnh nguồn: {len(files)} · hero: {hero.name} · dải phim: {len(strip_src)} ảnh" + (" · NUNG ĐEN TRẮNG" if GRAY else ""))
+    def write(name, data):
+        nonlocal total
+        (OUT / name).write_bytes(data)
+        total += len(data)
+
+    print(f"Ảnh nguồn: {len(group)} ảnh group · hero {HERO} · vòm {ARCH} · dải nền {BAND} · lưới {len(GRID)} ảnh" + (" · NUNG ĐEN TRẮNG" if GRAY else ""))
 
     # --- Hero ---------------------------------------------------------------
-    fy, fx = focus(hero.name, "hero")
-    im = load(hero)
+    hp = find(SRC_INDI, HERO)
+    fy, fx = focus("hero", hp.name)
+    im = load(hp)
     hero_sizes = {}
     portrait = crop_to(im, 9 / 16, fx, fy)
-    for w in HERO_P:
+    pw = portrait.width
+    for w in sorted({min(w, pw) for w in HERO_P}):
         data, q = encode(resize_w(portrait, w), HERO_KB, q_start=78, q_min=40)
         name = f"hero-p-{w}.webp"
-        (OUT / name).write_bytes(data)
+        write(name, data)
         hero_sizes[name] = (len(data), q)
-    for w in HERO_L:
+    for w in sorted({min(w, im.width) for w in HERO_L}):
         data, q = encode(resize_w(im, w), HERO_KB, q_start=78, q_min=40)
         name = f"hero-l-{w}.webp"
-        (OUT / name).write_bytes(data)
+        write(name, data)
         hero_sizes[name] = (len(data), q)
-    print("\nHero:")
+    print(f"\nHero ({hp.name}, {im.width}x{im.height}, bản dọc {portrait.width}x{portrait.height}):")
     for n, (s, q) in hero_sizes.items():
         flag = "" if s <= HERO_KB * 1024 else f"  <-- VƯỢT {HERO_KB} KB"
         print(f"  {n:22} {kb(s):>9}  q{q}{flag}")
         if flag:
             warns.append(f"{n} vượt {HERO_KB} KB")
+    if pw < HERO_P[0]:
+        warns.append(f"Ảnh hero dọc chỉ rộng {pw}px (< {HERO_P[0]}px): sẽ hơi mềm trên điện thoại màn lớn")
 
     # og.jpg 1200x630, đen trắng nung sẵn (preview Zalo/Facebook không có CSS filter)
-    og = crop_to(im, 1200 / 630, fx, fy).resize((1200, 630), Image.LANCZOS)
+    og = crop_to(im, 1200 / 630, 50, 20).resize((1200, 630), Image.LANCZOS)
     og = ImageOps.autocontrast(ImageOps.grayscale(og), cutoff=0.5)
     og.convert("RGB").save(OG, "JPEG", quality=82, optimize=True, progressive=True)
-    print(f"  og.jpg                 {kb(OG.stat().st_size):>9}  1200x630")
+    total += OG.stat().st_size
+    print(f"  og.jpg                 {kb(OG.stat().st_size):>9}  1200x630 (từ {hp.name})")
+
+    # --- Khung vòm ----------------------------------------------------------
+    ap = find(SRC_INDI, ARCH)
+    afy, afx = focus("arch", ap.name)
+    arch_base = crop_to(load(ap), 8 / 9, afx, afy)
+    print(f"\nKhung vòm ({ap.name}):")
+    for w in ARCH_W:
+        data, q = encode(resize_w(arch_base, w), ARCH_KB, q_start=78, q_min=45)
+        write(f"arch-{w}.webp", data)
+        print(f"  arch-{w}.webp           {kb(len(data)):>9}  q{q}")
+
+    # --- Dải nền khối thông tin ---------------------------------------------
+    bp = find(SRC_INDI, BAND)
+    bfy, bfx = focus("band", bp.name)
+    band_im = load(bp)
+    print(f"\nDải nền ({bp.name}):")
+    for w in BAND_W:
+        data, q = encode(resize_w(band_im, w), BAND_KB, q_start=72, q_min=40)
+        write(f"band-{w}.webp", data)
+        print(f"  band-{w}.webp           {kb(len(data)):>9}  q{q}")
+
+    # --- Lưới nền Lời tri ân --------------------------------------------------
+    grid = []
+    print(f"\nLưới nền ({len(GRID)} ô vuông {GRID_W}px):")
+    for i, stem in enumerate(GRID, 1):
+        p = find(SRC_INDI, stem)
+        gfy, gfx = focus("grid", p.name)
+        base = crop_to(load(p), 1.0, gfx, gfy)
+        gid = f"grid-{i:02d}"
+        data, q = encode(resize_w(base, GRID_W), GRID_KB, q_start=72, q_min=40)
+        write(f"{gid}-{GRID_W}.webp", data)
+        grid.append({"id": gid, "src": p.name, "focus": gfy, "focusX": gfx})
+        print(f"  {gid}-{GRID_W}.webp          {kb(len(data)):>9}  ({p.name})")
 
     # --- Dải phim -----------------------------------------------------------
     strip = []
     totals = {w: 0 for w in STRIP_WIDTHS}
     over = []
-    for i, p in enumerate(strip_src, 1):
-        fy, fx = focus(p.name)
-        base = crop_to(load(p), 3 / 2, fx, fy)
+    for i, p in enumerate(group, 1):
+        sfy, sfx = focus("strip", p.name)
+        base = crop_to(load(p), 3 / 2, sfx, sfy)
         sid = f"strip-{i:02d}"
         for w in STRIP_WIDTHS:
             data, q = encode(resize_w(base, w), STRIP_FRAME_KB, q_start=76, q_min=40)
-            (OUT / f"{sid}-{w}.webp").write_bytes(data)
+            write(f"{sid}-{w}.webp", data)
             totals[w] += len(data)
             if len(data) > STRIP_FRAME_KB * 1024:
                 over.append(f"{sid}-{w}.webp ({kb(len(data))})")
-        strip.append({"id": sid, "src": p.name, "focus": fy, "focusX": fx})
-    print(f"\nDải phim ({len(strip)} ảnh, khung 3:2):")
+        strip.append({"id": sid, "src": p.name, "focus": sfy, "focusX": sfx})
+    print(f"\nDải phim ({len(strip)} ảnh group, khung 3:2):")
     for w in STRIP_WIDTHS:
         flag = "" if totals[w] <= STRIP_TOTAL_KB * 1024 else f"  <-- VƯỢT ngân sách {STRIP_TOTAL_KB} KB"
         print(f"  Tổng bộ {w}w: {kb(totals[w]):>9}  (trung bình {kb(totals[w] / len(strip))}/ảnh){flag}")
@@ -193,20 +262,21 @@ def main():
     if not audio:
         print("\nNhạc: chưa có file trong assets/audio/ -> nút nhạc sẽ ẩn")
 
-    hw, hh = im.size
-    pf = focus(hero.name, "hero")
     manifest = {
-        "hero": {"src": hero.name, "focus": pf[0], "focusX": pf[1], "w": hw, "h": hh},
+        "hero": {"src": hp.name, "focus": fy, "focusX": fx, "w": im.width, "h": im.height},
+        "arch": {"id": "arch", "src": ap.name, "focus": afy, "focusX": afx},
+        "band": {"id": "band", "src": bp.name, "focus": bfy, "focusX": bfx},
+        "grid": grid,
         "strip": strip,
         "audio": audio,
     }
     pj.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # --- Ước tính tải lần đầu (điện thoại DPR 3 lấy hero-p-1080) -----------
-    first = hero_sizes["hero-p-1080.webp"][0] + FONTS_KB * 1024
+    first = hero_sizes[f"hero-p-{min(HERO_P[-1], pw)}.webp"][0] + FONTS_KB * 1024
     print(f"\nƯớc tính ảnh + font tải lần đầu (DPR 3): {kb(first)} / ngân sách {INITIAL_KB} KB (chưa gồm HTML/CSS/JS ~25 KB)")
     if first > INITIAL_KB * 1024:
         warns.append("Tải lần đầu vượt ngân sách")
+    print(f"Tổng dung lượng assets/photos + og.jpg: {total / 1024 / 1024:.2f} MB ({kb(total)})")
 
     print("\nĐã ghi assets/photos/photos.json")
     if warns:
