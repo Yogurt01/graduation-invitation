@@ -383,8 +383,8 @@ a { color: inherit; }
   position: absolute;
   z-index: 6;
   left: 50%; top: 56%;
-  width: 72px; height: 72px;
-  margin: -36px 0 0 -36px;
+  width: 84px; height: 84px;
+  margin: -42px 0 0 -42px;
   pointer-events: none;
 }
 .seal__glow {
@@ -401,16 +401,13 @@ a { color: inherit; }
 }
 .seal__half {
   position: absolute; inset: 0;
-  display: grid; place-items: center;
-  border-radius: 52% 48% 55% 45% / 48% 54% 46% 52%;
-  background: radial-gradient(circle at 35% 30%, #C4414A, #A3242B 55%, #7B1A20);
-  box-shadow: inset 0 0 0 5px rgba(0, 0, 0, .07), inset 0 0 0 6px rgba(255, 255, 255, .14), 0 2px 5px rgba(0, 0, 0, .35);
   transform-origin: 50% 50%;
 }
-.seal__half--l { clip-path: inset(0 50% 0 0); }
-.seal__half--r { clip-path: inset(0 0 0 50%); }
-.seal__face { font: 400 46px/1 var(--script); color: #F3D9D3; text-shadow: 0 1px 0 rgba(0, 0, 0, .25); padding-bottom: 4px; }
-.seal__hand { position: absolute; left: 46%; top: 50%; width: 34px; height: 34px; color: #EFE8D8; opacity: 0; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); }
+.seal__half svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4)); }
+.seal-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.seal__half--l { clip-path: inset(-10% 50% -10% -10%); }
+.seal__half--r { clip-path: inset(-10% -10% -10% 50%); }
+.seal__hand { position: absolute; left: 62%; top: 62%; width: 34px; height: 34px; color: #1D1F1B; fill: #F4F0E5; opacity: 0; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35)); }
 
 /* Gợi ý bấm (từ 2.8s): con dấu thở, sóng lan, bàn tay gõ */
 .is-hint .seal__half { animation: breathe 1.8s ease-in-out infinite; }
