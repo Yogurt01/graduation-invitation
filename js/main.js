@@ -164,9 +164,23 @@
     var greeting = guest.greeting || c.greeting;
     if (!/[,.:!?…]$/.test(greeting)) greeting += ",";
     setNamed("greeting", greeting, guestNames(guest.name || ""));
-    var introText = greeting.replace(/[,.:!?…]+$/, "");
-    var introEl = setNamed("intro", introText, guestNames(guest.name || ""));
-    if (introEl) introEl.classList.toggle("is-long", introText.length > 16); // lời chào dài thì hạ cỡ
+    // Màn mở đầu: "Gửi {name}, …" lấy cột name (đỏ), không có tên thì "Gửi bạn, …"
+    var introEl = document.querySelector('[data-f="intro"]');
+    if (introEl) {
+      var gname = str(guest.name, 60);
+      introEl.textContent = "";
+      introEl.appendChild(document.createTextNode("Gửi "));
+      if (gname) {
+        var gs = document.createElement("span");
+        gs.className = "name";
+        gs.textContent = gname;
+        introEl.appendChild(gs);
+      } else {
+        introEl.appendChild(document.createTextNode("bạn"));
+      }
+      introEl.appendChild(document.createTextNode(", …"));
+      introEl.classList.toggle("is-long", ("Gửi " + (gname || "bạn") + ", …").length > 20); // tên dài thì hạ cỡ
+    }
 
     var note = setText("note", guest.note || "");
     if (note) note.hidden = !guest.note;

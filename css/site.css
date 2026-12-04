@@ -269,7 +269,7 @@ a { color: inherit; }
 .intro__greet {
   max-width: 100%;
   padding: 12px 20px;
-  font: 400 clamp(40px, 13vw, 56px)/1.3 var(--script);
+  font: 400 clamp(40px, 4.5vw, 64px)/1.3 var(--script);
   color: var(--fg);
   text-align: center;
   text-wrap: balance;
@@ -282,7 +282,7 @@ a { color: inherit; }
   animation: write 1.6s 1s linear backwards, glow-once 1.4s 2.6s ease-out;
   transition: opacity .4s ease;
 }
-.intro__greet.is-long { font-size: clamp(30px, 9vw, 38px); }
+.intro__greet.is-long { font-size: clamp(32px, 3.6vw, 52px); }
 @keyframes write {
   from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
   to   { -webkit-mask-position: 0 0; mask-position: 0 0; }
