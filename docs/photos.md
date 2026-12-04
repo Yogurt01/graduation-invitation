@@ -146,3 +146,18 @@ Ghi chú thêm (chưa loại): `group_33` là ảnh chụp màn hình máy tính
 ## 4. Kết quả chạy `optimize_images.py`
 
 Tổng `assets/photos/` + `og.jpg` ≈ 2.09 MB. Hero dọc 51 KB, hero ngang 66 / 123 KB, dải phim 43 ảnh: bộ 360w 652 KB, bộ 480w 845 KB (chỉ tải khi dải phim gần vào màn hình, tải lần đầu ≈ 131 KB gồm font).
+
+## 5. Ảnh deco (có màu) và nền khảm
+
+Ảnh deco nằm ở `images/deco/` (bị ignore), đã đổi tên `deco_1..deco_4` (giữ đuôi, viết thường). Đây là chỗ có màu duy nhất trong thiệp (cụm ảnh khối Bức thư).
+
+| Tên cũ | Tên mới | Kích thước gốc | Ghi chú |
+|---|---|---|---|
+| DSC04910.JPG | deco_1.jpg | 4000×6000 (dọc) | Mũ, khung bằng, chỉ tay |
+| DSC04994.JPG | deco_2.jpg | 4000×6000 (dọc) | Bó hoa |
+| indi_1.png | deco_3.png | 1536×1024 (ngang) | Cúi nhặt hoa và giấy khen |
+| indi_2.png | deco_4.png | 1536×1024 (ngang) | Áo cử nhân, cúi nhìn xuống |
+
+`optimize_images.py` xuất mỗi ảnh hai bản WebP **giữ màu**: `deco-N-600.webp` (rộng 600px, ~35–60 KB) và `deco-N-1600.webp` (cạnh dài 1600px, ~135–145 KB; ảnh dọc thành 1067×1600). Kích thước ghi trong `photos.json` (`deco[]`) để giữ chỗ khi tải. Thêm/đổi ảnh: sửa `images/deco/`, chạy lại script. Câu `alt` sửa trong `photos.json`, script giữ lại.
+
+Nền khảm `mosaic-landscape.webp` (50×30 ô, 1400×840) và `mosaic-portrait.webp` (18×30 ô, 576×960): ghép sẵn từ toàn bộ `images/group`, mỗi ô cắt vuông theo focus đã đặt cho dải phim, đen trắng; ảnh lặp, thứ tự xáo theo seed cố định (hai ô liền kề trái/trên không trùng ảnh). Mỗi file ≤ 300 KB (296 / 160 KB). Thêm ảnh group chỉ cần chạy lại script.

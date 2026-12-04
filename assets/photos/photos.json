@@ -3,8 +3,8 @@
     "src": "indi_1.png",
     "focus": 50,
     "focusX": 32,
-    "w": 1536,
-    "h": 1024
+    "w": 576,
+    "h": 960
   },
   "arch": {
     "id": "arch",
@@ -328,5 +328,59 @@
       "focusX": 50
     }
   ],
+  "deco": [
+    {
+      "id": "deco-1",
+      "src": "deco_1.jpg",
+      "w": 600,
+      "h": 900,
+      "lw": 1067,
+      "lh": 1600,
+      "alt": "Bền trong ngày nhận bằng"
+    },
+    {
+      "id": "deco-2",
+      "src": "deco_2.jpg",
+      "w": 600,
+      "h": 900,
+      "lw": 1067,
+      "lh": 1600,
+      "alt": "Bền trong ngày nhận bằng"
+    },
+    {
+      "id": "deco-3",
+      "src": "deco_3.png",
+      "w": 600,
+      "h": 400,
+      "lw": 1536,
+      "lh": 1024,
+      "alt": "Bền trong ngày nhận bằng"
+    },
+    {
+      "id": "deco-4",
+      "src": "deco_4.png",
+      "w": 600,
+      "h": 400,
+      "lw": 1536,
+      "lh": 1024,
+      "alt": "Bền trong ngày nhận bằng"
+    }
+  ],
+  "mosaic": {
+    "landscape": {
+      "file": "mosaic-landscape.webp",
+      "w": 1400,
+      "h": 840,
+      "cols": 50,
+      "rows": 30
+    },
+    "portrait": {
+      "file": "mosaic-portrait.webp",
+      "w": 576,
+      "h": 960,
+      "cols": 18,
+      "rows": 30
+    }
+  },
   "audio": null
 }

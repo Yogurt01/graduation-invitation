@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""images/indi + images/group  ->  assets/photos/*.webp + assets/photos/photos.json + assets/og.jpg
+"""images/indi + images/group + images/deco  ->  assets/photos/*.webp + assets/photos/photos.json + assets/og.jpg
 
 Chạy lại mỗi khi thay/thêm ảnh:   python3 scripts/optimize_images.py
 Tùy chọn:  --gray   nung đen trắng vào file (nhẹ hơn ~20-30%, dùng khi vượt ngân sách)
 
 Nguồn (ảnh gốc, nằm trong .gitignore):
   images/indi/indi_N.ext    ảnh chân dung
-  images/group/group_N.ext  ảnh nhóm cho dải phim (khung 3:2), theo thứ tự số
+  images/group/group_N.ext  ảnh nhóm cho dải phim (khung 3:2), theo thứ tự số; cũng là nguồn ghép nền khảm (mosaic)
+  images/deco/deco_N.ext    ảnh trang trí có màu (khối Bức thư): xuất bản nhỏ 600w + bản lớn (cạnh dài 1600px), GIỮ MÀU
 Chỗ dùng ảnh indi sửa ở HERO / ARCH / BAND / GRID bên dưới (và ghi lại trong docs/photos.md).
 
 photos.json giữ "focus" (vị trí dọc, %, mặc định 35) và "focusX" (ngang, %, mặc định 50) của từng ảnh
@@ -15,6 +16,7 @@ Nhạc: file đầu tiên trong assets/audio/ (.m4a/.mp3/.ogg/.opus) được gh
 """
 import io
 import json
+import random
 import re
 import sys
 from pathlib import Path
@@ -24,6 +26,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 SRC_INDI = ROOT / "images/indi"
 SRC_GROUP = ROOT / "images/group"
+SRC_DECO = ROOT / "images/deco"
 OUT = ROOT / "assets/photos"
 AUDIO = ROOT / "assets/audio"
 OG = ROOT / "assets/og.jpg"
@@ -53,6 +56,17 @@ FONTS_KB = 80                     # woff2 trong assets/fonts
 INITIAL_KB = 600
 AUDIO_KB = 1536
 DEFAULT_FOCUS, DEFAULT_FOCUS_X = 35, 50
+
+# Ảnh deco: bản nhỏ rộng 600px (cụm ảnh trên kính), bản lớn cạnh dài 1600px (xem phóng to). Giữ màu.
+DECO_SMALL = 600
+DECO_LARGE = 1600
+DECO_SMALL_KB = 60
+DECO_LARGE_KB = 260
+# Nền khảm khối Bức thư: ô gần vuông, đen trắng, ảnh từ images/group lặp + xáo theo seed cố định
+MOSAIC_CELL = {"landscape": 28, "portrait": 32}   # px mỗi ô trong file xuất ra (nhỏ hơn thì nhẹ hơn)
+MOSAIC_SPECS = {"landscape": (50, 30), "portrait": (18, 30)}   # (cột, hàng)
+MOSAIC_KB = 300
+MOSAIC_SEED = 20261206
 
 GRAY = "--gray" in sys.argv
 
@@ -111,6 +125,33 @@ def find(folder, stem):
     sys.exit(f"Không thấy {folder.name}/{stem}.*")
 
 
+def build_mosaic(group_files, focus_of, cols, rows, cell):
+    """Ghép ảnh khảm cols x rows ô vuông cell px từ danh sách ảnh group (lặp), xáo theo seed,
+    hai ô liền kề (trái, trên) không trùng ảnh. Mỗi ô cắt vuông theo focus, đen trắng."""
+    tiles = []
+    for p in group_files:
+        fy, fx = focus_of(p.name)
+        sq = crop_to(load(p), 1.0, fx, fy)
+        tiles.append(ImageOps.grayscale(sq).resize((cell, cell), Image.LANCZOS))
+    rng = random.Random(MOSAIC_SEED + cols)
+    n = len(tiles)
+    grid = [[-1] * cols for _ in range(rows)]
+    pool = []
+    for r in range(rows):
+        for c in range(cols):
+            if not pool:
+                pool = list(range(n))
+                rng.shuffle(pool)
+            bad = {grid[r][c - 1] if c else -1, grid[r - 1][c] if r else -1}
+            k = next((i for i, v in enumerate(pool) if v not in bad), 0)
+            grid[r][c] = pool.pop(k)
+    out = Image.new("L", (cols * cell, rows * cell))
+    for r in range(rows):
+        for c in range(cols):
+            out.paste(tiles[grid[r][c]], (c * cell, r * cell))
+    return out.convert("RGB")
+
+
 def main():
     warns = []
     for d in (SRC_INDI, SRC_GROUP):
@@ -134,7 +175,7 @@ def main():
                 e = d.get(role) or {}
                 if e.get("src"):
                     old[(role, e["src"])] = e
-            for role in ("strip", "grid"):
+            for role in ("strip", "grid", "deco"):
                 for e in d.get(role) or []:
                     if e.get("src"):
                         old[(role, e["src"])] = e
@@ -249,6 +290,48 @@ def main():
     if over:
         warns.append(f"{len(over)} ảnh khung > {STRIP_FRAME_KB} KB dù đã hạ quality: " + ", ".join(over[:5]))
 
+    # --- Ảnh deco (có màu) ----------------------------------------------------
+    deco = []
+    deco_files = []
+    if SRC_DECO.is_dir():
+        deco_files = sorted((p for p in SRC_DECO.iterdir() if p.suffix.lower() in EXTS), key=num)
+    if not deco_files:
+        warns.append("images/deco/ chưa có ảnh: khối Bức thư sẽ không có cụm ảnh")
+    print(f"\nẢnh deco ({len(deco_files)} ảnh, giữ màu):")
+    for i, p in enumerate(deco_files, 1):
+        base = ImageOps.exif_transpose(Image.open(p)).convert("RGB")   # không grayscale, cả khi --gray
+        did = f"deco-{i}"
+        small = resize_w(base, DECO_SMALL)
+        s_data, sq = encode(small, DECO_SMALL_KB, q_start=80, q_min=50)
+        write(f"{did}-{DECO_SMALL}.webp", s_data)
+        k = min(1.0, DECO_LARGE / max(base.size))
+        large = base if k >= 1 else base.resize((round(base.width * k), round(base.height * k)), Image.LANCZOS)
+        l_data, lq = encode(large, DECO_LARGE_KB, q_start=82, q_min=55)
+        write(f"{did}-{DECO_LARGE}.webp", l_data)
+        o = old.get(("deco", p.name), {})
+        deco.append({"id": did, "src": p.name, "w": small.width, "h": small.height,
+                     "lw": large.width, "lh": large.height, "alt": o.get("alt") or "Bền trong ngày nhận bằng"})
+        flag = ""
+        if len(s_data) > DECO_SMALL_KB * 1024:
+            flag = " <-- VƯỢT"; warns.append(f"{did}-{DECO_SMALL}.webp vượt {DECO_SMALL_KB} KB")
+        if len(l_data) > DECO_LARGE_KB * 1024:
+            flag = " <-- VƯỢT"; warns.append(f"{did}-{DECO_LARGE}.webp vượt {DECO_LARGE_KB} KB")
+        print(f"  {did}  {small.width}x{small.height} {kb(len(s_data)):>9} q{sq} · {large.width}x{large.height} {kb(len(l_data)):>9} q{lq}  ({p.name}){flag}")
+
+    # --- Nền khảm khối Bức thư --------------------------------------------------
+    print(f"\nNền khảm (ô {MOSAIC_CELL['landscape']}/{MOSAIC_CELL['portrait']}px, ảnh group lặp + xáo seed {MOSAIC_SEED}):")
+    mosaic = {}
+    for orient, (cols, rows) in MOSAIC_SPECS.items():
+        im = build_mosaic(group, lambda n: focus("strip", n), cols, rows, MOSAIC_CELL[orient])
+        data, q = encode(im, MOSAIC_KB, q_start=70, q_min=30)
+        name = f"mosaic-{orient}.webp"
+        write(name, data)
+        mosaic[orient] = {"file": name, "w": im.width, "h": im.height, "cols": cols, "rows": rows}
+        flag = "" if len(data) <= MOSAIC_KB * 1024 else f"  <-- VƯỢT {MOSAIC_KB} KB"
+        print(f"  {name:24} {im.width}x{im.height} {kb(len(data)):>9} q{q}{flag}")
+        if flag:
+            warns.append(f"{name} vượt {MOSAIC_KB} KB")
+
     # --- Nhạc ---------------------------------------------------------------
     audio = None
     if AUDIO.is_dir():
@@ -268,6 +351,8 @@ def main():
         "band": {"id": "band", "src": bp.name, "focus": bfy, "focusX": bfx},
         "grid": grid,
         "strip": strip,
+        "deco": deco,
+        "mosaic": mosaic,
         "audio": audio,
     }
     pj.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
