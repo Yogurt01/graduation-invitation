@@ -250,7 +250,7 @@
     ["50% 50%", 1.0], ["20% 25%", 1.6], ["75% 35%", 1.35],
     ["40% 80%", 1.8], ["85% 70%", 1.5], ["30% 45%", 2.1]
   ];
-  var MAX_PER_ROW = 14;
+  var MAX_PER_ROW = 22;
   var film = document.querySelector(".film");
   var photos = null;
 
@@ -316,15 +316,21 @@
   function buildInfoPhoto() {
     var box = document.querySelector(".info__photo");
     if (!box || !photos) return;
-    var p = (photos.strip || []).filter(function (q) { return q && /^strip-\d{2,3}$/.test(q.id); })[0];
+    // Ảnh dải nền "band" (indi); thiếu thì dùng ảnh dải phim đầu tiên
+    var b = photos.band && photos.band.id === "band" ? photos.band : null;
+    var p = b || (photos.strip || []).filter(function (q) { return q && /^strip-\d{2,3}$/.test(q.id); })[0];
     if (!p) return;
     var img = document.createElement("img");
     img.alt = "";
     img.decoding = "async";
-    img.width = 480;
-    img.height = 320;
-    img.setAttribute("data-src", "assets/photos/" + p.id + "-480.webp");
-    img.setAttribute("data-srcset", "assets/photos/" + p.id + "-480.webp 480w");
+    img.width = 1280;
+    img.height = 854;
+    var s1 = b ? "assets/photos/band-800.webp" : "assets/photos/" + p.id + "-480.webp";
+    img.setAttribute("data-src", s1);
+    img.setAttribute("data-srcset", b ? "assets/photos/band-800.webp 800w, assets/photos/band-1280.webp 1280w" : s1 + " 480w");
+    img.sizes = "100vw";
+    var bx = Number(p.focusX), by = Number(p.focus);
+    if (b && isFinite(bx) && isFinite(by)) img.style.objectPosition = Math.max(0, Math.min(100, bx)) + "% " + Math.max(0, Math.min(100, by)) + "%";
     box.textContent = "";
     box.appendChild(img);
     if ("IntersectionObserver" in window) {
@@ -340,8 +346,11 @@
   function buildThanksBg() {
     var bg = document.querySelector(".thanks__bg");
     if (!bg || !photos) return;
-    var list = (photos.strip || []).filter(function (p) { return p && /^strip-\d{2,3}$/.test(p.id); });
+    // Ô vuông từ ảnh indi (grid-NN); thiếu thì dùng ảnh dải phim
+    var grid = (photos.grid || []).filter(function (p) { return p && /^grid-\d{2}$/.test(p.id); });
+    var list = grid.length ? grid : (photos.strip || []).filter(function (p) { return p && /^strip-\d{2,3}$/.test(p.id); });
     if (!list.length) return;
+    var gs = grid.length ? "-320.webp" : "-360.webp";
     bg.textContent = "";
     for (var i = 0; i < 30; i++) {
       var p = list[i % list.length];
@@ -354,8 +363,8 @@
       img.height = 240;
       img.style.transformOrigin = v[0];
       img.style.transform = "scale(" + v[1] + ")";
-      img.setAttribute("data-src", "assets/photos/" + p.id + "-360.webp");
-      img.setAttribute("data-srcset", "assets/photos/" + p.id + "-360.webp 360w");
+      img.setAttribute("data-src", "assets/photos/" + p.id + gs);
+      img.setAttribute("data-srcset", "assets/photos/" + p.id + gs + (grid.length ? " 320w" : " 360w"));
       cell.appendChild(img);
       bg.appendChild(cell);
     }

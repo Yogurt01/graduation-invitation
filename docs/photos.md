@@ -131,3 +131,18 @@ group_23.jpg, group_24.jpg, group_25.jpg, group_29.jpg, group_38.jpeg, group_41.
 Trùng đúng 6 ảnh dọc ở trên (không có ảnh ngang hay vuông nào vượt 40%: ảnh vuông cắt 33%, ảnh 16:9 cắt 16%).
 
 Ghi chú thêm (chưa loại): `group_33` là ảnh chụp màn hình máy tính (đã chọn focus 20% để tránh thanh taskbar); `group_34`, `group_35` là ảnh selfie, mặt nằm thấp trong khung nên focus 100%; `group_1`, `group_3`, `group_13`, `group_28` là ảnh vuông cắt 33%.
+
+## 3. Ảnh indi: chỗ dùng (áp dụng tạm, đổi ở đầu `scripts/optimize_images.py`)
+
+| Chỗ dùng | Ảnh | Ghi chú |
+|---|---|---|
+| Hero + `og.jpg` | indi_1 (1536×1024, ngang) | Bản dọc 9:16 cắt 576×1024, focus ngang 15% để lấy đầu, tay và hộp quà. Ảnh gốc chỉ 1536px nên bản dọc hơi mềm trên điện thoại màn lớn. Cắt dọc này cũng loại mẩu logo ở góc dưới phải ảnh. |
+| Khung vòm Hẹn gặp | indi_3 (dọc, mũ cử nhân, cười) | Cắt 8:9, focus dọc 30% giữ mũ và mặt. |
+| Nền lưới Lời tri ân | indi_2, 4, 5, 6, 7, 8, 9, 13 | Ô vuông 320px, đen trắng mờ bằng CSS, mỗi ảnh có focus riêng để không cắt mất đầu. Lặp lại đến đủ 30 ô. |
+| Dải ảnh nền dưới bảng kính (khối thông tin) | indi_10 (ngang, tượng vàng) | Giữ tỉ lệ gốc, focus ngang 58%. |
+| Chưa dùng | indi_11 (ảnh mờ chụp từ sau lưng), indi_12 (ảnh chụp màn hình máy ảnh) | Chất lượng/nội dung chưa hợp làm nền, bạn quyết. |
+| Dải phim | toàn bộ ảnh group (43 ảnh, 22 ảnh mỗi hàng) | Dải phim chỉ dùng ảnh group, không lẫn ảnh indi. |
+
+## 4. Kết quả chạy `optimize_images.py`
+
+Tổng `assets/photos/` + `og.jpg` ≈ 2.09 MB. Hero dọc 51 KB, hero ngang 66 / 123 KB, dải phim 43 ảnh: bộ 360w 652 KB, bộ 480w 845 KB (chỉ tải khi dải phim gần vào màn hình, tải lần đầu ≈ 131 KB gồm font).
