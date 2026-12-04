@@ -734,6 +734,7 @@ a { color: inherit; }
 .slate dt { grid-column: 2; color: var(--fg-muted); }
 .slate dd { grid-column: 2; margin: 0; }
 .slate dd p + p { margin-top: 2px; }
+.slate dd [data-f="arrive"] { text-wrap: balance; }
 .slate__big {
   font: 600 32px/1.22 var(--serif);
   font-variant-numeric: lining-nums tabular-nums;
