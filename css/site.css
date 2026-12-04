@@ -430,7 +430,7 @@ a { color: inherit; }
       rgba(13, 20, 16, .15) 32%,
       rgba(13, 20, 16, .15) 45%,
       rgba(13, 20, 16, .62) 55%,
-      rgba(13, 20, 16, .78) 62%,
+      rgba(13, 20, 16, .78) 57%,
       rgba(13, 20, 16, .80) 80%,
       rgba(13, 20, 16, .86) 92%,
       rgba(13, 20, 16, .90) 100%);
@@ -465,7 +465,7 @@ a { color: inherit; }
 }
 .hero__name {
   margin-top: 6px;
-  font: 400 clamp(40px, 12.6vw, 84px)/1.4 var(--script);
+  font: 400 clamp(48px, 15.5vw, 92px)/1.35 var(--script);
   text-wrap: balance;
 }
 .hero__sub {

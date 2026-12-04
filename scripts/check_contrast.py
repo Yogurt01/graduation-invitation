@@ -25,10 +25,10 @@ FILTER = {"contrast": 1.08, "brightness": 0.88}
 OVERLAY_RGB = (13, 20, 16)  # --hero-shade (rêu đêm rất sẫm, tối hơn --bg để giữ tương phản chữ trên ảnh)
 # Mỗi vùng chữ: (tên, vùng theo tỉ lệ khung hero [y0, y1], alpha lớp phủ NHỎ NHẤT trong vùng, màu chữ, cỡ lớn?)
 ZONES = [
-    # Gradient lớp phủ hero (css/site.css .hero__shade): 0% .60 · 12% .60 · 32% .15 · 45% .15 · 55% .62 · 62% .78 · 80% .80 · 92% .86 · 100% .90
+    # Gradient lớp phủ hero (css/site.css .hero__shade): 0% .60 · 12% .60 · 32% .15 · 45% .15 · 55% .62 · 57% .78 · 80% .80 · 92% .86 · 100% .90
     ("Nhãn trên cùng (16px caps)", (0.00, 0.12), 0.60, "#EFE8D8", False),
     ("Tên dịp (16px caps)", (0.55, 0.65), 0.62, "#EFE8D8", False),
-    ("Tên người mời (42-76px, đỏ sáng)", (0.62, 0.80), 0.78, "#E2665F", True),
+    ("Tên người mời (48-92px, đỏ sáng)", (0.58, 0.80), 0.78, "#E2665F", True),
     ("Dòng phụ (16px)", (0.80, 0.92), 0.80, "#D8D3C2", False),
     ("Gợi ý cuộn (16px)", (0.92, 1.00), 0.86, "#BDBBA9", False),
 ]
