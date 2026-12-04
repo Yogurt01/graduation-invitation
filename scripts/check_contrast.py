@@ -158,7 +158,9 @@ def hero_crop(im, aspect=390 / 844, pos_x=0.4):
 
 
 def main():
-    paths = [Path(p) for p in sys.argv[1:]] or sorted((ROOT / "images/indi").glob("indi_1.*"))
+    # Chữ trên ảnh hero (bố cục 05/12 hai cột, ảnh lật trên desktop) được đo bằng pixel thật sau khi dựng trang,
+    # xem docs/design.md mục 14. Đường dẫn ảnh truyền vào dòng lệnh vẫn đo theo kiểu cũ (vùng cắt dọc 390x844, bố cục cũ).
+    paths = [Path(p) for p in sys.argv[1:]]
     all_ok = True
     print("## Bảng màu (nền phẳng)")
     print("| Cặp | chữ | nền | tương phản | yêu cầu | |")
