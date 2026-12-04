@@ -215,3 +215,15 @@ Ràng buộc code: khối chữ dưới của hero **không được vượt lê
 - Bản đồ bấm-mới-tải.
 - Số khung kiểu phim Kodak in trên rail.
 - Địa chỉ đang xuất hiện 3 lần trên trang (khối thông tin, đường đến, file lịch).
+
+## 9. Ba bảng màu nền để chọn (chưa áp dụng)
+Giữ nguyên bố cục; chỉ đổi màu. Tên riêng dùng đỏ (nền tối / nền sáng), điểm nhấn thứ hai là đồng.
+
+| | Nền | Chữ trên nền | Đỏ tên riêng | Đồng |
+|---|---|---|---|---|
+| **A. Rêu đêm** | `#1C2A23` | `#EFE8D8` | `#E2665F` | `#C2A06A` |
+| **B. Navy mực** | `#131B2E` | `#EFE8D8` | `#E2665F` | `#C2A06A` |
+| **C. Giấy xám xanh** | `#E3E6DC` | `#1D1F1B` | `#A3242B` | `#7D6232` |
+
+- A, B là nền tối (chữ `#EFE8D8`, đỏ `#E2665F`, đồng `#C2A06A`); C là nền sáng (chữ `#1D1F1B`, đỏ `#A3242B`, đồng `#7D6232`).
+- Tương phản chưa đo; đo bằng `scripts/check_contrast.py` sau khi chọn rồi mới áp dụng.
