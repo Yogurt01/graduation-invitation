@@ -159,7 +159,7 @@
     setNamed("greeting", greeting, guestNames(guest.name || ""));
     var introText = greeting.replace(/[,.:!?…]+$/, "");
     var introEl = setNamed("intro", introText, guestNames(guest.name || ""));
-    if (introEl && introEl.parentNode) introEl.parentNode.classList.toggle("is-long", introText.length > 14); // lời chào dài thì hạ cỡ để vừa phong bì
+    if (introEl) introEl.classList.toggle("is-long", introText.length > 16); // lời chào dài thì hạ cỡ
 
     var note = setText("note", guest.note || "");
     if (note) note.hidden = !guest.note;
@@ -567,67 +567,102 @@
     var intro = document.getElementById("intro");
     if (!intro || !doc.classList.contains("js")) { releaseGate(); return; }
     var env = intro.querySelector(".env");
-    var count = intro.querySelector(".intro__count");
-    if (!env || !count) { releaseGate(); return; }
+    var leave = intro.querySelector(".env__leave");
+    var disc = intro.querySelector(".leader__disc");
+    var sweep = intro.querySelector(".leader__sweep");
+    var num = intro.querySelector(".leader__num");
+    var flash = intro.querySelector(".intro__flash");
+    var skipBtn = intro.querySelector(".intro__skip");
+    var letter = intro.querySelector(".env__letter");
+    if (!env || !leave || !disc || !sweep || !num || !flash || !letter) { releaseGate(); return; }
 
+    var reduce = reduceMQ.matches;
     var started = false, timers = [];
-    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+    function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
+    function onKey(e) {
+      if (e.key === "Tab") intro.classList.add("kbd");
+      if (e.key === "Escape" && !intro.classList.contains("is-leaving")) fastLeave();
+    }
     function finish() {
-      intro.classList.add("is-gone");
+      timers.forEach(clearTimeout);
+      timers = [];
+      env.removeEventListener("click", start);
+      if (skipBtn) skipBtn.removeEventListener("click", fastLeave);
+      document.removeEventListener("keydown", onKey);
+      intro.remove(); // gỡ hẳn khỏi DOM: không còn animation/listener nào chạy nền
       doc.classList.remove("intro-on");
       setInert(false);
       var hero = document.querySelector(".hero");
       if (hero) { hero.setAttribute("tabindex", "-1"); hero.focus({ preventScroll: true }); }
     }
-    function leave() {
+    // Mờ thẳng vào trang chính (reduced-motion, "Bỏ qua", Escape)
+    function fastLeave() {
       timers.forEach(clearTimeout);
       timers = [];
+      started = true;
+      intro.classList.remove("is-counting", "is-hint");
       intro.classList.add("is-leaving");
+      releaseGate();
+      at(560, finish);
+    }
+    function beat(n) {
+      var t = String(n);
+      if (!/^[123]$/.test(t)) return; // chỉ được hiện "3", "2", "1"
+      num.textContent = t;
+      restart(num, "tick");
+      restart(sweep, "run");
+      restart(disc, "jolt");
+      restart(flash, "go");
+    }
+    function zoomLetter() {
+      // Phóng lá thư phủ kín màn hình: tính dịch + tỉ lệ theo kích thước thực của khung nhìn
+      var r = letter.getBoundingClientRect();
+      var h = letter.offsetHeight;
+      var cx = r.left + r.width / 2;
+      var cy = r.top + r.height / 2 + 0.4 * h; // vị trí tâm lúc chưa trượt lên
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var k = Math.max(vw / r.width, vh / r.height) * 1.1;
+      letter.style.setProperty("--tx", (vw / 2 - cx).toFixed(1) + "px");
+      letter.style.setProperty("--ty", (vh / 2 - cy).toFixed(1) + "px");
+      letter.style.setProperty("--k", k.toFixed(3));
+      intro.classList.add("is-zoom", "is-leaving");
       releaseGate(); // hero và các khối hiện dần song song với lúc màn mở đầu mờ đi
-      later(finish, reduceMQ.matches ? 520 : 950);
-    }
-    function showCount(n) {
-      count.textContent = String(n);
-      count.classList.remove("tick");
-      void count.offsetWidth; // chạy lại animation cho mỗi số
-      count.classList.add("tick");
-    }
-    var iv = null;
-    function skip() { // bấm lần nữa / "Bỏ qua" khi đang đếm: vào thẳng trang
-      if (iv) { clearInterval(iv); iv = null; }
-      leave();
     }
     function start() {
-      if (started) { if (iv) skip(); return; }
+      if (started) return;
       started = true;
       if (musicStart) musicStart(); // cần nằm trong cú chạm của người dùng
-      if (reduceMQ.matches) { leave(); return; }
-      intro.classList.add("is-counting");
-      var n = 3;
-      showCount(n);
-      iv = setInterval(function () {
-        n--;
-        if (n > 0) { showCount(n); return; }
-        clearInterval(iv);
-        iv = null;
-        intro.classList.add("is-open");
-        later(leave, 2400); // nắp lật 0.9s, thư trượt ra xong ~1.7s, giữ một nhịp rồi mờ
-      }, 700);
+      if (reduce) { fastLeave(); return; }
+      timers.forEach(clearTimeout);
+      timers = [];
+      intro.classList.remove("is-hint");
+      intro.classList.add("is-started");   // dòng chào mờ hẳn
+      leave.classList.add("is-away");      // phong bì rời khung 400ms, không hiện trong lúc đếm
+      at(400, function () { intro.classList.add("is-counting"); beat(3); });
+      at(1100, function () { beat(2); });
+      at(1800, function () { beat(1); });
+      at(2500, function () {
+        intro.classList.remove("is-counting");
+        intro.classList.add("is-leader-out"); // vòng leader thu về tâm 300ms
+        leave.classList.add("is-back");
+        leave.classList.remove("is-away");    // phong bì quay lại giữa khung 400ms
+      });
+      at(2900, function () { intro.classList.add("is-split"); });  // con dấu tách đôi 400ms
+      at(3300, function () { intro.classList.add("is-flap"); });   // nắp lật 600ms
+      at(3900, function () { intro.classList.add("is-rise"); });   // thư trượt lên 40%, 700ms
+      at(4600, zoomLetter);                                        // phóng to + mờ, 500ms
+      at(5200, finish);
     }
 
     doc.classList.add("intro-on");
     setInert(true);
     env.addEventListener("click", start);
-    var hint = intro.querySelector(".intro__hint");
-    if (hint) hint.addEventListener("click", start);
-    var skipBtn = intro.querySelector(".intro__skip");
-    if (skipBtn) skipBtn.addEventListener("click", skip);
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Tab") intro.classList.add("kbd");
-      if (e.key === "Escape" && !started && !intro.classList.contains("is-gone")) { started = true; leave(); }
-    });
+    if (skipBtn) skipBtn.addEventListener("click", fastLeave);
+    document.addEventListener("keydown", onKey);
     try { env.focus({ preventScroll: true }); } catch (e) {}
+    if (!reduce) at(2800, function () { intro.classList.add("is-hint"); }); // gợi ý bấm
   }
 
   /* ------------------------------------------------------------------
