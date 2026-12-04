@@ -209,8 +209,13 @@
     setHallText("closing", fill(c.closing, self, you));
   }
 
-  var persDone = false;
-  function personalized() { persDone = true; if (typeof maybeReveal === "function") maybeReveal(); }
+  var persDone = false, persCbs = [];
+  function whenPersonalized(fn) { if (persDone) fn(); else persCbs.push(fn); }
+  function personalized() {
+    persDone = true;
+    persCbs.splice(0).forEach(function (fn) { fn(); });
+    if (typeof maybeReveal === "function") maybeReveal();
+  }
 
   function personalize() {
     var id = null;
@@ -825,14 +830,52 @@
       timers.forEach(clearTimeout);
       timers = [];
       intro.classList.remove("is-hint");
-      intro.classList.add("is-started", "is-tear"); // thư bị xé + con dấu tách đôi; dòng chào mờ; canvas sao còn 40%
+      intro.classList.add("is-started", "is-open"); // tắt gợi ý; con dấu tách đôi + mờ (350ms); nắp lật lên (600ms, từ 350ms)
       if (sky) sky.noShoot(true);                    // lúc đếm ngược không có sao băng
-      at(500, function () { leave.classList.add("is-away"); });            // phần phong bì còn lại mờ dần 400ms
-      at(1000, function () { intro.classList.add("is-counting"); beat(3); });
-      at(1975, function () { beat(2); });                                 // số sau hiện khi số trước mờ được nửa
-      at(2950, function () { beat(1); });
-      at(4150, function () { intro.classList.add("is-dark"); });         // số 1 mờ xong: tối về đen 700ms
-      at(5050, finish);                                                    // giữ đen 200ms rồi gỡ màn mở đầu
+      at(950, function () { intro.classList.add("is-pull"); });             // thư trượt lên 35% (600ms)
+      at(1550, function () { leave.classList.add("is-away"); });            // phong bì + thư blur và mờ đi (400ms)
+      at(1950, function () { intro.classList.add("is-counting"); beat(3); });
+      at(2925, function () { beat(2); });                                  // số sau hiện khi số trước mờ được nửa
+      at(3900, function () { beat(1); });
+      at(5100, function () { intro.classList.add("is-dark"); });           // số 1 mờ xong: tối về đen 700ms
+      at(6000, finish);                                                    // giữ đen 200ms rồi gỡ màn mở đầu
+    }
+
+    // Dòng chào chỉ bắt đầu viết khi: sao đã hiện -> phong bì rõ hẳn (hết blur) -> font Imperial Script đã tải -> đã có tên khách.
+    // Trước đó mặt nạ che kín 100% nên không có nét chữ nào lộ ra.
+    var writeStarted = false;
+    function startWrite() {
+      if (writeStarted || started || !greetEl) return;
+      writeStarted = true;
+      greetEl.addEventListener("animationend", function onEnd(e) {
+        if (e.animationName !== "write") return;
+        greetEl.removeEventListener("animationend", onEnd);
+        showHint(300);
+      });
+      greetEl.classList.add("is-write");
+      at(2200, function () { showHint(0); }); // dự phòng nếu animationend không đến
+    }
+    function showHint(delay) {
+      at(delay, function () { if (!started) intro.classList.add("is-hint"); });
+    }
+    function readyThenWrite() {
+      var envDone = false, fontDone = false, got = false;
+      function go() { if (envDone && fontDone && got) startWrite(); }
+      var envT = setTimeout(function () { envDone = true; go(); }, 1500); // dự phòng nếu animationend không đến
+      timers.push(envT);
+      env.addEventListener("animationend", function onEnv(e) {
+        if (e.target !== env) return;
+        env.removeEventListener("animationend", onEnv);
+        envDone = true; go();
+      });
+      var txt = greetEl ? greetEl.textContent : "";
+      var fp = (document.fonts && document.fonts.load) ? document.fonts.load('400 48px "Imperial Script"', "Gửi bạn, …ƯỞẰẬ" + txt) : Promise.resolve();
+      var ft = setTimeout(function () { fontDone = true; go(); }, 2500); // font chậm thì vẫn viết, không treo màn mở đầu
+      timers.push(ft);
+      Promise.resolve(fp).then(function () { return document.fonts && document.fonts.ready; }).catch(function () {}).then(function () {
+        fontDone = true; go();
+      });
+      whenPersonalized(function () { got = true; go(); });
     }
 
     doc.classList.add("intro-on");
@@ -841,7 +884,7 @@
     if (skipBtn) skipBtn.addEventListener("click", fastLeave);
     document.addEventListener("keydown", onKey);
     try { env.focus({ preventScroll: true }); } catch (e) {}
-    if (!reduce) at(2800, function () { intro.classList.add("is-hint"); }); // gợi ý bấm
+    if (reduce) { if (greetEl) greetEl.classList.add("is-write"); } else readyThenWrite();
   }
 
   /* ------------------------------------------------------------------
