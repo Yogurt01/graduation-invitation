@@ -164,6 +164,14 @@
     var greeting = guest.greeting || c.greeting;
     if (!/[,.:!?…]$/.test(greeting)) greeting += ",";
     setNamed("greeting", greeting, guestNames(guest.name || ""));
+    // Hero: "Thân mời," / "Kính mời," và cách gọi khách (cột addr; trống thì theo nhóm)
+    var gnm = str(guest.name, 60);
+    var plain = guest.group === "thayco" || guest.group === "giadinh";
+    var addr = str(guest.addr, 60) || (gnm ? (plain ? gnm : "bạn " + gnm) : "bạn");
+    var invite = str(guest.invite, 20) || (guest.group === "thayco" ? "Kính mời," : "Thân mời,");
+    setText("invite", invite);
+    setText("addr", addr);
+
     // Màn mở đầu: "Gửi {name}, …" lấy cột name (đỏ), không có tên thì "Gửi bạn, …"
     var introEl = document.querySelector('[data-f="intro"]');
     if (introEl) {
@@ -899,6 +907,12 @@
   /* Hero hiện từng phần sau màn mở đầu: ảnh nền mờ dần vào 900ms, rồi mỗi phần tử [data-seq]
      fade + dịch lên 12px, cách nhau 120ms (độ trễ đặt ở đây, hiệu ứng ở CSS .js .hero). */
   function setupHeroSeq(hero) {
+    var cue = hero.querySelector(".hero__scroll");
+    if (cue) {
+      var onScroll = function () { cue.classList.toggle("is-away", window.scrollY > 80); };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
     hero.querySelectorAll("[data-seq]").forEach(function (el, i) {
       el.style.transitionDelay = (900 + i * 120) + "ms";
     });
@@ -932,6 +946,7 @@
         var fx = num(h.focusX, 50);
         var fy = num(h.focus, 30);
         hero.style.setProperty("--hero-pos", fx + "% " + fy + "%");
+        hero.style.setProperty("--hero-x", fx + "%");
       }
       buildFilm();
       buildThanksBg();
