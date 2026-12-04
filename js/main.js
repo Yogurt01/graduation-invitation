@@ -144,7 +144,14 @@
   var meet = { you: "bạn", ended: false };
   function renderMeet() {
     var l2 = document.querySelector("[data-meet-l2]");
-    if (l2) l2.textContent = "có " + meet.you + " là vui.";
+    if (l2) { // chỉ tô đỏ danh xưng {you}; dựng bằng createElement + textContent
+      var you = document.createElement("span");
+      you.className = "name";
+      you.textContent = meet.you;
+      l2.textContent = "có ";
+      l2.appendChild(you);
+      l2.appendChild(document.createTextNode(" là vui."));
+    }
     var el = document.querySelector("[data-meet]");
     if (el && meet.ended) el.textContent = "Cảm ơn " + meet.you + " đã đến.";
   }
