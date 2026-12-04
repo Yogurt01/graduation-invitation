@@ -546,6 +546,142 @@
   }
 
   /* ------------------------------------------------------------------
+   * 5c. Trời đêm: một canvas, 120-180 sao nhấp nháy chậm, 10% trôi ngang, sao băng 4-9s/lần
+   * ------------------------------------------------------------------ */
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function createSky(canvas, keepoutFn) {
+    var ctx = canvas.getContext && canvas.getContext("2d");
+    if (!ctx) return null;
+    var N = Math.floor(rand(120, 181));
+    var stars = [];
+    for (var i = 0; i < N; i++) {
+      stars.push({
+        x: Math.random(), y: Math.random(),
+        r: rand(0.5, 1.6),
+        per: rand(2, 6), ph: rand(0, 6.2832),
+        a: rand(0.55, 1),
+        vx: i % 10 === 0 ? rand(0.004, 0.012) * (Math.random() < 0.5 ? -1 : 1) : 0 // trôi ngang rất chậm (tỉ lệ bề ngang / giây)
+      });
+    }
+    var w = 1, h = 1, running = false, raf = 0;
+    var t0 = performance.now(), last = t0;
+    var shoot = null, nextShoot = t0 + rand(4000, 9000), noShoot = false;
+    var keep = [], keepAt = 0;
+
+    function size() {
+      var r = canvas.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.max(1, Math.round(r.width));
+      h = Math.max(1, Math.round(r.height));
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      keepAt = 0;
+      draw(performance.now());
+    }
+    function inKeep(px, py) {
+      for (var k = 0; k < keep.length; k++) {
+        var q = keep[k];
+        if (px >= q.l && px <= q.r && py >= q.t && py <= q.b) return true;
+      }
+      return false;
+    }
+    function spawn(now) {
+      var ang = rand(25, 45) * Math.PI / 180;       // chéo từ trên phải xuống trái
+      shoot = { x0: w * rand(0.45, 0.95), y0: h * rand(0, 0.35), dx: -Math.cos(ang), dy: Math.sin(ang),
+                len: rand(80, 140), dist: rand(220, 380), t: now, life: 800 };
+    }
+    function draw(now) {
+      var dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      var still = reduceMQ.matches;
+      ctx.clearRect(0, 0, w, h);
+      if (keepoutFn && now - keepAt > 800) { keep = keepoutFn(canvas) || []; keepAt = now; }
+      ctx.fillStyle = "#EFE8D8";
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        if (s.vx && !still) s.x = (s.x + s.vx * dt + 1) % 1;
+        var tw = still ? 1 : 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(6.2832 * (now - t0) / 1000 / s.per + s.ph));
+        var px = s.x * w, py = s.y * h;
+        // Sao nằm sau chữ (dòng chào) chỉ mờ nhẹ để không làm giảm tương phản
+        ctx.globalAlpha = s.a * tw * (keep.length && inKeep(px, py) ? 0.12 : 1);
+        if (s.r < 1) ctx.fillRect(px - s.r / 2, py - s.r / 2, s.r, s.r);
+        else { ctx.beginPath(); ctx.arc(px, py, s.r / 2 + 0.2, 0, 6.2832); ctx.fill(); }
+      }
+      ctx.globalAlpha = 1;
+      if (still || noShoot) { shoot = null; return; }
+      if (!shoot && now >= nextShoot) spawn(now);
+      if (shoot) {
+        var p = (now - shoot.t) / shoot.life;
+        if (p >= 1) { shoot = null; nextShoot = now + rand(4000, 9000); return; }
+        var hx = shoot.x0 + shoot.dx * shoot.dist * p, hy = shoot.y0 + shoot.dy * shoot.dist * p;
+        var tx = hx - shoot.dx * shoot.len, ty = hy - shoot.dy * shoot.len;
+        var al = Math.sin(Math.PI * p);
+        var g = ctx.createLinearGradient(hx, hy, tx, ty);
+        g.addColorStop(0, "rgba(239,232,216," + al.toFixed(3) + ")");
+        g.addColorStop(1, "rgba(239,232,216,0)");
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 1.5;
+        ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(tx, ty); ctx.stroke();
+      }
+    }
+    function frame(now) {
+      raf = 0;
+      if (!running) return;
+      draw(now);
+      raf = requestAnimationFrame(frame);
+    }
+    var rt;
+    function onResize() { clearTimeout(rt); rt = setTimeout(size, 150); }
+    window.addEventListener("resize", onResize);
+
+    var api = {
+      start: function () {
+        if (reduceMQ.matches) { size(); return; } // tĩnh: vẽ một lần
+        if (running) return;
+        running = true;
+        last = performance.now();
+        if (nextShoot < last) nextShoot = last + rand(2000, 6000);
+        raf = requestAnimationFrame(frame);
+      },
+      stop: function () { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; },
+      noShoot: function (v) { noShoot = v; if (v) shoot = null; },
+      shootNow: function () { spawn(performance.now()); },
+      destroy: function () {
+        api.stop();
+        clearTimeout(rt);
+        window.removeEventListener("resize", onResize);
+        if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+      },
+      size: size
+    };
+    canvas.__sky = api;
+    size();
+    return api;
+  }
+
+  // Khối "Hẹn gặp": chỉ chạy khi nằm trong viewport và tab đang hiện
+  function setupMeetSky() {
+    var sec = document.querySelector(".meet");
+    var cv = sec && sec.querySelector(".sky");
+    if (!cv) return;
+    var sky = createSky(cv, null);
+    if (!sky) return;
+    if (reduceMQ.matches) { sky.start(); return; }
+    var inView = false;
+    function update() { if (inView && !document.hidden) sky.start(); else sky.stop(); }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; update(); }).observe(sec);
+    } else {
+      inView = true;
+    }
+    document.addEventListener("visibilitychange", update);
+    update();
+  }
+
+  /* ------------------------------------------------------------------
    * 6. Màn mở đầu: phong bì -> đếm 3-2-1 -> lật nắp, thư trượt ra -> mờ vào trang
    * ------------------------------------------------------------------ */
   var gate = { open: false, cbs: [] };      // các hiệu ứng vào màn chờ màn mở đầu xong
@@ -578,6 +714,10 @@
 
     var reduce = reduceMQ.matches;
     var started = false, timers = [];
+    var skyEl = intro.querySelector(".sky");
+    var greetEl = intro.querySelector(".intro__greet");
+    var sky = skyEl ? createSky(skyEl, function () { return greetEl ? [greetEl.getBoundingClientRect()].map(function (r) { return { l: r.left, r: r.right, t: r.top, b: r.bottom }; }) : []; }) : null;
+    if (sky) sky.start();
     function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
     function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
@@ -588,6 +728,7 @@
     function finish() {
       timers.forEach(clearTimeout);
       timers = [];
+      if (sky) sky.destroy(); // dừng requestAnimationFrame và gỡ canvas màn mở đầu
       env.removeEventListener("click", start);
       if (skipBtn) skipBtn.removeEventListener("click", fastLeave);
       document.removeEventListener("keydown", onKey);
@@ -638,7 +779,8 @@
       timers.forEach(clearTimeout);
       timers = [];
       intro.classList.remove("is-hint");
-      intro.classList.add("is-started");   // dòng chào mờ hẳn
+      intro.classList.add("is-started");   // dòng chào mờ hẳn, canvas sao mờ còn 40%
+      if (sky) sky.noShoot(true);          // lúc đếm ngược không có sao băng
       leave.classList.add("is-away");      // phong bì rời khung 400ms, không hiện trong lúc đếm
       at(400, function () { intro.classList.add("is-counting"); beat(3); });
       at(1100, function () { beat(2); });
@@ -736,6 +878,7 @@
   }
   personalize();
   setupCountdown();
+  setupMeetSky();
   setupCopy();
   var hero = document.querySelector(".hero");
   if (hero) watchRunning(hero);

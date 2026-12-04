@@ -54,6 +54,10 @@ PALETTE = [
     ("Lỗ phim (giấy) trên đế phim — đồ họa 3:1", "#E8E1D3", "#141512", True),
     ("Màn mở đầu: ngà trên đen", "#EFE8D8", "#0C0B0A", False),
     ("Màn mở đầu: tên đỏ trên đen", "#E2665F", "#0C0B0A", False),
+    ("Màn mở đầu: dòng chào ngà trên đáy trời đêm #070B14", "#EFE8D8", "#070B14", False),
+    ("Màn mở đầu: dòng chào ngà trên sao đã giảm còn 12% (worst case)", "#EFE8D8", "#23262C", False),
+    ("Màn mở đầu: tên đỏ sáng trên sao đã giảm còn 12% (chữ lớn)", "#E2665F", "#23262C", True),
+    ("Hẹn gặp: chữ ngà trên trời đêm", "#EFE8D8", "#070B14", False),
     ("Con dấu: chữ nhạt trên đỏ sáp", "#F3D9D3", "#A3242B", True),
 ]
 # ---------------------------------------------------------------------------
