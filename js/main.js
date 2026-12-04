@@ -143,10 +143,10 @@
   /* Khối "Hẹn gặp": câu chữ theo {you}; hết giờ thì đổi sang lời cảm ơn */
   var meet = { you: "bạn", ended: false };
   function renderMeet() {
+    var l2 = document.querySelector("[data-meet-l2]");
+    if (l2) l2.textContent = "có " + meet.you + " là vui.";
     var el = document.querySelector("[data-meet]");
-    if (!el) return;
-    if (meet.ended) el.textContent = "Cảm ơn " + meet.you + " đã đến.";
-    else setHallText("meet", "Hẹn gặp " + meet.you + " ở sảnh\u00a0I.");
+    if (el && meet.ended) el.textContent = "Cảm ơn " + meet.you + " đã đến.";
   }
 
   function render(guest) {
@@ -172,7 +172,6 @@
       });
     }
     setNamed("signature", guest.signature || c.signature, HOST_NAMES);
-    setNamed("signature-meet", guest.signature || c.signature, HOST_NAMES);
     meet.you = you || "bạn";
     renderMeet();
     setHallText("arrive", fill(c.arrive, self, you));
@@ -638,7 +637,7 @@
     ".letter__greeting", ".letter__note", ".letter__body p", ".letter__sign",
     ".slate > div", ".info .actions > *",
     ".sheet", ".thanks__title", ".thanks__line", ".thanks__sign",
-    ".meet__title", ".meet__clock", ".meet__line", ".meet__sign",
+    ".meet__l1", ".meet__l2", ".arch", ".meet__clock", ".meet__line",
     ".film__head", ".film__rows",
     ".route .h2", ".route__addr", ".route .actions > *", ".route__parking-title", ".parking li",
     ".end .wrap > *"
