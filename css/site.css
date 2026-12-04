@@ -792,14 +792,14 @@ a { color: inherit; }
 
 .meet { position: relative; overflow: hidden; padding: 72px 0 80px; background: linear-gradient(to bottom, #070B14, #000); color: var(--fg); }
 .meet .wrap { position: relative; z-index: 1; }
-.meet__title { line-height: 1.3; }
+.meet__title { line-height: 1.2; }
 .meet__title > span { display: block; }
 .meet__l1 { color: var(--fg); }
 .meet__l2 { color: var(--fg); }
 /* Ảnh chân dung trong khung vòm (tạm dùng ảnh hero, sẽ thay) */
 .arch {
-  width: min(100%, 240px);
-  aspect-ratio: 4 / 5;
+  width: min(100%, 380px); /* cùng bề rộng hàng 4 ô đếm ngược */
+  aspect-ratio: 8 / 9;
   margin: 28px 0 0;
   overflow: hidden;
   border-radius: 999px 999px 0 0;
