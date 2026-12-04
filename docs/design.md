@@ -262,3 +262,15 @@ Nền `--bg #E3E6DC`; nền khối phụ (thông tin, hẹn gặp) `--bg-2 #EEF0
 | Tên đỏ sáng trên ảnh hero (worst case ảnh trắng, lớp phủ .84) | 3.92:1 | 3 |
 
 `scripts/check_contrast.py` đã cập nhật: tất cả đạt.
+
+## 13. Trời đêm và kính mờ (05/12)
+- **Trời đêm**: nền `linear-gradient(#070B14 → #000)`; một `<canvas>` (DPR tối đa 2) vẽ 120–180 sao (0.5–1.6px, `#EFE8D8`), nhấp nháy chu kỳ 2–6s lệch pha ngẫu nhiên, 10% trôi ngang rất chậm (≈1.5–4.7px/s). Sao băng 4–9s/lần, tối đa 1 vệt, chéo từ trên phải xuống trái, dài 80–140px, sống 0.8s. Dùng ở **màn mở đầu** và **khối "Hẹn gặp"**.
+  - Màn mở đầu: lúc đếm ngược canvas mờ còn 40% và tắt sao băng; vào trang chính thì dừng `requestAnimationFrame` và gỡ canvas khỏi DOM. Sao nằm sau dòng chào chỉ còn 12% độ sáng để giữ tương phản (xem bảng `check_contrast.py`).
+  - Hẹn gặp: chỉ chạy khi khối nằm trong viewport và tab đang hiện.
+  - `prefers-reduced-motion`: sao tĩnh, không nhấp nháy, không sao băng.
+  - Đo trong Chromium headless, CPU throttle 4x, 390×844 và 1440×900: màn mở đầu ~60 fps lúc rảnh và lúc đếm ngược (yêu cầu ≥ 50).
+- **Kính mờ, chỉ 4 chỗ** (có `@supports not (backdrop-filter)` thay bằng nền đặc gần cùng màu; không đặt kính lên phần tử chuyển động như dải phim):
+  - Khối thông tin: bảng `rgba(239,232,216,.55)`, `blur(14px) saturate(120%)`, viền `rgba(255,255,255,.45)`, bo 16px, trên dải ảnh đen trắng từ `photos.json` có lớp ngà 25% nâng đáy sáng. Trong kính, chữ phụ `#2F322B` và đồng `#5E4724` (đậm hơn bảng C một bậc). Ảnh tối nhất: chữ 5.91:1, chữ phụ 4.64:1, icon 3.11:1; ảnh sáng nhất: 14.59 / 11.44 / 7.68:1.
+  - 4 ô đếm ngược: `rgba(255,255,255,.08)`, `blur(10px)`, viền `rgba(255,255,255,.18)`, chữ `#EFE8D8` (13.53:1).
+  - Nút nhạc (viên thuốc 64×44, nền `rgba(29,31,27,.55)` để biểu tượng ngà ≥ 3:1 trên cả nền trắng) và nút "Bỏ qua" (viên thuốc, ≥ 44px).
+- Khối Hẹn gặp căn trái; "có {you} là vui." chỉ tô đỏ {you}.
