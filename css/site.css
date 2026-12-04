@@ -735,6 +735,11 @@ a { color: inherit; }
 .slate dd { grid-column: 2; margin: 0; }
 .slate dd p + p { margin-top: 2px; }
 .slate dd [data-f="arrive"] { text-wrap: balance; }
+/* Hẹp: ngày và thứ xuống hai dòng có chủ ý, bỏ dấu chấm giữa */
+@media (max-width: 480px) {
+  .date__sep { display: none; }
+  .date__txt .nowrap:last-child { display: block; }
+}
 .slate__big {
   font: 600 32px/1.22 var(--serif);
   font-variant-numeric: lining-nums tabular-nums;

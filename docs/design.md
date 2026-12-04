@@ -270,7 +270,7 @@ Nền `--bg #E3E6DC`; nền khối phụ (thông tin, hẹn gặp) `--bg-2 #EEF0
   - `prefers-reduced-motion`: sao tĩnh, không nhấp nháy, không sao băng.
   - Đo trong Chromium headless, CPU throttle 4x, 390×844 và 1440×900: màn mở đầu ~60 fps lúc rảnh và lúc đếm ngược (yêu cầu ≥ 50).
 - **Kính mờ, chỉ 4 chỗ** (có `@supports not (backdrop-filter)` thay bằng nền đặc gần cùng màu; không đặt kính lên phần tử chuyển động như dải phim):
-  - Khối thông tin: bảng `rgba(239,232,216,.55)`, `blur(14px) saturate(120%)`, viền `rgba(255,255,255,.45)`, bo 16px, trên dải ảnh đen trắng từ `photos.json` có lớp ngà 38% nâng đáy sáng. Trong kính, chữ phụ `#2F322B` và đồng `#5E4724` (đậm hơn bảng C một bậc). Ảnh tối nhất: chữ 5.91:1, chữ phụ 4.64:1, icon 3.11:1; ảnh sáng nhất: 14.59 / 11.44 / 7.68:1.
+  - Khối thông tin: bảng `rgba(239,232,216,.55)`, `blur(14px) saturate(120%)`, viền `rgba(255,255,255,.45)`, bo 16px, trên dải ảnh đen trắng từ `photos.json` có lớp ngà 38% nâng đáy sáng. Trong kính, chữ phụ `#2F322B` và đồng `#5E4724` (đậm hơn bảng C một bậc). Ảnh tối nhất: chữ 6.93:1, chữ phụ 5.44:1, icon 3.65:1; ảnh sáng nhất: 14.39 / 11.28 / 7.57:1.
   - 4 ô đếm ngược: `rgba(255,255,255,.08)`, `blur(10px)`, viền `rgba(255,255,255,.18)`, chữ `#EFE8D8` (13.53:1).
   - Nút nhạc (viên thuốc 64×44, nền `rgba(29,31,27,.55)` để biểu tượng ngà ≥ 3:1 trên cả nền trắng) và nút "Bỏ qua" (viên thuốc, ≥ 44px).
 - Khối Hẹn gặp căn trái; "có {you} là vui." chỉ tô đỏ {you}.
