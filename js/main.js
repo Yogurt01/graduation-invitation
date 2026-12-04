@@ -126,7 +126,7 @@
   // Như setText, nhưng chữ "I" sau "sảnh" bọc trong span.serif-i (Cormorant). Chỉ dùng text node.
   var HALL_RE = /[Ss]ảnh\u00a0I(?![A-Za-z])/;
   function setHallText(field, text) {
-    var el = document.querySelector('[data-f="' + field + '"]');
+    var el = document.querySelector('[data-f="' + field + '"]') || document.querySelector("[data-" + field + "]");
     if (!el) return;
     var m = HALL_RE.exec(text);
     if (!m) { el.textContent = text; return; }
@@ -138,6 +138,15 @@
     el.appendChild(document.createTextNode(text.slice(0, cut)));
     el.appendChild(span);
     el.appendChild(document.createTextNode(text.slice(cut + 1)));
+  }
+
+  /* Khối "Hẹn gặp": câu chữ theo {you}; hết giờ thì đổi sang lời cảm ơn */
+  var meet = { you: "bạn", ended: false };
+  function renderMeet() {
+    var el = document.querySelector("[data-meet]");
+    if (!el) return;
+    if (meet.ended) el.textContent = "Cảm ơn " + meet.you + " đã đến.";
+    else setHallText("meet", "Hẹn gặp " + meet.you + " ở sảnh\u00a0I.");
   }
 
   function render(guest) {
@@ -163,6 +172,9 @@
       });
     }
     setNamed("signature", guest.signature || c.signature, HOST_NAMES);
+    setNamed("signature-meet", guest.signature || c.signature, HOST_NAMES);
+    meet.you = you || "bạn";
+    renderMeet();
     setHallText("arrive", fill(c.arrive, self, you));
     setHallText("closing", fill(c.closing, self, you));
   }
@@ -457,6 +469,48 @@
   }
 
   /* ------------------------------------------------------------------
+   * 5b. Đồng hồ đếm ngược đến buổi lễ (16:00 06/12/2026 giờ VN = 09:00Z)
+   * ------------------------------------------------------------------ */
+  function setupCountdown() {
+    var sec = document.querySelector(".meet");
+    var clock = sec && sec.querySelector(".meet__clock");
+    if (!clock) return;
+    var target = Date.parse(sec.getAttribute("data-target"));
+    if (!isFinite(target)) return;
+    var cells = {};
+    clock.querySelectorAll("[data-u]").forEach(function (b) { cells[b.getAttribute("data-u")] = b; });
+    var iv = null;
+
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function over() {
+      if (iv) { clearInterval(iv); iv = null; }
+      meet.ended = true;
+      clock.hidden = true;
+      var title = sec.querySelector(".meet__title");
+      if (title) title.hidden = true;
+      renderMeet();
+    }
+    function tick() {
+      var t = Math.floor((target - Date.now()) / 1000);
+      if (t <= 0) { over(); return; }
+      cells.d.textContent = String(Math.floor(t / 86400));
+      cells.h.textContent = pad(Math.floor(t % 86400 / 3600));
+      cells.m.textContent = pad(Math.floor(t % 3600 / 60));
+      cells.s.textContent = pad(t % 60);
+    }
+    function run() { if (!iv && !meet.ended) iv = setInterval(tick, 1000); }
+    function stop() { if (iv) { clearInterval(iv); iv = null; } }
+
+    tick();
+    if (meet.ended) return;
+    clock.hidden = false;
+    run();
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop(); else { tick(); run(); }
+    });
+  }
+
+  /* ------------------------------------------------------------------
    * 6. Màn mở đầu: phong bì -> đếm 3-2-1 -> lật nắp, thư trượt ra -> mờ vào trang
    * ------------------------------------------------------------------ */
   var gate = { open: false, cbs: [] };      // các hiệu ứng vào màn chờ màn mở đầu xong
@@ -601,6 +655,7 @@
     releaseGate();
   }
   personalize();
+  setupCountdown();
   setupCopy();
   var hero = document.querySelector(".hero");
   if (hero) watchRunning(hero);
