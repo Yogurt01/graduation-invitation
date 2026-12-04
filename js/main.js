@@ -558,18 +558,24 @@
       void count.offsetWidth; // chạy lại animation cho mỗi số
       count.classList.add("tick");
     }
+    var iv = null;
+    function skip() { // bấm lần nữa / "Bỏ qua" khi đang đếm: vào thẳng trang
+      if (iv) { clearInterval(iv); iv = null; }
+      leave();
+    }
     function start() {
-      if (started) return;
+      if (started) { if (iv) skip(); return; }
       started = true;
       if (musicStart) musicStart(); // cần nằm trong cú chạm của người dùng
       if (reduceMQ.matches) { leave(); return; }
       intro.classList.add("is-counting");
       var n = 3;
       showCount(n);
-      var iv = setInterval(function () {
+      iv = setInterval(function () {
         n--;
         if (n > 0) { showCount(n); return; }
         clearInterval(iv);
+        iv = null;
         intro.classList.add("is-open");
         later(leave, 2400); // nắp lật 0.9s, thư trượt ra xong ~1.7s, giữ một nhịp rồi mờ
       }, 700);
@@ -578,6 +584,10 @@
     doc.classList.add("intro-on");
     setInert(true);
     env.addEventListener("click", start);
+    var hint = intro.querySelector(".intro__hint");
+    if (hint) hint.addEventListener("click", start);
+    var skipBtn = intro.querySelector(".intro__skip");
+    if (skipBtn) skipBtn.addEventListener("click", skip);
     document.addEventListener("keydown", function (e) {
       if (e.key === "Tab") intro.classList.add("kbd");
       if (e.key === "Escape" && !started && !intro.classList.contains("is-gone")) { started = true; leave(); }

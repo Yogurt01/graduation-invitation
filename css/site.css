@@ -290,9 +290,23 @@ a { color: inherit; }
 @keyframes letter { from { transform: translateY(0); } to { transform: translateY(-58%); } }
 .is-open .env__greet { opacity: 0; transition: opacity .3s; }
 
-.intro__foot { position: relative; width: 100%; height: 96px; text-align: center; }
+.intro__foot { position: relative; width: 100%; height: 150px; text-align: center; }
 .intro__hint, .intro__count { position: absolute; left: 0; right: 0; top: 0; }
-.intro__hint { font: 400 16px/1.75 var(--sans); letter-spacing: .04em; color: var(--muted-dark); transition: opacity .25s; }
+.intro__hint {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 44px; /* vùng chạm; bấm vào dòng chữ cũng mở thư (js) */
+  font: 400 16px/1.75 var(--sans); letter-spacing: .04em; color: var(--muted-dark); transition: opacity .25s;
+}
+.intro__skip {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  min-width: 88px; min-height: 44px; padding: 0 16px;
+  border: 0; background: none; cursor: pointer;
+  font: 400 16px/1.75 var(--sans); color: var(--muted-dark); text-decoration: underline; text-underline-offset: 4px;
+  visibility: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+.is-counting .intro__skip { visibility: visible; }
+.intro__skip:focus-visible { outline: 2px solid var(--wine-light); outline-offset: 2px; }
 .is-counting .intro__hint { opacity: 0; }
 .intro__count {
   font: 600 72px/1.2 var(--serif);
