@@ -62,7 +62,7 @@ Tránh "mùi template": căn trái (không căn giữa mọi thứ), không emoj
 
 Tổng **81 KB**. `font-display: swap`. **Preload 2 file dùng ở hero**: Cormorant 600 + Be Vietnam Pro 500 (41 KB). Font dự phòng: `Georgia, "Times New Roman", serif` / `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`. `body { font-variant-numeric: lining-nums }` để "16:00" không đọc thành "i6:oo".
 
-**Great Vibes (thêm 05/12)**: chữ viết tay cho tên hero, lời chào, ký tên, tiêu đề khối (`.h2`, "Lời tri ân", "Hẹn gặp") và lời chào trên phong bì; 2 file subset `great-vibes-latin.woff2` (42.8 KB) + `great-vibes-vietnamese.woff2` (11.6 KB) chọn theo `unicode-range`, preload cả hai. Cỡ 42–76px, **line-height ≥ 1.4** (đã kiểm `docs/font-specimen-great-vibes.png`: 0 ô bị cắt dấu; nếu đặt `overflow:hidden` quanh chữ phải chừa `padding-inline .2em` vì nét cuối tràn ra ngoài advance). Tổng font thành **~135 KB**. Nhãn chữ hoa nhỏ vẫn là Be Vietnam Pro.
+**Imperial Script + Charm (thay Great Vibes, 05/12)**: Imperial Script cho tên hero, lời chào, ký tên, tiêu đề khối (`.h2`, "Lời tri ân", "Có hẹn cùng Bền,") và lời chào trên phong bì; Charm 22px cho thân "Lời tri ân". Mỗi font 2 file subset `*-latin.woff2` + `*-vietnamese.woff2` (Imperial 36.1 + 10.4 KB, Charm 20.0 + 5.6 KB) chọn theo `unicode-range`; preload 2 file Imperial. Imperial Script nét mảnh, x-height thấp nên cỡ 52–84px, **line-height ≥ 1.3–1.4**. Kiểm `docs/font-specimen-script.png`: 0 ô bị cắt dấu (nếu đặt `overflow:hidden` quanh chữ phải chừa `padding-inline .2em` vì nét cuối tràn ra ngoài advance). Tổng font ~154 KB. Nhãn chữ hoa nhỏ vẫn là Be Vietnam Pro.
 
 **Quy tắc**: Cormorant chỉ dùng từ **28px** trở lên; trên nền tối độ đậm ≥ 500. Mọi chữ nhỏ dùng **Be Vietnam Pro ≥ 16px**. Ngoại lệ duy nhất: `.serif-i`, chữ "I" của "Sảnh I" trong dòng chữ Be Vietnam Pro, dùng Cormorant 600 cỡ `1.18em` (= cap-height Be Vietnam Pro 0.74 / Cormorant 0.625) để không đọc thành "l".
 
@@ -218,7 +218,7 @@ Ràng buộc code: khối chữ dưới của hero **không được vượt lê
 - Số khung kiểu phim Kodak in trên rail.
 - Địa chỉ đang xuất hiện 3 lần trên trang (khối thông tin, đường đến, file lịch).
 
-## 9. Ba bảng màu nền để chọn (chưa áp dụng)
+## 9. Ba bảng màu nền (đã chọn bảng A, áp dụng 05/12)
 Giữ nguyên bố cục; chỉ đổi màu. Tên riêng dùng đỏ (nền tối / nền sáng), điểm nhấn thứ hai là đồng.
 
 | | Nền | Chữ trên nền | Đỏ tên riêng | Đồng |
@@ -228,10 +228,16 @@ Giữ nguyên bố cục; chỉ đổi màu. Tên riêng dùng đỏ (nền tố
 | **C. Giấy xám xanh** | `#E3E6DC` | `#1D1F1B` | `#A3242B` | `#7D6232` |
 
 - A, B là nền tối (chữ `#EFE8D8`, đỏ `#E2665F`, đồng `#C2A06A`); C là nền sáng (chữ `#1D1F1B`, đỏ `#A3242B`, đồng `#7D6232`).
-- Tương phản chưa đo; đo bằng `scripts/check_contrast.py` sau khi chọn rồi mới áp dụng.
+- **Đã áp dụng bảng A** (xem mục 11). B, C giữ lại để tham khảo.
 
 ## 10. Cập nhật 05/12 (đã dựng)
 - **Tên riêng đỏ**: `<span class="name">` — `#A3242B` trên nền sáng (6.33:1 giấy, 5.67:1 giấy sẫm), `#E2665F` trên nền tối (5.90:1 mực, 5.23:1 đế phim). Trên ảnh hero phải tăng lớp phủ vùng tên lên `.78` (xem mục 5).
 - **Màn mở đầu** (chỉ khi `<html class="js">`; nội dung trang vẫn nằm sẵn trong DOM, tắt JS hoặc `main.js` không chạy sau 5s thì ẩn): nền `--ink`, phong bì CSS có ánh sáng nhịp 2.8s; lời chào từ JSON (không id: "Gửi bạn"); bấm → đếm 3-2-1 (0.7s/số) → nắp lật 0.9s → thư trượt ra → mờ 0.9s vào trang. Bấm lần nữa hoặc "Bỏ qua" để vào thẳng; `prefers-reduced-motion`: không đếm, chỉ mờ 0.5s. Phong bì là `<button>`; trang bên dưới `inert` trong lúc mở. Nhạc (nếu có) phát ở lần chạm đầu.
 - **Hiện dần khi cuộn**: opacity + dịch lên 16px, lệch 100ms trong một nhóm, hiện một lần; bắt đầu khi màn mở đầu mờ đi; `prefers-reduced-motion` thì không ẩn.
 - **Khối mới (vị trí tạm, sau khối thông tin)**: "Lời tri ân" (nền `--paper`) và "Hẹn gặp" (nền `--paper-2`, đồng hồ đếm ngược đến 09:00Z 06/12/2026; hết giờ đổi thành "Cảm ơn {you} đã đến.").
+
+## 11. Bảng màu A áp dụng toàn trang (05/12, thay mục 1)
+Nền `--bg #1C2A23`; nền khối thông tin/hẹn gặp `--bg-2 #22342A`; dải phim + khung cuối `--bg-deep #141F19`; chữ `--fg #EFE8D8`, phụ `--fg-muted #BDBBA9`; đồng `--copper #C2A06A` (tiêu đề, nút chính, đường kẻ `--rule` = đồng 60%, icon); tên riêng `--name #E2665F`; tờ giấy/phong bì `--sheet #F2EDE0` (chữ `#1D1F1B`, tên `#A3242B`). **Màn mở đầu vẫn nền đen** `#0C0B0A`. Lớp phủ hero dùng rêu rất sẫm `rgb(13,20,16)` (tối hơn `--bg`) để giữ tương phản chữ trên ảnh; chữ tên đỏ trên ảnh đạt 3.12:1 (cần 3.0). `scripts/check_contrast.py` đã cập nhật: tất cả đạt. Tên riêng đỏ `#E2665F` chỉ dùng cho **chữ lớn ≥ 40px** (4.48:1 trên `--bg`, 3.96:1 trên `--bg-2`).
+- **Thông tin**: mỗi dòng có icon SVG nét mảnh 1.2px màu đồng (lịch, đồng hồ, ghim, điện thoại, móc áo) + đường kẻ đồng; ngày dạng "6 | Tháng 12, 2026 · Chủ nhật".
+- **Lời tri ân**: tờ giấy `--sheet` có vân (SVG feTurbulence), xoay -1.5°, bóng mảnh, trượt lên + xoay từ -4.5° về -1.5° khi cuộn tới, trên lưới ảnh đen trắng mờ (opacity .25, blur 1.5px) lặp từ `photos.json`; ký "Bền" Imperial Script đỏ.
+- **Hẹn gặp**: "Có hẹn cùng Bền," / "có {you} là vui." (dòng 2 đỏ), ảnh hero tạm trong khung vòm `border-radius: 999px 999px 0 0`, đồng hồ 4 ô, "Hẹn gặp ở sảnh I." (khung cuối không còn dòng này).
