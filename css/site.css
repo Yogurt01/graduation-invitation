@@ -214,8 +214,8 @@ a { color: inherit; }
 .letter__note, .slate dd p, .route__addr, .end p, .thanks__line { text-wrap: pretty; }
 
 /* ---------- Màn mở đầu (chỉ có khi <html class="js">) ----------
-   Trình tự: hạt phim -> phong bì -> dòng chào viết tay -> gợi ý bấm -> chạm: phong bì rời khung,
-   đếm 3-2-1 kiểu film leader giữa khung -> phong bì quay lại, con dấu tách đôi, nắp lật, thư trượt ra, phóng to, mờ vào trang. */
+   Trình tự: hạt phim + trời đêm -> phong bì -> dòng chào viết tay -> gợi ý bấm -> chạm: thư bị xé, con dấu tách đôi,
+   đếm 3-2-1 giữa khung -> tối dần về đen -> gỡ màn mở đầu, hero hiện từng phần. */
 .intro { display: none; }
 .js .intro {
   position: fixed;
@@ -297,7 +297,6 @@ a { color: inherit; }
 /* Phong bì */
 .env__leave { transition: opacity .4s ease-in, transform .4s ease-in, filter .4s ease-in; }
 .env__leave.is-away { opacity: 0; transform: translate3d(0, -8px, 0) scale(.92); filter: blur(6px); pointer-events: none; }
-.env__leave.is-back { transition-timing-function: ease-out; }
 .is-hint .env__float { animation: float 4s ease-in-out infinite; }
 .is-started .env__float { animation-play-state: paused; }
 @keyframes float { 0%, 100% { transform: translate3d(0, -4px, 0); } 50% { transform: translate3d(0, 4px, 0); } }
@@ -324,7 +323,8 @@ a { color: inherit; }
 .intro.kbd .env:focus-visible { outline: 2px solid var(--copper); outline-offset: 14px; } /* viền chỉ hiện khi dùng bàn phím */
 .env__box { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .25s ease; }
 @media (hover: hover) { .env:hover .env__box { transform: translate3d(0, -4px, 0); } }
-.env__box > * { position: absolute; display: block; }
+.env__box > *, .env__main > * { position: absolute; display: block; }
+.env__main { inset: 0; }
 
 .env__back { inset: 0; z-index: 0; background: #BFC5B6; border-radius: 3px; }
 .env__letter {
@@ -337,7 +337,7 @@ a { color: inherit; }
   background: #F4F5EF;
   border-radius: 2px;
 }
-.env__letter i { display: block; height: 2px; background: rgba(29, 31, 27, .14); transition: opacity .2s; }
+.env__letter i { display: block; height: 2px; background: rgba(29, 31, 27, .14); }
 .env__letter i:first-child { width: 38%; }
 .env__letter i:nth-child(3) { width: 82%; }
 .env__letter i:last-child { width: 56%; }
@@ -351,31 +351,39 @@ a { color: inherit; }
 .env__flap {
   left: 0; right: 0; top: 0; height: 56%;
   z-index: 3;
-  transform-origin: 50% 0;
-  transform-style: preserve-3d;
-}
-.env__flap > span {
-  position: absolute;
-  inset: 0;
+  background: linear-gradient(to bottom, #DADED2, #CDD2C5);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  backface-visibility: hidden;
 }
-.env__flap-out { background: linear-gradient(to bottom, #DADED2, #CDD2C5); }
-.env__flap-in { background: #B3BAA9; transform: rotateY(180deg); }
-.is-flap .env__flap { animation: flap .6s cubic-bezier(.55, 0, .2, 1) forwards; }
-@keyframes flap {
-  0%   { transform: rotateX(0); z-index: 3; }
-  49%  { z-index: 3; }
-  50%  { z-index: 0; }
-  100% { transform: rotateX(180deg); z-index: 0; }
+
+/* Xé thư: dải trên của phong bì bị xé theo đường răng cưa, xoay nhẹ, bay lên và mờ dần (700ms);
+   vài mẩu giấy rơi; phần còn lại giữ mép răng cưa rồi mờ dần cùng phong bì. */
+.env__strip {
+  left: 0; right: 0; top: 0; height: 30%;
+  z-index: 5;
+  background: linear-gradient(to bottom, #D6DACE, #DADED2);
+  clip-path: polygon(0 0,100% 0,100.00% 80.0%,91.67% 93.3%,83.33% 80.0%,75.00% 93.3%,66.67% 80.0%,58.33% 93.3%,50.00% 80.0%,41.67% 93.3%,33.33% 80.0%,25.00% 93.3%,16.67% 80.0%,8.33% 93.3%,0.00% 80.0%);
+  transform-origin: 85% 100%;
+  will-change: transform, opacity;
 }
-.is-rise .env__letter { animation: rise .7s cubic-bezier(.3, .7, .2, 1) forwards; }
-@keyframes rise { from { transform: translate(0, 0) scale(1); } to { transform: translate(0, -40%) scale(1); } }
-.is-zoom .env__letter { z-index: 10; animation: zoom .5s cubic-bezier(.5, 0, .3, 1) forwards; }
-.is-zoom .env__letter i { opacity: 0; }
-@keyframes zoom {
-  from { transform: translate(0, -40%) scale(1); }
-  to   { transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--k, 6)); }
+.is-tear .env__main { clip-path: polygon(0.00% 23.5%,8.33% 27.5%,16.67% 23.5%,25.00% 27.5%,33.33% 23.5%,41.67% 27.5%,50.00% 23.5%,58.33% 27.5%,66.67% 23.5%,75.00% 27.5%,83.33% 23.5%,91.67% 27.5%,100.00% 23.5%,100% 100%,0 100%); }
+.is-tear .env__flap { opacity: 0; }
+.is-tear .env__strip { animation: strip-fly .7s cubic-bezier(.25, .1, .45, 1) forwards; }
+@keyframes strip-fly {
+  from { transform: translate3d(0, 0, 0) rotate(0); opacity: 1; }
+  to   { transform: translate3d(36%, -190%, 0) rotate(17deg); opacity: 0; }
+}
+.env__bits { left: 0; right: 0; top: 25%; height: 0; z-index: 5; }
+.env__bits i { position: absolute; top: 0; width: 11px; height: 9px; background: #D2D7CA; clip-path: polygon(0 10%, 100% 0, 45% 100%); opacity: 0; }
+.env__bits i:nth-child(1) { left: 9%;  --dx: -18px; --r: -140deg; --d: .02s; }
+.env__bits i:nth-child(2) { left: 27%; --dx: 10px;  --r: 120deg;  --d: .1s; width: 8px; }
+.env__bits i:nth-child(3) { left: 44%; --dx: -8px;  --r: -90deg;  --d: .05s; width: 14px; }
+.env__bits i:nth-child(4) { left: 61%; --dx: 20px;  --r: 160deg;  --d: .16s; }
+.env__bits i:nth-child(5) { left: 78%; --dx: -12px; --r: -170deg; --d: .08s; width: 9px; }
+.env__bits i:nth-child(6) { left: 92%; --dx: 16px;  --r: 110deg;  --d: .2s; }
+.is-tear .env__bits i { animation: bit-fall .95s var(--d) cubic-bezier(.4, 0, .9, .6) forwards; }
+@keyframes bit-fall {
+  0%   { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); }
+  100% { opacity: 0; transform: translate3d(var(--dx), 150px, 0) rotate(var(--r)); }
 }
 
 /* Con dấu sáp */
@@ -420,14 +428,16 @@ a { color: inherit; }
 @keyframes tap { 0%, 100% { transform: translateY(0); } 15% { transform: translateY(6px); } 30% { transform: translateY(0); } }
 
 /* Con dấu tách hai nửa */
-.is-split .seal__half--l { animation: split-l .4s ease-in forwards; }
-.is-split .seal__half--r { animation: split-r .4s ease-in forwards; }
-.is-split .seal__glow, .is-split .seal__ripple, .is-split .seal__hand { animation: none; opacity: 0; }
+.is-tear .seal__half--l { animation: split-l .4s ease-in forwards; }
+.is-tear .seal__half--r { animation: split-r .4s ease-in forwards; }
+.is-tear .seal__glow, .is-tear .seal__ripple, .is-tear .seal__hand { animation: none; opacity: 0; }
 @keyframes split-l { to { transform: translate(-22px, 4px) rotate(-24deg); opacity: 0; } }
 @keyframes split-r { to { transform: translate(22px, 4px) rotate(24deg); opacity: 0; } }
 
-/* Film leader: đếm 3-2-1 giữa khung */
-.leader {
+/* Đếm ngược 3-2-1: chỉ có số giữa khung (100dvh) trên nền trời đêm và hạt phim.
+   Mỗi số 1200ms: hiện 400ms (mờ 14px, scale 1.04 -> nét), giữ 350ms, mờ đi 450ms (blur 0 -> 12px).
+   Số sau bắt đầu khi số trước mờ được nửa (JS đặt cách nhau 975ms). */
+.count {
   position: absolute;
   inset: 0;
   height: 100dvh;
@@ -435,58 +445,25 @@ a { color: inherit; }
   display: grid;
   place-items: center;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity .15s;
 }
-.is-counting .leader { opacity: 1; }
-.leader__disc {
-  --d: min(64vw, 320px);
-  position: relative;
-  width: var(--d);
-  height: var(--d);
-  display: grid;
-  place-items: center;
-  transition: transform .3s ease-in, opacity .3s ease-in;
-}
-.leader__disc.jolt { animation: jolt .12s steps(2); }
-@keyframes jolt { 0% { transform: translate(1px, -1px); } 50% { transform: translate(-1px, 1px); } 100% { transform: none; } }
-.is-leader-out .leader { opacity: 1; }
-.is-leader-out .leader__disc { transform: scale(.3); opacity: 0; }
-.leader__ring, .leader__sweep, .leader__cross { position: absolute; }
-.leader__ring { inset: 0; border-radius: 50%; border: 1px solid #EFE8D8; }
-.leader__ring--2 { inset: 12%; opacity: .55; }
-.leader__ring--3 { inset: 24%; opacity: .3; }
-.leader__sweep {
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, rgba(190, 190, 182, 0) 0deg, rgba(190, 190, 182, .34) 359deg, rgba(190, 190, 182, 0) 360deg);
-}
-.leader__sweep.run { animation: sweep .7s linear; }
-@keyframes sweep { to { transform: rotate(360deg); } }
-.leader__cross { inset: -7%; }
-.leader__cross::before, .leader__cross::after { content: ""; position: absolute; background: rgba(239, 232, 216, .5); }
-.leader__cross::before { left: 0; right: 0; top: 50%; height: 1px; }
-.leader__cross::after { top: 0; bottom: 0; left: 50%; width: 1px; }
-.leader__num {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font: 600 clamp(96px, 30vw, 180px)/1 "Cormorant Garamond", Georgia, serif;
-  font-variant-numeric: lining-nums tabular-nums;
+.count__n {
+  grid-area: 1 / 1;
+  font: 400 clamp(120px, 34vw, 220px)/1 var(--script);
   color: #EFE8D8;
+  text-shadow: 0 0 24px rgba(239, 232, 216, .35);
   opacity: 0;
+  animation: count-n 1.2s linear both;
 }
-.leader__num.tick { animation: tick .7s linear both; }
-@keyframes tick {
-  0%    { opacity: 0; transform: scale(1.6); filter: blur(8px); animation-timing-function: ease-out; }
-  35.7% { opacity: 1; transform: scale(1); filter: blur(0); }
-  71.4% { opacity: 1; transform: scale(1); filter: blur(0); }
-  100%  { opacity: 0; transform: scale(.8); filter: blur(4px); }
+@keyframes count-n {
+  0%      { opacity: 0; filter: blur(14px); transform: scale(1.04); animation-timing-function: ease-out; }
+  33.333% { opacity: 1; filter: blur(0);    transform: scale(1); }
+  62.5%   { opacity: 1; filter: blur(0);    transform: scale(1); animation-timing-function: ease-in; }
+  100%    { opacity: 0; filter: blur(12px); transform: scale(1); }
 }
-.intro__flash { position: absolute; inset: 0; z-index: 4; background: #fff; opacity: 0; pointer-events: none; }
-.intro__flash.go { animation: flash .12s linear; }
-@keyframes flash { 0% { opacity: 0; } 50% { opacity: .08; } 100% { opacity: 0; } }
+/* Tối dần về đen sau số 1 (700ms), giữ đen 200ms rồi gỡ màn mở đầu */
+.intro__black { position: absolute; inset: 0; z-index: 6; background: #000; opacity: 0; pointer-events: none; transition: opacity .7s linear; }
+.is-dark .intro__black { opacity: 1; }
+.is-dark .intro__skip { visibility: hidden; }
 
 .intro__skip {
   position: absolute; z-index: 5;
@@ -501,7 +478,7 @@ a { color: inherit; }
   visibility: hidden;
   -webkit-tap-highlight-color: transparent;
 }
-.is-counting .intro__skip { visibility: visible; }
+.is-started .intro__skip { visibility: visible; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .music { background: rgba(29, 31, 27, .88); }
   .intro__skip { background: #1A1D24; }
@@ -563,9 +540,14 @@ a { color: inherit; }
   height: 100svh;
   min-height: 600px;
   overflow: hidden;
-  background: var(--bg);
+  background: var(--black);
   color: var(--fg);
 }
+/* Hiện từng phần (js/main.js, setupHeroSeq): nền 900ms, rồi từng phần tử data-seq fade + dịch 12px */
+.js .hero__media, .js .hero__shade { opacity: 0; transition: opacity .9s ease-out; }
+.js .hero.is-go .hero__media, .js .hero.is-go .hero__shade { opacity: 1; }
+.js .hero [data-seq] { opacity: 0; transform: translate3d(0, 12px, 0); transition: opacity .6s ease-out, transform .6s ease-out; }
+.js .hero.is-go [data-seq] { opacity: 1; transform: none; }
 .hero__media {
   position: absolute;
   inset: 0;
@@ -973,6 +955,7 @@ a { color: inherit; }
 /* ---------- prefers-reduced-motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hero__media { animation: none; transform: none; }
+  .js .hero__media, .js .hero__shade, .js .hero [data-seq] { opacity: 1; transform: none; transition: none !important; }
   .intro__grain, .env, .intro__greet { animation: none; }
   .intro__greet { -webkit-mask-image: none; mask-image: none; }
   .seal__hand { display: none; }

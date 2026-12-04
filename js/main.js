@@ -759,13 +759,9 @@
     if (!intro || !doc.classList.contains("js")) { releaseGate(); return; }
     var env = intro.querySelector(".env");
     var leave = intro.querySelector(".env__leave");
-    var disc = intro.querySelector(".leader__disc");
-    var sweep = intro.querySelector(".leader__sweep");
-    var num = intro.querySelector(".leader__num");
-    var flash = intro.querySelector(".intro__flash");
+    var count = intro.querySelector(".count");
     var skipBtn = intro.querySelector(".intro__skip");
-    var letter = intro.querySelector(".env__letter");
-    if (!env || !leave || !disc || !sweep || !num || !flash || !letter) { releaseGate(); return; }
+    if (!env || !leave || !count) { releaseGate(); return; }
 
     var reduce = reduceMQ.matches;
     var started = false, timers = [];
@@ -774,7 +770,6 @@
     var sky = skyEl ? createSky(skyEl, function () { return greetEl ? [greetEl.getBoundingClientRect()].map(function (r) { return { l: r.left, r: r.right, t: r.top, b: r.bottom }; }) : []; }) : null;
     if (sky) sky.start();
     function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
-    function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
     function onKey(e) {
       if (e.key === "Tab") intro.classList.add("kbd");
@@ -790,6 +785,7 @@
       intro.remove(); // gỡ hẳn khỏi DOM: không còn animation/listener nào chạy nền
       doc.classList.remove("intro-on");
       setInert(false);
+      releaseGate(); // hero hiện từng phần, các khối dưới hiện dần khi cuộn tới
       var hero = document.querySelector(".hero");
       if (hero) { hero.setAttribute("tabindex", "-1"); hero.focus({ preventScroll: true }); }
     }
@@ -798,33 +794,19 @@
       timers.forEach(clearTimeout);
       timers = [];
       started = true;
-      intro.classList.remove("is-counting", "is-hint");
       intro.classList.add("is-leaving");
       releaseGate();
-      at(560, finish);
+      var hero = document.querySelector(".hero");
+      at(560, function () { finish(); if (hero) hero.removeAttribute("tabindex"); });
     }
     function beat(n) {
       var t = String(n);
       if (!/^[123]$/.test(t)) return; // chỉ được hiện "3", "2", "1"
-      num.textContent = t;
-      restart(num, "tick");
-      restart(sweep, "run");
-      restart(disc, "jolt");
-      restart(flash, "go");
-    }
-    function zoomLetter() {
-      // Phóng lá thư phủ kín màn hình: tính dịch + tỉ lệ theo kích thước thực của khung nhìn
-      var r = letter.getBoundingClientRect();
-      var h = letter.offsetHeight;
-      var cx = r.left + r.width / 2;
-      var cy = r.top + r.height / 2 + 0.4 * h; // vị trí tâm lúc chưa trượt lên
-      var vw = window.innerWidth, vh = window.innerHeight;
-      var k = Math.max(vw / r.width, vh / r.height) * 1.1;
-      letter.style.setProperty("--tx", (vw / 2 - cx).toFixed(1) + "px");
-      letter.style.setProperty("--ty", (vh / 2 - cy).toFixed(1) + "px");
-      letter.style.setProperty("--k", k.toFixed(3));
-      intro.classList.add("is-zoom", "is-leaving");
-      releaseGate(); // hero và các khối hiện dần song song với lúc màn mở đầu mờ đi
+      var el = document.createElement("span");
+      el.className = "count__n";
+      el.textContent = t;
+      el.addEventListener("animationend", function () { if (el.parentNode) el.parentNode.removeChild(el); });
+      count.appendChild(el);
     }
     function start() {
       if (started) return;
@@ -834,23 +816,14 @@
       timers.forEach(clearTimeout);
       timers = [];
       intro.classList.remove("is-hint");
-      intro.classList.add("is-started");   // dòng chào mờ hẳn, canvas sao mờ còn 40%
-      if (sky) sky.noShoot(true);          // lúc đếm ngược không có sao băng
-      leave.classList.add("is-away");      // phong bì rời khung 400ms, không hiện trong lúc đếm
-      at(400, function () { intro.classList.add("is-counting"); beat(3); });
-      at(1100, function () { beat(2); });
-      at(1800, function () { beat(1); });
-      at(2500, function () {
-        intro.classList.remove("is-counting");
-        intro.classList.add("is-leader-out"); // vòng leader thu về tâm 300ms
-        leave.classList.add("is-back");
-        leave.classList.remove("is-away");    // phong bì quay lại giữa khung 400ms
-      });
-      at(2900, function () { intro.classList.add("is-split"); });  // con dấu tách đôi 400ms
-      at(3300, function () { intro.classList.add("is-flap"); });   // nắp lật 600ms
-      at(3900, function () { intro.classList.add("is-rise"); });   // thư trượt lên 40%, 700ms
-      at(4600, zoomLetter);                                        // phóng to + mờ, 500ms
-      at(5200, finish);
+      intro.classList.add("is-started", "is-tear"); // thư bị xé + con dấu tách đôi; dòng chào mờ; canvas sao còn 40%
+      if (sky) sky.noShoot(true);                    // lúc đếm ngược không có sao băng
+      at(500, function () { leave.classList.add("is-away"); });            // phần phong bì còn lại mờ dần 400ms
+      at(1000, function () { intro.classList.add("is-counting"); beat(3); });
+      at(1975, function () { beat(2); });                                 // số sau hiện khi số trước mờ được nửa
+      at(2950, function () { beat(1); });
+      at(4150, function () { intro.classList.add("is-dark"); });         // số 1 mờ xong: tối về đen 700ms
+      at(5050, finish);                                                    // giữ đen 200ms rồi gỡ màn mở đầu
     }
 
     doc.classList.add("intro-on");
@@ -923,6 +896,15 @@
   }
   whenIntroDone(maybeReveal);
 
+  /* Hero hiện từng phần sau màn mở đầu: ảnh nền mờ dần vào 900ms, rồi mỗi phần tử [data-seq]
+     fade + dịch lên 12px, cách nhau 120ms (độ trễ đặt ở đây, hiệu ứng ở CSS .js .hero). */
+  function setupHeroSeq(hero) {
+    hero.querySelectorAll("[data-seq]").forEach(function (el, i) {
+      el.style.transitionDelay = (900 + i * 120) + "ms";
+    });
+    whenIntroDone(function () { hero.classList.add("is-go"); });
+  }
+
   /* ------------------------------------------------------------------
    * 8. Khởi động
    * ------------------------------------------------------------------ */
@@ -936,7 +918,7 @@
   setupMeetSky();
   setupCopy();
   var hero = document.querySelector(".hero");
-  if (hero) watchRunning(hero);
+  if (hero) { watchRunning(hero); setupHeroSeq(hero); }
   setupFilm();
 
   fetch("assets/photos/photos.json", { cache: "no-cache" })

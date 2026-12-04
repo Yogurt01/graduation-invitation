@@ -81,10 +81,14 @@
         <div class="env__float">
           <button class="env" type="button" aria-label="Mở thư mời" aria-describedby="intro-hint">
             <span class="env__box">
-              <span class="env__back" aria-hidden="true"></span>
-              <span class="env__letter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span class="env__front" aria-hidden="true"></span>
-              <span class="env__flap" aria-hidden="true"><span class="env__flap-out"></span><span class="env__flap-in"></span></span>
+              <span class="env__main">
+                <span class="env__back" aria-hidden="true"></span>
+                <span class="env__letter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="env__front" aria-hidden="true"></span>
+                <span class="env__flap" aria-hidden="true"></span>
+              </span>
+              <span class="env__strip" aria-hidden="true"></span>
+              <span class="env__bits" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             </span>
             <span class="seal" aria-hidden="true">
               <span class="seal__glow"></span>
@@ -98,17 +102,8 @@
       </div>
       <span class="visually-hidden" id="intro-hint">Chạm để mở thư</span>
     </div>
-    <div class="leader" aria-hidden="true">
-      <div class="leader__disc">
-        <span class="leader__ring"></span>
-        <span class="leader__ring leader__ring--2"></span>
-        <span class="leader__ring leader__ring--3"></span>
-        <span class="leader__sweep"></span>
-        <span class="leader__cross"></span>
-        <span class="leader__num"></span>
-      </div>
-    </div>
-    <div class="intro__flash" aria-hidden="true"></div>
+    <div class="count" aria-hidden="true"></div>
+    <div class="intro__black" aria-hidden="true"></div>
     <button class="intro__skip" type="button">Bỏ qua</button>
   </div>
 
@@ -130,13 +125,13 @@
     </div>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="hero__top wrap">
-      <p class="label">Thư mời · 06.12.2026</p>
+      <p class="label" data-seq>Thư mời · 06.12.2026</p>
     </div>
     <div class="hero__bottom wrap">
-      <p class="hero__occasion label">Lễ tốt nghiệp</p>
-      <h1 class="hero__name"><span class="name">Nguyễn Hữu Bền</span></h1>
-      <p class="hero__sub">Cử nhân ngành Khoa học Máy tính<br>Trường Đại học Khoa học Tự nhiên, <span class="nowrap">ĐHQG-HCM</span></p>
-      <p class="hero__cue" aria-hidden="true">Kéo xuống</p>
+      <p class="hero__occasion label" data-seq>Lễ tốt nghiệp</p>
+      <h1 class="hero__name" data-seq><span class="name">Nguyễn Hữu Bền</span></h1>
+      <p class="hero__sub" data-seq>Cử nhân ngành Khoa học Máy tính<br>Trường Đại học Khoa học Tự nhiên, <span class="nowrap">ĐHQG-HCM</span></p>
+      <p class="hero__cue" aria-hidden="true" data-seq>Kéo xuống</p>
     </div>
   </header>
 
