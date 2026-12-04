@@ -167,10 +167,13 @@
     setHallText("closing", fill(c.closing, self, you));
   }
 
+  var persDone = false;
+  function personalized() { persDone = true; if (typeof maybeReveal === "function") maybeReveal(); }
+
   function personalize() {
     var id = null;
     try { id = new URLSearchParams(location.search).get("id"); } catch (e) { /* URL lạ: bỏ qua */ }
-    var done = function () { doc.classList.remove("is-personalizing"); };
+    var done = function () { doc.classList.remove("is-personalizing"); personalized(); };
     if (!id || !ID_RE.test(id)) { done(); return; }
 
     var req = window.__guestReq || fetch("guests/" + id + ".json", { cache: "no-cache", credentials: "omit" });
@@ -529,7 +532,68 @@
   }
 
   /* ------------------------------------------------------------------
-   * 7. Khởi động
+   * 7. Cuộn hiện dần: fade + dịch lên 16px, mỗi lần một nhóm lệch 100ms, hiện một lần.
+   *    Chỉ ẩn khi <html class="js">; lỗi thì gỡ hết lớp .rv để nội dung hiện bình thường.
+   * ------------------------------------------------------------------ */
+  var REVEAL = [
+    ".hero__top .label", ".hero__occasion", ".hero__name", ".hero__sub", ".hero__cue",
+    ".letter__greeting", ".letter__note", ".letter__body p", ".letter__sign",
+    ".slate > div", ".info .actions > *",
+    ".thanks__title", ".thanks__line",
+    ".meet__title", ".meet__clock", ".meet__line", ".meet__sign",
+    ".film__head", ".film__rows",
+    ".route .h2", ".route__addr", ".route .actions > *", ".route__parking-title", ".parking li",
+    ".end .wrap > *"
+  ].join(",");
+  var STEP = 100, MAX_STEPS = 6, revealStarted = false;
+
+  function clearReveal() {
+    document.querySelectorAll(".rv").forEach(function (el) {
+      el.classList.remove("rv", "is-in");
+      el.style.transitionDelay = "";
+    });
+  }
+
+  function setupReveal() {
+    if (revealStarted) return;
+    revealStarted = true;
+    if (!doc.classList.contains("js") || reduceMQ.matches || !("IntersectionObserver" in window)) return;
+    var els = [].slice.call(document.querySelectorAll(REVEAL));
+    if (!els.length) return;
+    var io;
+
+    function show(el, delay) {
+      io.unobserve(el);
+      el.style.transitionDelay = delay + "ms";
+      el.classList.add("is-in");
+      setTimeout(function () {       // xong thì gỡ hẳn .rv để không đè transition riêng (hover nút...)
+        el.classList.remove("rv", "is-in");
+        el.style.transitionDelay = "";
+      }, delay + 900);
+    }
+
+    io = new IntersectionObserver(function (entries) {
+      var inView = [];
+      entries.forEach(function (e) {
+        if (e.isIntersecting) inView.push(e.target);
+        else if (e.boundingClientRect.bottom < 0) show(e.target, 0); // đã cuộn qua: hiện luôn, không chờ
+      });
+      inView.sort(function (a, b) { return a.compareDocumentPosition(b) & 4 ? -1 : 1; });
+      inView.forEach(function (el, i) { show(el, Math.min(i, MAX_STEPS) * STEP); });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0 });
+
+    els.forEach(function (el) { el.classList.add("rv"); });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  function maybeReveal() {
+    if (!gate.open || !persDone) return;
+    try { setupReveal(); } catch (e) { clearReveal(); }
+  }
+  whenIntroDone(maybeReveal);
+
+  /* ------------------------------------------------------------------
+   * 8. Khởi động
    * ------------------------------------------------------------------ */
   try { setupIntro(); } catch (e) { // lỗi bất ngờ: bỏ màn mở đầu, hiện trang bình thường
     doc.classList.remove("js", "intro-on");

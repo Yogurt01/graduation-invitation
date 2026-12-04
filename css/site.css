@@ -631,6 +631,14 @@ a { color: inherit; }
 }
 .end__meta { margin-top: 28px; color: var(--muted-dark); }
 
+/* ---------- Cuộn hiện dần (js/main.js gắn .rv; chỉ animate opacity + transform) ---------- */
+.js .rv {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity .7s ease-out, transform .7s ease-out;
+}
+.js .rv.is-in { opacity: 1; transform: none; }
+
 /* ---------- prefers-reduced-motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hero__media { animation: none; transform: none; }
@@ -651,6 +659,7 @@ a { color: inherit; }
   .film__row .film__track { height: calc(var(--frame-h) + 2 * var(--rail)); }
   .frame { scroll-snap-align: start; }
   .btn { transition: none; }
+  .js .rv { opacity: 1; transform: none; transition: none; }
 }
 
 .visually-hidden {
