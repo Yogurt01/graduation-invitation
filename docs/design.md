@@ -62,6 +62,8 @@ Tránh "mùi template": căn trái (không căn giữa mọi thứ), không emoj
 
 Tổng **81 KB**. `font-display: swap`. **Preload 2 file dùng ở hero**: Cormorant 600 + Be Vietnam Pro 500 (41 KB). Font dự phòng: `Georgia, "Times New Roman", serif` / `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`. `body { font-variant-numeric: lining-nums }` để "16:00" không đọc thành "i6:oo".
 
+**Great Vibes (thêm 05/12)**: chữ viết tay cho tên hero, lời chào, ký tên, tiêu đề khối (`.h2`, "Lời tri ân", "Hẹn gặp") và lời chào trên phong bì; 2 file subset `great-vibes-latin.woff2` (42.8 KB) + `great-vibes-vietnamese.woff2` (11.6 KB) chọn theo `unicode-range`, preload cả hai. Cỡ 42–76px, **line-height ≥ 1.4** (đã kiểm `docs/font-specimen-great-vibes.png`: 0 ô bị cắt dấu; nếu đặt `overflow:hidden` quanh chữ phải chừa `padding-inline .2em` vì nét cuối tràn ra ngoài advance). Tổng font thành **~135 KB**. Nhãn chữ hoa nhỏ vẫn là Be Vietnam Pro.
+
 **Quy tắc**: Cormorant chỉ dùng từ **28px** trở lên; trên nền tối độ đậm ≥ 500. Mọi chữ nhỏ dùng **Be Vietnam Pro ≥ 16px**. Ngoại lệ duy nhất: `.serif-i`, chữ "I" của "Sảnh I" trong dòng chữ Be Vietnam Pro, dùng Cormorant 600 cỡ `1.18em` (= cap-height Be Vietnam Pro 0.74 / Cormorant 0.625) để không đọc thành "l".
 
 ### Thang chữ (mobile; ≥ 768px giữ nguyên cỡ)
@@ -93,7 +95,7 @@ Khoảng cách: thang 8px. Lề ngang 24px (≥ 768px: 40px), cộng `env(safe-a
 
 **1. Hero** (`--ink`, cao `100svh`, tối thiểu 600px)
 - `<picture>`: màn hình dọc dùng ảnh đã cắt 9:16 quanh điểm focus (720w/1080w); màn hình ngang dùng 960w/1600w với `object-position: focusX% focus%` từ `photos.json` (mặc định `50% 30%`).
-- Lớp phủ gradient màu `--ink` (từ trên xuống): `0% .60 · 12% .60 · 32% .15 · 45% .15 · 55% .62 · 65% .72 · 80% .80 · 92% .86 · 100% .90`, cộng vignette `radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(0,0,0,.45))`, cộng hạt phim.
+- Lớp phủ gradient màu `--ink` (từ trên xuống): `0% .60 · 12% .60 · 32% .15 · 45% .15 · 55% .62 · 62% .78 · 80% .80 · 92% .86 · 100% .90`, cộng vignette `radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(0,0,0,.45))`, cộng hạt phim.
 - Trên cùng (trong 12% đầu, top 14px + safe-area, chừa 72px bên phải cho nút nhạc): nhãn "THƯ MỜI · 06.12.2026", 16px HOA, `--paper`.
 - Dưới cùng (khối neo đáy, bottom 24px + safe-area, luôn nằm trong 45% dưới): vạch `--wine-light` 32×1px + "LỄ TỐT NGHIỆP" (nhãn 16px) → **Nguyễn Hữu Bền** → "Cử nhân ngành Khoa học Máy tính" / "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM" (16px `--sub-dark`) → "Kéo xuống" + vạch 24px (16px `--muted-dark`).
 - Chuyển động: `scale(1.04)→scale(1.10) translateY(-1.5%)`, 24s, `alternate`, chỉ `transform`, đặt trên **wrapper** của ảnh; dừng khi hero khuất hoặc tab ẩn.
@@ -190,7 +192,7 @@ Mỗi ô (khung + nửa khe hai bên) tự vẽ rail của nó bằng nền `--f
 |---|---|---|---|---|
 | Nhãn trên cùng 16px (0–12%) | .60 | 5.80:1 | **5.37:1** | 4.5 |
 | "LỄ TỐT NGHIỆP" 16px (55–65%) | .62 | 5.72:1 | **5.72:1** | 4.5 |
-| Tên 44–64px (62–80%) | .69 | 7.23:1 | **7.23:1** | 3.0 |
+| Tên Great Vibes 42–76px, đỏ `#E2665F` (62–80%) | .78 | 3.40:1 | **3.40:1** | 3.0 |
 | Dòng phụ 16px (80–92%) | .80 | 8.58:1 | **8.12:1** | 4.5 |
 | "Kéo xuống" 16px (92–100%) | .86 | 7.44:1 | **6.88:1** | 4.5 |
 
@@ -227,3 +229,9 @@ Giữ nguyên bố cục; chỉ đổi màu. Tên riêng dùng đỏ (nền tố
 
 - A, B là nền tối (chữ `#EFE8D8`, đỏ `#E2665F`, đồng `#C2A06A`); C là nền sáng (chữ `#1D1F1B`, đỏ `#A3242B`, đồng `#7D6232`).
 - Tương phản chưa đo; đo bằng `scripts/check_contrast.py` sau khi chọn rồi mới áp dụng.
+
+## 10. Cập nhật 05/12 (đã dựng)
+- **Tên riêng đỏ**: `<span class="name">` — `#A3242B` trên nền sáng (6.33:1 giấy, 5.67:1 giấy sẫm), `#E2665F` trên nền tối (5.90:1 mực, 5.23:1 đế phim). Trên ảnh hero phải tăng lớp phủ vùng tên lên `.78` (xem mục 5).
+- **Màn mở đầu** (chỉ khi `<html class="js">`; nội dung trang vẫn nằm sẵn trong DOM, tắt JS hoặc `main.js` không chạy sau 5s thì ẩn): nền `--ink`, phong bì CSS có ánh sáng nhịp 2.8s; lời chào từ JSON (không id: "Gửi bạn"); bấm → đếm 3-2-1 (0.7s/số) → nắp lật 0.9s → thư trượt ra → mờ 0.9s vào trang. Bấm lần nữa hoặc "Bỏ qua" để vào thẳng; `prefers-reduced-motion`: không đếm, chỉ mờ 0.5s. Phong bì là `<button>`; trang bên dưới `inert` trong lúc mở. Nhạc (nếu có) phát ở lần chạm đầu.
+- **Hiện dần khi cuộn**: opacity + dịch lên 16px, lệch 100ms trong một nhóm, hiện một lần; bắt đầu khi màn mở đầu mờ đi; `prefers-reduced-motion` thì không ẩn.
+- **Khối mới (vị trí tạm, sau khối thông tin)**: "Lời tri ân" (nền `--paper`) và "Hẹn gặp" (nền `--paper-2`, đồng hồ đếm ngược đến 09:00Z 06/12/2026; hết giờ đổi thành "Cảm ơn {you} đã đến.").
