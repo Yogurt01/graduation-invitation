@@ -17,7 +17,7 @@
       self: "mình",
       you: "",
       greeting: "Thân mời bạn",
-      signature: "Nguyễn Hữu Bến",
+      signature: "Nguyễn Hữu Bền",
       body: [
         "{Self} tốt nghiệp rồi.",
         "Chiều Chủ nhật này, {self} muốn được gặp những người đã đi cùng {self} suốt mấy năm qua. Ghé trường một lúc, chụp với {self} vài tấm ảnh, vậy là đủ\u00a0vui."
@@ -25,11 +25,11 @@
       arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh\u00a0I.",
       closing: "Đến được hay không, nhắn {self} một tiếng là\u00a0được."
     },
-    banbe: { signature: "Bến" },
+    banbe: { signature: "Bền" },
     thayco: {
       self: "em",
       you: "thầy cô",
-      signature: "Em, Nguyễn Hữu Bến",
+      signature: "Em, Nguyễn Hữu Bền",
       body: [
         "{Self} đã hoàn thành chương trình cử nhân.",
         "Chiều Chủ nhật này, {self} rất mong được gặp {you} ở trường, để nói lời cảm ơn trực tiếp và chụp cùng nhau vài tấm ảnh."
@@ -50,7 +50,7 @@
     banrieng: {
       self: "mình",
       you: "cậu",
-      signature: "Bến",
+      signature: "Bền",
       body: [
         "{Self} tốt nghiệp rồi.",
         "Chiều Chủ nhật này, {self} mong được đón {you} ở trường, cùng chụp vài tấm ảnh kỷ niệm."

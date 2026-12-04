@@ -134,7 +134,7 @@ def main():
         group = r.get("group", "").lower()
         if group and group not in C.GROUPS:
             warns.append(f"Dòng {n} ({name}): nhóm '{group}' không có trong {list(C.GROUPS)} -> dùng lời mời chung")
-        g = C.GROUPS.get(group, {"greeting": "Gửi {name}", "self": "mình", "signature": "Nguyễn Hữu Bến"})
+        g = C.GROUPS.get(group, {"greeting": "Gửi {name}", "self": "mình", "signature": "Nguyễn Hữu Bền"})
 
         given = name.split()[-1]
         greeting = r.get("greeting", "") or g["greeting"].format(name=name, given=given)

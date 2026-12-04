@@ -4,7 +4,7 @@ Kết quả phỏng vấn Bước 1 (03/12/2026). Mục cuối liệt kê giả 
 
 ## Dịp và người mời
 - Tên dịp: **Lễ tốt nghiệp**
-- Tên hiển thị: **Nguyễn Hữu Bến**
+- Tên hiển thị: **Nguyễn Hữu Bền**
 - Dòng phụ: **Cử nhân ngành Khoa học Máy tính · Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM**
 
 ## Thời gian và địa điểm
@@ -21,17 +21,17 @@ Kết quả phỏng vấn Bước 1 (03/12/2026). Mục cuối liệt kê giả 
 ## Nhóm khách và xưng hô
 | group | Lời chào mặc định | Tự xưng (`self`) | Ký tên |
 |---|---|---|---|
-| `thayco` | Kính gửi thầy/cô {name} | em | Em, Nguyễn Hữu Bến |
-| `giadinh` | Gửi {name} | con | Nguyễn Hữu Bến |
-| `banbe` | Gửi {name} | mình | Bến |
-| `banrieng` (bạn riêng) | Gửi {given} | mình (gọi người nhận là "cậu") | Bến |
-| (không id / id sai) | Thân mời bạn | mình | Nguyễn Hữu Bến |
+| `thayco` | Kính gửi thầy/cô {name} | em | Em, Nguyễn Hữu Bền |
+| `giadinh` | Gửi {name} | con | Nguyễn Hữu Bền |
+| `banbe` | Gửi {name} | mình | Bền |
+| `banrieng` (bạn riêng) | Gửi {given} | mình (gọi người nhận là "cậu") | Bền |
+| (không id / id sai) | Thân mời bạn | mình | Nguyễn Hữu Bền |
 
 - Cột `greeting` trong CSV ghi đè lời chào; cột tùy chọn `self` ghi đè đại từ (vd. "cháu" trong nhóm gia đình).
 - Cột `note`: lời nhắn riêng, tùy chọn, tối đa 40 chữ (make_links.py cảnh báo nếu vượt), hiện chữ nghiêng nhỏ dưới lời chào, không icon, không ngoặc kép.
 - `guests/<id>.json`: `{name, group, greeting, note?, self, you?, signature}`. Không chứa điện thoại/email.
 - Cột tùy chọn `you` (mọi nhóm): danh xưng người nhận. Để trống thì make_links.py tự suy từ chữ đầu của tên: "thầy …"/"cô …", "bác …", "chú …"…; "gia đình …" thành "cả nhà". Không suy được thì dùng mặc định: "thầy cô" (thayco), "người nhà" (giadinh), "cậu" (banrieng).
-- Nhóm `banrieng` (thêm 05/12/2026): bạn riêng, không thuộc nhóm bạn bè chung; thân thư giống `giadinh` ("… mong được đón {you} ở trường, cùng chụp vài tấm ảnh kỷ niệm."), xưng mình - cậu, ký "Bến".
+- Nhóm `banrieng` (thêm 05/12/2026): bạn riêng, không thuộc nhóm bạn bè chung; thân thư giống `giadinh` ("… mong được đón {you} ở trường, cùng chụp vài tấm ảnh kỷ niệm."), xưng mình - cậu, ký "Bền".
 
 ## Lời mời chính (đã duyệt)
 **banbe / thư mời chung** (mình):

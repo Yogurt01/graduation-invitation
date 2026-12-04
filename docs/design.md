@@ -77,7 +77,7 @@ Tổng **81 KB**. `font-display: swap`. **Preload 2 file dùng ở hero**: Cormo
 | Chữ phụ nhỏ (link phụ, trạng thái, gợi ý) | Be Vietnam Pro 400, 16px | 1.65–1.75 | |
 
 ### Kiểm chứng dấu tiếng Việt — `docs/font-specimen.png`
-Chuỗi thử "Thầy Lê Thanh Tùng · Nguyễn Hữu Bến · ẳ ẵ ỡ ợ ữ ự ỹ" (thường + HOA) ở mọi cỡ trên, trong ô `overflow:hidden`, với 4 file subset.
+Chuỗi thử "Thầy Lê Thanh Tùng · Nguyễn Hữu Bền · ẳ ẵ ỡ ợ ữ ự ỹ" (thường + HOA) ở mọi cỡ trên, trong ô `overflow:hidden`, với 4 file subset.
 - Lỗi thật đã gặp: nhãn chữ hoa Be Vietnam Pro ở line-height 1.4 bị cắt dấu chồng: "NGUYỄN" hiện thành "NGUYÊN".
 - Đo phần mực glyph: Be Vietnam Pro HOA cao **1.21em** trên baseline (ascent của font chỉ 1.00em) → cần line-height ≥ 1.69; Cormorant HOA cần ≥ 1.22.
 - Sau khi áp bảng line-height trên: **0 ô bị cắt**, mọi dấu hiển thị đủ.
@@ -95,14 +95,14 @@ Khoảng cách: thang 8px. Lề ngang 24px (≥ 768px: 40px), cộng `env(safe-a
 - `<picture>`: màn hình dọc dùng ảnh đã cắt 9:16 quanh điểm focus (720w/1080w); màn hình ngang dùng 960w/1600w với `object-position: focusX% focus%` từ `photos.json` (mặc định `50% 30%`).
 - Lớp phủ gradient màu `--ink` (từ trên xuống): `0% .60 · 12% .60 · 32% .15 · 45% .15 · 55% .62 · 65% .72 · 80% .80 · 92% .86 · 100% .90`, cộng vignette `radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(0,0,0,.45))`, cộng hạt phim.
 - Trên cùng (trong 12% đầu, top 14px + safe-area, chừa 72px bên phải cho nút nhạc): nhãn "THƯ MỜI · 06.12.2026", 16px HOA, `--paper`.
-- Dưới cùng (khối neo đáy, bottom 24px + safe-area, luôn nằm trong 45% dưới): vạch `--wine-light` 32×1px + "LỄ TỐT NGHIỆP" (nhãn 16px) → **Nguyễn Hữu Bến** → "Cử nhân ngành Khoa học Máy tính" / "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM" (16px `--sub-dark`) → "Kéo xuống" + vạch 24px (16px `--muted-dark`).
+- Dưới cùng (khối neo đáy, bottom 24px + safe-area, luôn nằm trong 45% dưới): vạch `--wine-light` 32×1px + "LỄ TỐT NGHIỆP" (nhãn 16px) → **Nguyễn Hữu Bền** → "Cử nhân ngành Khoa học Máy tính" / "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM" (16px `--sub-dark`) → "Kéo xuống" + vạch 24px (16px `--muted-dark`).
 - Chuyển động: `scale(1.04)→scale(1.10) translateY(-1.5%)`, 24s, `alternate`, chỉ `transform`, đặt trên **wrapper** của ảnh; dừng khi hero khuất hoặc tab ẩn.
 
 **2. Lời mời** (`--paper`, padding 72px trên / 64px dưới)
 - Lời chào theo nhóm: "Gửi Minh," / "Kính gửi thầy Trần Văn An," / thư mời chung "Thân mời bạn,". Tự thêm dấu phẩy nếu thiếu.
 - Lời nhắn riêng (nếu có): Be Vietnam Pro 17px `--muted`, cách lời chào 12px. Không ngoặc kép, không viền trái, không nghiêng.
 - Thân thư theo nhóm (`docs/brief.md`), đoạn thứ nhất là câu ngắn đứng riêng. `{self}` = tự xưng, `{you}` = danh xưng người nhận (mặc định "thầy cô" cho thayco, "người nhà" cho giadinh).
-- Ký tên theo nhóm ("Em, Nguyễn Hữu Bến" / "Bến" / "Nguyễn Hữu Bến").
+- Ký tên theo nhóm ("Em, Nguyễn Hữu Bền" / "Bền" / "Nguyễn Hữu Bền").
 - Khi URL có `?id=` hợp lệ: các phần `[data-personal]` `visibility:hidden` tối đa 2.5s chờ JSON (request gửi ngay trong `<head>`); hết giờ hay lỗi thì hiện bản chung.
 
 **3. Thông tin sự kiện** (`--paper-2`, kiểu "bảng slate": hàng nhãn/giá trị, ngăn bằng `--rule`; ≥ 560px nhãn cột 160px)

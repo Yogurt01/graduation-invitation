@@ -8,7 +8,7 @@ UID:le-tot-nghiep-20261206@thu-moi
 DTSTAMP:20261203T000000Z
 DTSTART:20261206T090000Z
 DTEND:20261206T100000Z
-SUMMARY:Lễ tốt nghiệp · Nguyễn Hữu Bến
+SUMMARY:Lễ tốt nghiệp · Nguyễn Hữu Bền
 LOCATION:Sảnh I\, Trường Đại học Khoa học Tự nhiên\, 227 Ngu
  yễn Văn Cừ\, Quận 5\, TP.HCM
 DESCRIPTION:Đến trường thì gọi để được ra đón\; ngồi ch
@@ -17,12 +17,12 @@ DESCRIPTION:Đến trường thì gọi để được ra đón\; ngồi ch
  ải mái\, lịch sự.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Ngày mai: Lễ tốt nghiệp · Nguyễn Hữu Bến
+DESCRIPTION:Ngày mai: Lễ tốt nghiệp · Nguyễn Hữu Bền
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:2 giờ nữa: Lễ tốt nghiệp · Nguyễn Hữu Bến
+DESCRIPTION:2 giờ nữa: Lễ tốt nghiệp · Nguyễn Hữu Bền
 TRIGGER:-PT2H
 END:VALARM
 END:VEVENT

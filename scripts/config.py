@@ -6,7 +6,7 @@ make_links.py sẽ cập nhật luôn og:url / og:image trong index.html.
 BASE_URL = "https://yogurt01.github.io/graduation-invitation/"
 
 # Sự kiện (dùng cho invitation.ics và link Google Calendar)
-TITLE = "Lễ tốt nghiệp · Nguyễn Hữu Bến"
+TITLE = "Lễ tốt nghiệp · Nguyễn Hữu Bền"
 START_UTC = "20261206T090000Z"   # 16:00 giờ Việt Nam
 END_UTC = "20261206T100000Z"     # 17:00 giờ Việt Nam
 START_LOCAL = "20261206T160000"
@@ -23,9 +23,9 @@ DETAILS = (
 # Nhóm khách: lời chào mặc định (khi cột greeting để trống) và đại từ tự xưng.
 # {name} = cả cột name, {given} = tên gọi (chữ cuối, vd. "Lâm Gia Minh" -> "Minh")
 GROUPS = {
-    "thayco":  {"greeting": "Kính gửi {name}", "self": "em",   "signature": "Em, Nguyễn Hữu Bến"},
-    "giadinh": {"greeting": "Gửi {name}",      "self": "con",  "signature": "Nguyễn Hữu Bến"},
-    "banbe":   {"greeting": "Gửi {given}",      "self": "mình", "signature": "Bến"},
-    "banrieng": {"greeting": "Gửi {given}",     "self": "mình", "signature": "Bến"},  # bạn riêng: mình - cậu
+    "thayco":  {"greeting": "Kính gửi {name}", "self": "em",   "signature": "Em, Nguyễn Hữu Bền"},
+    "giadinh": {"greeting": "Gửi {name}",      "self": "con",  "signature": "Nguyễn Hữu Bền"},
+    "banbe":   {"greeting": "Gửi {given}",      "self": "mình", "signature": "Bền"},
+    "banrieng": {"greeting": "Gửi {given}",     "self": "mình", "signature": "Bền"},  # bạn riêng: mình - cậu
 }
 NOTE_MAX_WORDS = 40
