@@ -69,6 +69,9 @@ PALETTE = [
     ("Ô đếm ngược kính: ngà trên kính 8% trên trời đêm", "#EFE8D8", "#1B1F27", False),
     ("Ô đếm ngược kính: ngà trên kính 8% khi sau blur có 5% sao ngà (rất dư: sao phủ < 0.2% diện tích)", "#EFE8D8", "#262930", False),
     ("Ô đếm ngược kính: chữ phụ #BDBBA9 trên kính 8% trên trời đêm", "#BDBBA9", "#1B1F27", False),
+    ("Nút nhạc kính: biểu tượng ngà trên nền sáng của trang (#E3E6DC) — đồ họa 3:1", "#EFE8D8", "#767773", True),
+    ("Nút nhạc kính: biểu tượng ngà trên nền trắng tuyệt đối (worst case) — đồ họa 3:1", "#EFE8D8", "#838383", True),
+    ("Nút Bỏ qua kính: chữ ngà trên kính 10% trên trời đêm", "#EFE8D8", "#20232C", False),
     ("Con dấu: chữ nhạt trên đỏ sáp", "#F3D9D3", "#A3242B", True),
 ]
 # ---------------------------------------------------------------------------
