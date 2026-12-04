@@ -303,6 +303,40 @@
 
   var eagerImages = false;
 
+  // Nền lưới ảnh của "Lời tri ân": lặp ảnh dải phim từ photos.json, tải khi gần vào màn hình
+  function buildThanksBg() {
+    var bg = document.querySelector(".thanks__bg");
+    if (!bg || !photos) return;
+    var list = (photos.strip || []).filter(function (p) { return p && /^strip-\d{2,3}$/.test(p.id); });
+    if (!list.length) return;
+    bg.textContent = "";
+    for (var i = 0; i < 30; i++) {
+      var p = list[i % list.length];
+      var v = VARIANTS[(i * 5 + 1) % VARIANTS.length];
+      var cell = document.createElement("div");
+      var img = document.createElement("img");
+      img.alt = "";
+      img.decoding = "async";
+      img.width = 360;
+      img.height = 240;
+      img.style.transformOrigin = v[0];
+      img.style.transform = "scale(" + v[1] + ")";
+      img.setAttribute("data-src", "assets/photos/" + p.id + "-360.webp");
+      img.setAttribute("data-srcset", "assets/photos/" + p.id + "-360.webp 360w");
+      cell.appendChild(img);
+      bg.appendChild(cell);
+    }
+    var load = function () { bg.querySelectorAll("img[data-src]").forEach(loadImg); };
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { load(); io.disconnect(); }
+      }, { rootMargin: "600px 0px" });
+      io.observe(bg.parentNode);
+    } else {
+      load();
+    }
+  }
+
   function buildFilm() {
     if (!film || !photos) return;
     var rows = film.querySelectorAll(".film__row");
@@ -603,7 +637,7 @@
     ".hero__top .label", ".hero__occasion", ".hero__name", ".hero__sub", ".hero__cue",
     ".letter__greeting", ".letter__note", ".letter__body p", ".letter__sign",
     ".slate > div", ".info .actions > *",
-    ".thanks__title", ".thanks__line",
+    ".sheet", ".thanks__title", ".thanks__line", ".thanks__sign",
     ".meet__title", ".meet__clock", ".meet__line", ".meet__sign",
     ".film__head", ".film__rows",
     ".route .h2", ".route__addr", ".route .actions > *", ".route__parking-title", ".parking li",
@@ -684,6 +718,7 @@
         hero.style.setProperty("--hero-pos", fx + "% " + fy + "%");
       }
       buildFilm();
+      buildThanksBg();
       if (photos.audio) setupMusic(photos.audio);
     });
 })();
