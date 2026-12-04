@@ -726,6 +726,12 @@ a { color: inherit; }
   .tbl__date dd { gap: 14px; }
   .tbl__num { font-size: 72px; }
   .tbl__month { letter-spacing: .06em; }
+  .tbl__num { font-size: clamp(56px, 18vw, 72px); }
+  .tbl__time dd { font-size: clamp(30px, 9.4vw, 38px); }
+}
+@media (max-width: 360px) {
+  .tbl__month { white-space: normal; }
+  .tbl__date dd { gap: 10px; }
 }
 
 /* ---------- 2. Lời mời ---------- */
