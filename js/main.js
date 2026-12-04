@@ -157,7 +157,9 @@
     var greeting = guest.greeting || c.greeting;
     if (!/[,.:!?…]$/.test(greeting)) greeting += ",";
     setNamed("greeting", greeting, guestNames(guest.name || ""));
-    setNamed("intro", greeting.replace(/[,.:!?…]+$/, ""), guestNames(guest.name || ""));
+    var introText = greeting.replace(/[,.:!?…]+$/, "");
+    var introEl = setNamed("intro", introText, guestNames(guest.name || ""));
+    if (introEl && introEl.parentNode) introEl.parentNode.classList.toggle("is-long", introText.length > 14); // lời chào dài thì hạ cỡ để vừa phong bì
 
     var note = setText("note", guest.note || "");
     if (note) note.hidden = !guest.note;
