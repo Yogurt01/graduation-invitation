@@ -241,3 +241,24 @@ Nền `--bg #1C2A23`; nền khối thông tin/hẹn gặp `--bg-2 #22342A`; dả
 - **Thông tin**: mỗi dòng có icon SVG nét mảnh 1.2px màu đồng (lịch, đồng hồ, ghim, điện thoại, móc áo) + đường kẻ đồng; ngày dạng "6 | Tháng 12, 2026 · Chủ nhật".
 - **Lời tri ân**: tờ giấy `--sheet` có vân (SVG feTurbulence), xoay -1.5°, bóng mảnh, trượt lên + xoay từ -4.5° về -1.5° khi cuộn tới, trên lưới ảnh đen trắng mờ (opacity .25, blur 1.5px) lặp từ `photos.json`; ký "Bền" Imperial Script đỏ.
 - **Hẹn gặp**: "Có hẹn cùng Bền," / "có {you} là vui." (dòng 2 đỏ), ảnh hero tạm trong khung vòm `border-radius: 999px 999px 0 0`, đồng hồ 4 ô, "Hẹn gặp ở sảnh I." (khung cuối không còn dòng này).
+
+## 12. Bảng màu C "giấy xám xanh" áp dụng toàn trang (05/12, thay mục 11)
+Nền `--bg #E3E6DC`; nền khối phụ (thông tin, hẹn gặp) `--bg-2 #EEF0E8`; chữ `--fg #1D1F1B`, phụ `--fg-muted #4B4E45`; đồng `--copper #7D6232` (tiêu đề, nút, icon, đường kẻ 65%); tên riêng `--name #A3242B`; tờ giấy `--sheet #F6F4EA`. **Vùng tối cục bộ** (`.on-dark`: hero, dải phim, khung cuối; và màn mở đầu): nền `#1D1F1B` (màn mở đầu `#0C0B0A`), chữ `#EFE8D8`, phụ `#BDBBA9`, đồng `#C2A06A`, tên `#E2665F`. Lớp phủ hero `rgb(14,15,13)`.
+
+| Cặp | Tương phản | Yêu cầu |
+|---|---|---|
+| Chữ `#1D1F1B` / nền `#E3E6DC` | 13.15:1 | 4.5 |
+| Chữ / nền phụ `#EEF0E8` | 14.45:1 | 4.5 |
+| Chữ phụ `#4B4E45` / nền · nền phụ | 6.71 · 7.38:1 | 4.5 |
+| Đồng `#7D6232` / nền · nền phụ | 4.53 · 4.98:1 | 4.5 |
+| Chữ nền trên nút đồng | 4.53:1 | 4.5 |
+| Tên `#A3242B` / nền · nền phụ · tờ giấy | 5.84 · 6.42 · 6.70:1 | 4.5 |
+| Đường kẻ đồng / nền (đồ họa) | 4.53:1 | 3 |
+| Ngà `#EFE8D8` / `#1D1F1B` | 13.61:1 | 4.5 |
+| Chữ phụ tối `#BDBBA9` / `#1D1F1B` | 8.58:1 | 4.5 |
+| Tên đỏ sáng `#E2665F` / `#1D1F1B` (chữ lớn) | 4.98:1 | 3 |
+| Màn mở đầu: ngà · tên đỏ / `#0C0B0A` | 16.11 · 5.90:1 | 4.5 |
+| Chữ nhạt `#F3D9D3` / sáp đỏ `#A3242B` | 5.51:1 | 3 |
+| Tên đỏ sáng trên ảnh hero (worst case ảnh trắng) | 3.12:1 | 3 |
+
+`scripts/check_contrast.py` đã cập nhật: tất cả đạt.

@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # --- Phải khớp với css (xem docs/design.md) ---------------------------------
 FILTER = {"contrast": 1.08, "brightness": 0.88}
-OVERLAY_RGB = (13, 20, 16)  # --hero-shade (rêu đêm rất sẫm, tối hơn --bg để giữ tương phản chữ trên ảnh)
+OVERLAY_RGB = (14, 15, 13)  # lớp phủ hero: gần đen trung tính, tối hơn nền để giữ tương phản chữ trên ảnh
 # Mỗi vùng chữ: (tên, vùng theo tỉ lệ khung hero [y0, y1], alpha lớp phủ NHỎ NHẤT trong vùng, màu chữ, cỡ lớn?)
 ZONES = [
     # Gradient lớp phủ hero (css/site.css .hero__shade): 0% .60 · 12% .60 · 32% .15 · 45% .15 · 55% .62 · 57% .78 · 80% .80 · 92% .86 · 100% .90
@@ -35,22 +35,26 @@ ZONES = [
 P = 95
 # Cặp màu chữ/nền cố định của bảng màu: (tên, chữ, nền, cỡ lớn?)
 PALETTE = [
-    ("Chữ chính trên nền", "#EFE8D8", "#1C2A23", False),
-    ("Chữ chính trên nền 2 (khối thông tin, hẹn gặp)", "#EFE8D8", "#22342A", False),
-    ("Chữ phụ trên nền", "#BDBBA9", "#1C2A23", False),
-    ("Chữ phụ trên nền 2", "#BDBBA9", "#22342A", False),
-    ("Chữ phụ trên nền sâu (dải phim, khung cuối)", "#BDBBA9", "#141F19", False),
-    ("Đồng (tiêu đề, nút) trên nền", "#C2A06A", "#1C2A23", False),
-    ("Đồng trên nền 2", "#C2A06A", "#22342A", False),
-    ("Chữ nền trên nút đồng", "#1C2A23", "#C2A06A", False),
-    ("Tên riêng đỏ trên nền (chữ lớn >= 40px)", "#E2665F", "#1C2A23", True),
-    ("Tên riêng đỏ trên nền 2 (chữ lớn >= 40px)", "#E2665F", "#22342A", True),
-    ("Tên riêng đỏ trên nền sâu (chữ lớn >= 40px)", "#E2665F", "#141F19", True),
-    ("Tên riêng đỏ đậm trên tờ giấy / phong bì", "#A3242B", "#F2EDE0", False),
-    ("Chữ trên tờ giấy", "#1D1F1B", "#F2EDE0", False),
-    ("Chữ phụ trên tờ giấy", "#5E574E", "#F2EDE0", False),
-    ("Lỗ phim (giấy) trên đế phim — đồ họa 3:1", "#E8E1D3", "#0F1712", True),
-    ("Đường kẻ đồng trên nền — đồ họa 3:1", "#C2A06A", "#1C2A23", True),
+    ("Chữ chính trên nền (bảng C)", "#1D1F1B", "#E3E6DC", False),
+    ("Chữ chính trên nền phụ", "#1D1F1B", "#EEF0E8", False),
+    ("Chữ phụ trên nền", "#4B4E45", "#E3E6DC", False),
+    ("Chữ phụ trên nền phụ", "#4B4E45", "#EEF0E8", False),
+    ("Đồng (tiêu đề, link, nút, icon) trên nền", "#7D6232", "#E3E6DC", False),
+    ("Đồng trên nền phụ", "#7D6232", "#EEF0E8", False),
+    ("Chữ nền trên nút đồng", "#E3E6DC", "#7D6232", False),
+    ("Tên riêng đỏ trên nền", "#A3242B", "#E3E6DC", False),
+    ("Tên riêng đỏ trên nền phụ", "#A3242B", "#EEF0E8", False),
+    ("Tên riêng đỏ trên tờ giấy", "#A3242B", "#F6F4EA", False),
+    ("Chữ trên tờ giấy", "#1D1F1B", "#F6F4EA", False),
+    ("Đường kẻ đồng trên nền — đồ họa 3:1", "#7D6232", "#E3E6DC", True),
+    ("Chữ ngà trên nền tối (hero, dải phim, khung cuối)", "#EFE8D8", "#1D1F1B", False),
+    ("Chữ phụ trên nền tối", "#BDBBA9", "#1D1F1B", False),
+    ("Đồng sáng trên nền tối", "#C2A06A", "#1D1F1B", False),
+    ("Tên riêng đỏ sáng trên nền tối (chữ lớn >= 40px)", "#E2665F", "#1D1F1B", True),
+    ("Lỗ phim (giấy) trên đế phim — đồ họa 3:1", "#E8E1D3", "#141512", True),
+    ("Màn mở đầu: ngà trên đen", "#EFE8D8", "#0C0B0A", False),
+    ("Màn mở đầu: tên đỏ trên đen", "#E2665F", "#0C0B0A", False),
+    ("Con dấu: chữ nhạt trên đỏ sáp", "#F3D9D3", "#A3242B", True),
 ]
 # ---------------------------------------------------------------------------
 

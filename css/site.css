@@ -53,22 +53,22 @@
 
 /* ---------- Token ---------- */
 :root {
-  /* Bảng A "rêu đêm" (docs/design.md mục 9), áp dụng toàn trang trừ màn mở đầu (nền đen) */
-  --bg: #1C2A23;
-  --bg-2: #22342A;
-  --bg-deep: #141F19;       /* dải phim, khung cuối */
+  /* Bảng C "giấy xám xanh" (docs/design.md mục 12). Nền tối cục bộ: .on-dark (hero, dải phim, khung cuối, màn mở đầu) */
+  --bg: #E3E6DC;
+  --bg-2: #EEF0E8;
+  --bg-deep: #1D1F1B;       /* dải phim, khung cuối */
   --black: #0C0B0A;         /* màn mở đầu, nút nhạc */
-  --fg: #EFE8D8;
-  --fg-soft: #D8D3C2;
-  --fg-muted: #BDBBA9;
-  --copper: #C2A06A;        /* đường kẻ, tiêu đề, nút */
-  --rule: rgba(194, 160, 106, .6);
-  --name: #E2665F;          /* tên riêng trên nền tối (chỉ dùng cho chữ lớn >= 40px) */
-  --sheet: #F2EDE0;         /* tờ giấy, phong bì */
+  --fg: #1D1F1B;
+  --fg-soft: #2B2E28;
+  --fg-muted: #4B4E45;
+  --copper: #7D6232;        /* đường kẻ, tiêu đề, nút, icon */
+  --rule: rgba(125, 98, 50, .65);
+  --name: #A3242B;          /* tên riêng */
+  --sheet: #F6F4EA;         /* tờ giấy */
   --sheet-ink: #1D1F1B;
   --sheet-muted: #5E574E;
-  --name-sheet: #A3242B;    /* tên riêng trên nền sáng (tờ giấy, phong bì) */
-  --film: #0F1712;
+  --name-sheet: #A3242B;
+  --film: #141512;
   --hole-color: #E8E1D3;
 
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -156,9 +156,20 @@ a { color: inherit; }
 
 :focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
 
+/* Vùng tối cục bộ: hero, dải phim, khung cuối, màn mở đầu */
+.on-dark, .intro {
+  --bg: #1D1F1B;
+  --fg: #EFE8D8;
+  --fg-soft: #D8D3C2;
+  --fg-muted: #BDBBA9;
+  --copper: #C2A06A;
+  --rule: rgba(194, 160, 106, .6);
+  --name: #E2665F;
+}
+
 /* Tên riêng (tên khách, tên chủ tiệc) */
 .name { color: var(--name); }
-.sheet .name, .env .name { color: var(--name-sheet); }
+.sheet .name { color: var(--name-sheet); }
 
 /* ---------- Nút ---------- */
 .btn {
@@ -179,9 +190,9 @@ a { color: inherit; }
   transition: background-color .2s, color .2s;
 }
 .btn--primary { background: var(--copper); color: var(--bg); }
-.btn--primary:hover { background: #D2B27E; }
+.btn--primary:hover { background: #684F27; }
 .btn--ghost { background: transparent; color: var(--copper); }
-.btn--ghost:hover { background: rgba(194, 160, 106, .12); }
+.btn--ghost:hover { background: rgba(125, 98, 50, .1); }
 
 .actions { display: grid; gap: 12px; margin-top: 32px; }
 @media (min-width: 560px) {
@@ -352,8 +363,8 @@ a { color: inherit; }
   padding: 0;
   border: 1px solid rgba(242, 237, 227, .4);
   border-radius: 50%;
-  background: rgba(13, 20, 16, .6);
-  color: var(--fg);
+  background: rgba(12, 11, 10, .6);
+  color: #EFE8D8;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -426,15 +437,15 @@ a { color: inherit; }
   background:
     radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(0, 0, 0, .45) 100%),
     linear-gradient(to bottom,
-      rgba(13, 20, 16, .60) 0%,
-      rgba(13, 20, 16, .60) 12%,
-      rgba(13, 20, 16, .15) 32%,
-      rgba(13, 20, 16, .15) 45%,
-      rgba(13, 20, 16, .62) 55%,
-      rgba(13, 20, 16, .78) 57%,
-      rgba(13, 20, 16, .80) 80%,
-      rgba(13, 20, 16, .86) 92%,
-      rgba(13, 20, 16, .90) 100%);
+      rgba(14, 15, 13, .60) 0%,
+      rgba(14, 15, 13, .60) 12%,
+      rgba(14, 15, 13, .15) 32%,
+      rgba(14, 15, 13, .15) 45%,
+      rgba(14, 15, 13, .62) 55%,
+      rgba(14, 15, 13, .78) 57%,
+      rgba(14, 15, 13, .80) 80%,
+      rgba(14, 15, 13, .86) 92%,
+      rgba(14, 15, 13, .90) 100%);
 }
 .hero__top {
   position: absolute;
@@ -564,7 +575,7 @@ a { color: inherit; }
   pointer-events: none;
 }
 @media (min-width: 768px) { .thanks__bg { grid-template-columns: repeat(5, 1fr); grid-auto-rows: 112px; } }
-.thanks__bg div { overflow: hidden; background: var(--bg-deep); }
+.thanks__bg div { overflow: hidden; background: var(--bg-2); }
 .thanks__bg img { width: 100%; height: 100%; object-fit: cover; }
 .thanks .wrap { position: relative; }
 
