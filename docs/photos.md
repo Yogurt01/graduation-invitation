@@ -71,3 +71,63 @@
 | received_2327794987650089.jpeg | group_41.jpeg |
 | received_803364695865726.jpeg | group_42.jpeg |
 | z6808645041376_680d425f93e75b0ad03e2f2980d3ec35.jpg | group_43.jpg |
+
+## 2. Ảnh group cho dải phim (khung 3:2)
+
+Mỗi ảnh được cắt về 3:2 quanh điểm focus: `focus` = vị trí dọc (%, 0 = sát trên), `focusX` = vị trí ngang (%). Mặc định 35% dọc, 50% ngang. Số đã đặt tay sau khi xem từng ảnh, nằm trong `assets/photos/photos.json` (sửa rồi chạy lại `optimize_images.py`). "Cắt" là phần diện tích ảnh bị bỏ khi về 3:2.
+
+| Ảnh | Kích thước | Tỉ lệ | Hướng | Cắt | focus dọc | focus ngang |
+|---|---|---|---|---|---|---|
+| group_1.jpg | 2448×2448 | 1.00 | vuông | 33% | 25 | 50 |
+| group_2.jpg | 6000×4000 | 1.50 | ngang | 0% | 35 | 50 |
+| group_3.jpg | 2448×2448 | 1.00 | vuông | 33% | 75 | 50 |
+| group_4.jpg | 2048×1151 | 1.78 | ngang | 16% | 35 | 40 |
+| group_5.jpg | 2048×1365 | 1.50 | ngang | 0% | 35 | 50 |
+| group_6.jpg | 2048×1536 | 1.33 | ngang | 11% | 80 | 50 |
+| group_7.jpg | 2048×1152 | 1.78 | ngang | 16% | 35 | 60 |
+| group_8.jpg | 2048×1367 | 1.50 | ngang | 0% | 35 | 50 |
+| group_9.jpeg | 1280×854 | 1.50 | ngang | 0% | 35 | 50 |
+| group_10.jpeg | 2048×1536 | 1.33 | ngang | 11% | 70 | 50 |
+| group_11.jpg | 1920×1080 | 1.78 | ngang | 16% | 35 | 50 |
+| group_12.jpg | 4512×3008 | 1.50 | ngang | 0% | 35 | 50 |
+| group_13.jpg | 2448×2448 | 1.00 | vuông | 33% | 75 | 50 |
+| group_14.jpg | 2048×1152 | 1.78 | ngang | 16% | 35 | 60 |
+| group_15.jpg | 2048×1365 | 1.50 | ngang | 0% | 35 | 50 |
+| group_16.jpg | 2048×1366 | 1.50 | ngang | 0% | 35 | 50 |
+| group_17.jpg | 1440×960 | 1.50 | ngang | 0% | 35 | 50 |
+| group_18.jpg | 2048×1365 | 1.50 | ngang | 0% | 35 | 50 |
+| group_19.jpg | 2048×1152 | 1.78 | ngang | 16% | 35 | 50 |
+| group_20.jpg | 2048×1536 | 1.33 | ngang | 11% | 50 | 50 |
+| group_21.jpg | 4032×3024 | 1.33 | ngang | 11% | 100 | 50 |
+| group_22.jpg | 2560×1707 | 1.50 | ngang | 0% | 35 | 50 |
+| group_23.jpg | 1707×2560 | 0.67 | dọc | 56% | 40 | 50 |
+| group_24.jpg | 1920×2560 | 0.75 | dọc | 50% | 80 | 50 |
+| group_25.jpg | 1920×2560 | 0.75 | dọc | 50% | 60 | 50 |
+| group_26.jpg | 2048×1365 | 1.50 | ngang | 0% | 35 | 50 |
+| group_27.jpg | 2560×1920 | 1.33 | ngang | 11% | 50 | 50 |
+| group_28.jpg | 1440×1440 | 1.00 | vuông | 33% | 70 | 50 |
+| group_29.jpg | 1920×2560 | 0.75 | dọc | 50% | 85 | 50 |
+| group_30.jpg | 2561×1818 | 1.41 | ngang | 6% | 35 | 50 |
+| group_31.jpg | 5399×3037 | 1.78 | ngang | 16% | 35 | 50 |
+| group_32.jpg | 5781×3854 | 1.50 | ngang | 0% | 35 | 50 |
+| group_33.jpg | 1020×1020 | 1.00 | vuông | 33% | 20 | 50 |
+| group_34.jpg | 1020×1020 | 1.00 | vuông | 33% | 100 | 50 |
+| group_35.jpg | 1020×1020 | 1.00 | vuông | 33% | 100 | 50 |
+| group_36.jpeg | 4096×2730 | 1.50 | ngang | 0% | 35 | 50 |
+| group_37.jpg | 5191×3465 | 1.50 | ngang | 0% | 35 | 50 |
+| group_38.jpeg | 3024×4032 | 0.75 | dọc | 50% | 40 | 50 |
+| group_39.jpeg | 2048×1536 | 1.33 | ngang | 11% | 10 | 50 |
+| group_40.jpeg | 2048×1536 | 1.33 | ngang | 11% | 20 | 50 |
+| group_41.jpeg | 3024×4032 | 0.75 | dọc | 50% | 65 | 50 |
+| group_42.jpeg | 4032×3024 | 1.33 | ngang | 11% | 60 | 50 |
+| group_43.jpg | 2560×1920 | 1.33 | ngang | 11% | 50 | 50 |
+
+### Ảnh dọc (để bạn quyết, chưa loại ảnh nào)
+
+group_23.jpg, group_24.jpg, group_25.jpg, group_29.jpg, group_38.jpeg, group_41.jpeg. Cả 6 ảnh bị cắt 50–56% khi về 3:2, chỉ còn nửa thân trên quanh mặt.
+
+### Ảnh bị cắt quá 40%
+
+Trùng đúng 6 ảnh dọc ở trên (không có ảnh ngang hay vuông nào vượt 40%: ảnh vuông cắt 33%, ảnh 16:9 cắt 16%).
+
+Ghi chú thêm (chưa loại): `group_33` là ảnh chụp màn hình máy tính (đã chọn focus 20% để tránh thanh taskbar); `group_34`, `group_35` là ảnh selfie, mặt nằm thấp trong khung nên focus 100%; `group_1`, `group_3`, `group_13`, `group_28` là ảnh vuông cắt 33%.
