@@ -1,16 +1,330 @@
 {
   "hero": {
-    "src": "DSC05219.JPG",
-    "focus": 30,
-    "focusX": 25,
-    "w": 6000,
-    "h": 4000
+    "src": "indi_1.png",
+    "focus": 50,
+    "focusX": 15,
+    "w": 1536,
+    "h": 1024
   },
+  "arch": {
+    "id": "arch",
+    "src": "indi_3.jpg",
+    "focus": 30,
+    "focusX": 50
+  },
+  "band": {
+    "id": "band",
+    "src": "indi_10.jpg",
+    "focus": 40,
+    "focusX": 58
+  },
+  "grid": [
+    {
+      "id": "grid-01",
+      "src": "indi_2.png",
+      "focus": 50,
+      "focusX": 80
+    },
+    {
+      "id": "grid-02",
+      "src": "indi_4.jpg",
+      "focus": 15,
+      "focusX": 50
+    },
+    {
+      "id": "grid-03",
+      "src": "indi_5.jpg",
+      "focus": 100,
+      "focusX": 50
+    },
+    {
+      "id": "grid-04",
+      "src": "indi_6.jpg",
+      "focus": 40,
+      "focusX": 50
+    },
+    {
+      "id": "grid-05",
+      "src": "indi_7.jpg",
+      "focus": 30,
+      "focusX": 50
+    },
+    {
+      "id": "grid-06",
+      "src": "indi_8.jpeg",
+      "focus": 70,
+      "focusX": 50
+    },
+    {
+      "id": "grid-07",
+      "src": "indi_9.jpg",
+      "focus": 30,
+      "focusX": 50
+    },
+    {
+      "id": "grid-08",
+      "src": "indi_13.jpg",
+      "focus": 100,
+      "focusX": 50
+    }
+  ],
   "strip": [
     {
       "id": "strip-01",
-      "src": "DSC05219.JPG",
-      "focus": 30,
+      "src": "group_1.jpg",
+      "focus": 25,
+      "focusX": 50
+    },
+    {
+      "id": "strip-02",
+      "src": "group_2.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-03",
+      "src": "group_3.jpg",
+      "focus": 75,
+      "focusX": 50
+    },
+    {
+      "id": "strip-04",
+      "src": "group_4.jpg",
+      "focus": 35,
+      "focusX": 40
+    },
+    {
+      "id": "strip-05",
+      "src": "group_5.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-06",
+      "src": "group_6.jpg",
+      "focus": 80,
+      "focusX": 50
+    },
+    {
+      "id": "strip-07",
+      "src": "group_7.jpg",
+      "focus": 35,
+      "focusX": 60
+    },
+    {
+      "id": "strip-08",
+      "src": "group_8.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-09",
+      "src": "group_9.jpeg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-10",
+      "src": "group_10.jpeg",
+      "focus": 70,
+      "focusX": 50
+    },
+    {
+      "id": "strip-11",
+      "src": "group_11.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-12",
+      "src": "group_12.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-13",
+      "src": "group_13.jpg",
+      "focus": 75,
+      "focusX": 50
+    },
+    {
+      "id": "strip-14",
+      "src": "group_14.jpg",
+      "focus": 35,
+      "focusX": 60
+    },
+    {
+      "id": "strip-15",
+      "src": "group_15.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-16",
+      "src": "group_16.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-17",
+      "src": "group_17.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-18",
+      "src": "group_18.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-19",
+      "src": "group_19.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-20",
+      "src": "group_20.jpg",
+      "focus": 50,
+      "focusX": 50
+    },
+    {
+      "id": "strip-21",
+      "src": "group_21.jpg",
+      "focus": 100,
+      "focusX": 50
+    },
+    {
+      "id": "strip-22",
+      "src": "group_22.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-23",
+      "src": "group_23.jpg",
+      "focus": 40,
+      "focusX": 50
+    },
+    {
+      "id": "strip-24",
+      "src": "group_24.jpg",
+      "focus": 80,
+      "focusX": 50
+    },
+    {
+      "id": "strip-25",
+      "src": "group_25.jpg",
+      "focus": 60,
+      "focusX": 50
+    },
+    {
+      "id": "strip-26",
+      "src": "group_26.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-27",
+      "src": "group_27.jpg",
+      "focus": 50,
+      "focusX": 50
+    },
+    {
+      "id": "strip-28",
+      "src": "group_28.jpg",
+      "focus": 70,
+      "focusX": 50
+    },
+    {
+      "id": "strip-29",
+      "src": "group_29.jpg",
+      "focus": 85,
+      "focusX": 50
+    },
+    {
+      "id": "strip-30",
+      "src": "group_30.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-31",
+      "src": "group_31.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-32",
+      "src": "group_32.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-33",
+      "src": "group_33.jpg",
+      "focus": 20,
+      "focusX": 50
+    },
+    {
+      "id": "strip-34",
+      "src": "group_34.jpg",
+      "focus": 100,
+      "focusX": 50
+    },
+    {
+      "id": "strip-35",
+      "src": "group_35.jpg",
+      "focus": 100,
+      "focusX": 50
+    },
+    {
+      "id": "strip-36",
+      "src": "group_36.jpeg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-37",
+      "src": "group_37.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-38",
+      "src": "group_38.jpeg",
+      "focus": 40,
+      "focusX": 50
+    },
+    {
+      "id": "strip-39",
+      "src": "group_39.jpeg",
+      "focus": 10,
+      "focusX": 50
+    },
+    {
+      "id": "strip-40",
+      "src": "group_40.jpeg",
+      "focus": 20,
+      "focusX": 50
+    },
+    {
+      "id": "strip-41",
+      "src": "group_41.jpeg",
+      "focus": 65,
+      "focusX": 50
+    },
+    {
+      "id": "strip-42",
+      "src": "group_42.jpeg",
+      "focus": 60,
+      "focusX": 50
+    },
+    {
+      "id": "strip-43",
+      "src": "group_43.jpg",
+      "focus": 50,
       "focusX": 50
     }
   ],

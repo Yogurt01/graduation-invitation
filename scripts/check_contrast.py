@@ -11,7 +11,7 @@ Ngoài ảnh thật, script luôn chạy thêm "ảnh trắng tuyệt đối" (w
 để chứng minh lớp phủ đủ dày cho BẤT KỲ ảnh nào thả vào sau này.
 
 Dùng:  python3 scripts/check_contrast.py [ảnh ...]
-       (mặc định: mọi ảnh trong assets/photos-src/)
+       (mặc định: images/indi/indi_1.*, ảnh hero)
 """
 import sys
 from pathlib import Path
@@ -158,10 +158,7 @@ def hero_crop(im, aspect=390 / 844, pos_x=0.4):
 
 
 def main():
-    paths = [Path(p) for p in sys.argv[1:]] or sorted(
-        p for p in (ROOT / "assets/photos-src").iterdir()
-        if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".heic", ".tif", ".tiff"}
-    )
+    paths = [Path(p) for p in sys.argv[1:]] or sorted((ROOT / "images/indi").glob("indi_1.*"))
     all_ok = True
     print("## Bảng màu (nền phẳng)")
     print("| Cặp | chữ | nền | tương phản | yêu cầu | |")

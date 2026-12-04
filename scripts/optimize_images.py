@@ -44,7 +44,7 @@ BAND_W = (800, 1280)              # dải nền, giữ tỉ lệ ảnh gốc
 GRID_W = 320                      # ô vuông
 # Ngân sách (KB)
 STRIP_FRAME_KB = 20
-STRIP_TOTAL_KB = 700              # mỗi bộ biến thể (360w hoặc 480w)
+STRIP_TOTAL_KB = 900              # mỗi bộ biến thể (360w hoặc 480w), 43 ảnh; chỉ tải khi dải phim sắp vào màn hình
 HERO_KB = 150
 BAND_KB = 120
 ARCH_KB = 60
