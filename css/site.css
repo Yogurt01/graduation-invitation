@@ -1021,6 +1021,8 @@ a { color: inherit; }
   color: var(--fg);
 }
 .end__meta { margin-top: 28px; color: var(--fg-muted); }
+/* Giờ nổi hơn ngày: lớn và đậm hơn */
+.end__time { font: 600 1.7em/1 var(--serif); font-variant-numeric: lining-nums; letter-spacing: .04em; color: var(--fg); }
 
 /* ---------- Cuộn hiện dần (js/main.js gắn .rv; chỉ animate opacity + transform) ---------- */
 .js .rv {

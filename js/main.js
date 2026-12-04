@@ -591,7 +591,7 @@
     function tick() {
       var t = Math.floor((target - Date.now()) / 1000);
       if (t <= 0) { over(); return; }
-      cells.d.textContent = String(Math.floor(t / 86400));
+      cells.d.textContent = pad(Math.floor(t / 86400));
       cells.h.textContent = pad(Math.floor(t % 86400 / 3600));
       cells.m.textContent = pad(Math.floor(t % 3600 / 60));
       cells.s.textContent = pad(t % 60);
