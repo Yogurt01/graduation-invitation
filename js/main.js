@@ -813,6 +813,7 @@
       var el = document.createElement("span");
       el.className = "count__n";
       el.textContent = t;
+      el.setAttribute("data-n", t);
       el.addEventListener("animationend", function () { if (el.parentNode) el.parentNode.removeChild(el); });
       count.appendChild(el);
     }

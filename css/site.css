@@ -454,6 +454,10 @@ a { color: inherit; }
   opacity: 0;
   animation: count-n 1.2s linear both;
 }
+/* Chữ Imperial Script nghiêng, mực lệch phải so với hộp chữ: dịch từng số để tâm nét chữ trùng tâm màn hình */
+.count__n[data-n="3"] { translate: -.044em 0; }
+.count__n[data-n="2"] { translate: -.065em 0; }
+.count__n[data-n="1"] { translate: -.07em 0; }
 @keyframes count-n {
   0%      { opacity: 0; filter: blur(14px); transform: scale(1.04); animation-timing-function: ease-out; }
   33.333% { opacity: 1; filter: blur(0);    transform: scale(1); }
