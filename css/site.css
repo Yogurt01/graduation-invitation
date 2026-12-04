@@ -600,7 +600,7 @@ a { color: inherit; }
 .meet__l2 { color: var(--name); }
 /* Ảnh chân dung trong khung vòm (tạm dùng ảnh hero, sẽ thay) */
 .arch {
-  width: min(100%, 280px);
+  width: min(100%, 240px);
   aspect-ratio: 4 / 5;
   margin: 28px auto 0;
   overflow: hidden;
@@ -613,7 +613,7 @@ a { color: inherit; }
   height: 100%;
   object-fit: cover;
   object-position: 50% 40%;
-  filter: grayscale(1) contrast(1.08) brightness(.9);
+  filter: grayscale(1) contrast(1.05) brightness(.72);
 }
 .meet__clock {
   display: grid;
