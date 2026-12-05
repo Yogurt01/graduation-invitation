@@ -91,23 +91,6 @@
     return el;
   }
 
-  // Như setText, nhưng chữ "I" sau "sảnh" bọc trong span.serif-i (Cormorant). Chỉ dùng text node.
-  var HALL_RE = /[Ss]ảnh\u00a0I(?![A-Za-z])/;
-  function setHallText(field, text) {
-    var el = document.querySelector('[data-f="' + field + '"]') || document.querySelector("[data-" + field + "]");
-    if (!el) return;
-    var m = HALL_RE.exec(text);
-    if (!m) { el.textContent = text; return; }
-    var cut = m.index + m[0].length - 1;
-    var span = document.createElement("span");
-    span.className = "serif-i";
-    span.textContent = "I";
-    el.textContent = "";
-    el.appendChild(document.createTextNode(text.slice(0, cut)));
-    el.appendChild(span);
-    el.appendChild(document.createTextNode(text.slice(cut + 1)));
-  }
-
   /* Section "Nhắn nhủ" (tiêu đề, Hẹn gặp, Khi đến): câu chữ theo {you}/{self}; hết giờ thì lời hẹn đổi sang lời cảm ơn. Chỉ dựng bằng text node + textContent. */
   var notes = { you: "bạn", self: "mình", arrive: COPY["default"].arrive, ended: false };
   // Khối Bức thư: ngữ cảnh điền mẫu thư (render() ghi đè khi có ?id=), mẫu từ letters.json
@@ -183,7 +166,7 @@
     notes.self = self;
     notes.arrive = c.arrive;
     renderNotes();
-    setHallText("closing", fill(c.closing, self, you));
+    setText("closing", fill(c.closing, self, you));
   }
 
   var persDone = false, persCbs = [];

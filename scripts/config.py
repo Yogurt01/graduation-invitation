@@ -12,10 +12,10 @@ END_UTC = "20261206T100000Z"     # 17:00 giờ Việt Nam
 START_LOCAL = "20261206T160000"
 END_LOCAL = "20261206T170000"
 TZ = "Asia/Ho_Chi_Minh"
-PLACE = "Sảnh I, Trường Đại học Khoa học Tự nhiên, 227 Nguyễn Văn Cừ, Quận 5, TP.HCM"
+PLACE = "HCMUS – Trường ĐH Khoa học Tự nhiên, 227 Nguyễn Văn Cừ, Quận 5, TP.HCM"
 MAP_QUERY = "Trường Đại học Khoa học Tự nhiên, 227 Nguyễn Văn Cừ, Quận 5, TP.HCM"
 DETAILS = (
-    "Đến trường thì gọi để được ra đón; ngồi chờ ở sảnh I. "
+    "Đến cổng trường thì gọi để được ra đón. "
     "Gửi xe: trong trường KHTN, TTTM Nowzone, Trường ĐH Sư phạm hoặc Trường THPT Lê Hồng Phong. "
     "Trang phục thoải mái, lịch sự."
 )

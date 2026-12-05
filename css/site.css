@@ -142,12 +142,6 @@ a { color: inherit; }
   letter-spacing: .1em;
   text-transform: uppercase;
 }
-/* Chữ "I" trong "Sảnh I": Cormorant có chân để không đọc thành "l".
-   1.18em = cap-height Be Vietnam Pro (0.74) / Cormorant (0.625). */
-.serif-i {
-  font: normal 600 1.18em/1 var(--serif);
-  text-transform: none;
-}
 .h2 {
   font: 400 54px/1.4 var(--script); /* Imperial Script: cao dấu chồng nên line-height >= 1.4 */
   color: var(--copper);

@@ -9,12 +9,12 @@ DTSTAMP:20261203T000000Z
 DTSTART:20261206T090000Z
 DTEND:20261206T100000Z
 SUMMARY:Lễ tốt nghiệp · Nguyễn Hữu Bền
-LOCATION:Sảnh I\, Trường Đại học Khoa học Tự nhiên\, 227 Ngu
- yễn Văn Cừ\, Quận 5\, TP.HCM
-DESCRIPTION:Đến trường thì gọi để được ra đón\; ngồi ch
- ờ ở sảnh I. Gửi xe: trong trường KHTN\, TTTM Nowzone\, Trườn
- g ĐH Sư phạm hoặc Trường THPT Lê Hồng Phong. Trang phục tho
- ải mái\, lịch sự.
+LOCATION:HCMUS – Trường ĐH Khoa học Tự nhiên\, 227 Nguyễn Văn
+  Cừ\, Quận 5\, TP.HCM
+DESCRIPTION:Đến cổng trường thì gọi để được ra đón. G
+ ửi xe: trong trường KHTN\, TTTM Nowzone\, Trường ĐH Sư phạm ho
+ ặc Trường THPT Lê Hồng Phong. Trang phục thoải mái\, lịch s
+ ự.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Ngày mai: Lễ tốt nghiệp · Nguyễn Hữu Bền
