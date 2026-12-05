@@ -154,12 +154,16 @@
     setText("invite", invite);
     setText("addr", addr);
 
-    // Màn mở đầu: "Gửi {name}, …" lấy cột name (đỏ), không có tên thì "Gửi bạn, …"
+    // Màn mở đầu: lấy từ cột greeting ("Gửi Hằng", "Kính gửi thầy An"...): phần sau "gửi" tô đỏ, kết thúc bằng ", …".
+    // Không có greeting dạng "… gửi X" thì dùng "Gửi {name}".
     var introEl = document.querySelector('[data-f="intro"]');
     if (introEl) {
-      var gname = str(guest.name, 60);
+      var gtxt = str(guest.greeting, 120).replace(/[,\s.…]+$/, "");
+      var gm = /^(.*?\bgửi\s+)(\S.*)$/i.exec(gtxt);
+      var gpre = gm ? gm[1] : "Gửi ";
+      var gname = gm ? gm[2] : str(guest.name, 60);
       introEl.textContent = "";
-      introEl.appendChild(document.createTextNode("Gửi "));
+      introEl.appendChild(document.createTextNode(gpre));
       if (gname) {
         var gs = document.createElement("span");
         gs.className = "name";
@@ -169,7 +173,7 @@
         introEl.appendChild(document.createTextNode("bạn"));
       }
       introEl.appendChild(document.createTextNode(", …"));
-      introEl.classList.toggle("is-long", ("Gửi " + (gname || "bạn") + ", …").length > 20); // tên dài thì hạ cỡ
+      introEl.classList.toggle("is-long", (gpre + (gname || "bạn") + ", …").length > 20); // tên dài thì hạ cỡ
     }
 
     mail.ctx = { addr: addr, you: you || "bạn", self: self };
