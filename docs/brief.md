@@ -29,7 +29,7 @@ Kết quả phỏng vấn Bước 1 (03/12/2026). Mục cuối liệt kê giả 
 | (không id / id sai) | Thân mời bạn | mình | Nguyễn Hữu Bền |
 
 - Cột `greeting` trong CSV ghi đè lời chào; cột tùy chọn `self` ghi đè đại từ (vd. "cháu" trong nhóm gia đình).
-- Cột `note`: lời nhắn riêng, tùy chọn, tối đa 40 chữ (make_links.py cảnh báo nếu vượt), hiện chữ nghiêng nhỏ dưới lời chào, không icon, không ngoặc kép.
+- Cột `note`: lời nhắn riêng, tùy chọn, tối đa 40 chữ (make_links.py cảnh báo nếu vượt), được thêm thành một đoạn trong thư riêng (trước lời kết).
 - `guests/<id>.json`: `{name, group, greeting, note?, self, you?, signature}`. Không chứa điện thoại/email.
 - Cột tùy chọn `you` (mọi nhóm): danh xưng người nhận. Để trống thì make_links.py tự suy từ chữ đầu của tên: "thầy …"/"cô …", "bác …", "chú …"…; "gia đình …" thành "cả nhà". Không suy được thì dùng mặc định: "thầy cô" (thayco), "người nhà" (giadinh), "cậu" (banrieng).
 - Nhóm `banrieng` (thêm 05/12/2026): bạn riêng, không thuộc nhóm bạn bè chung; thân thư giống `giadinh` ("… mong được đón {you} ở trường, cùng chụp vài tấm ảnh kỷ niệm."), xưng mình - cậu, ký "Bền".

@@ -882,7 +882,7 @@ html:not(.js) .mail { display: none; }
 .card__sign { margin-top: auto; align-self: flex-end; font: 400 44px/1.2 var(--script); color: var(--name-sheet); }
 .mail__letters { display: grid; justify-items: start; padding: 6px 0 0; }
 .card--a { rotate: -3deg; z-index: 2; }
-.card--b { rotate: 2.5deg; z-index: 1; justify-self: end; margin-top: -30px; }
+.card--b { rotate: 2.5deg; z-index: 1; justify-self: end; margin-top: -22px; padding-top: 38px; }
 
 /* Cụm ảnh deco trên tấm kính: hai cột so le, ảnh giữ nguyên tỉ lệ (không cắt), viền trắng mỏng như ảnh in */
 .mail__photos {
@@ -926,7 +926,7 @@ html:not(.js) .mail { display: none; }
   .card { width: 340px; min-height: 214px; padding: 28px 28px 20px; }
   .card__title { font-size: 46px; }
   .card--a { position: absolute; left: 0; top: 6px; }
-  .card--b { position: absolute; left: auto; right: 0; top: 272px; margin: 0; }
+  .card--b { position: absolute; left: auto; right: 0; top: 272px; margin: 0; padding-top: 28px; }
   .mail__photos { padding: 24px; gap: 18px; }
   .mail__col { gap: 18px; }
 }
