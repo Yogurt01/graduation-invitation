@@ -852,7 +852,7 @@ html:not(.js) .mail { display: none; }
   .card__title { font-size: 44px; }
   .card--b .card__title { font-size: 58px; }
   .card__teaser { font-size: 21px; }
-  .mail__photos { width: min(48vw, calc(82svh * .9)); padding: 24px; gap: 18px; }
+  .mail__photos { width: min(48vw, calc(82svh * .9)); padding: 20px; gap: 18px; }
   .mail__col { gap: 18px; }
   .mail__col--2 { padding-top: 34px; }
 }
