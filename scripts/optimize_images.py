@@ -34,7 +34,7 @@ OG = ROOT / "assets/og.jpg"
 # Chỗ dùng ảnh indi (tên không có đuôi)
 HERO = "indi_1"                    # hero + og.jpg
 ARCH = "indi_3"                    # khung vòm ở Hẹn gặp
-GRID = ["indi_2", "indi_4", "indi_5", "indi_6", "indi_7", "indi_8", "indi_9", "indi_13"]  # nền lưới Lời tri ân
+GRID = ["indi_2", "indi_4", "indi_5", "indi_6", "indi_7", "indi_8", "indi_9", "indi_13"]  # nền lưới Lời cảm ơn
 
 EXTS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
 AUDIO_EXTS = {".m4a", ".mp3", ".ogg", ".opus"}
@@ -259,7 +259,7 @@ def main():
         write(f"arch-{w}.webp", data)
         print(f"  arch-{w}.webp           {kb(len(data)):>9}  q{q}")
 
-    # --- Lưới nền Lời tri ân --------------------------------------------------
+    # --- Lưới nền Lời cảm ơn --------------------------------------------------
     grid = []
     print(f"\nLưới nền ({len(GRID)} ô vuông {GRID_W}px):")
     for i, stem in enumerate(GRID, 1):

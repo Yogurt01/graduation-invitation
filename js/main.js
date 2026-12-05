@@ -889,7 +889,7 @@
   function loadLetters() {
     return fetch("letters.json", { cache: "no-cache" })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d && d.letters && d.tri_an) mail.data = d; })
+      .then(function (d) { if (d && d.letters && d.cam_on) mail.data = d; })
       .catch(function () { /* không tải được: khối thư ẩn, cụm ảnh vẫn hiện */ });
   }
 
@@ -905,7 +905,7 @@
     if (mail.note && lines.length > 3) lines.splice(lines.length - 2, 0, mail.note);
     return lines;
   }
-  function thanksLines() { return mail.data.tri_an.split("\n"); }
+  function thanksLines() { return mail.data.cam_on.split("\n"); }
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -940,8 +940,13 @@
         var k = text.indexOf(mail.ctx.addr);
         if (k >= 0) parts = [{ t: text.slice(0, k) }, { t: mail.ctx.addr, c: "name" }, { t: text.slice(k + mail.ctx.addr.length) }];
       } else if (role === "li") {
-        var lab = text.slice(2, text.indexOf(","));
-        if (bold.indexOf(lab) >= 0) parts = [{ t: "– " }, { t: lab, c: "strong" }, { t: text.slice(2 + lab.length) }];
+        // in đậm cụm đối tượng được cảm ơn (ba mẹ, anh chị em, ...) xuất hiện sớm nhất trong dòng
+        var at = -1, lab = "";
+        bold.forEach(function (b) {
+          var k = text.indexOf(b);
+          if (k >= 0 && (at < 0 || k < at)) { at = k; lab = b; }
+        });
+        if (at >= 0) parts = [{ t: text.slice(0, at) }, { t: lab, c: "strong" }, { t: text.slice(at + lab.length) }];
       }
       parts.forEach(function (part) {
         if (!part.t) return;

@@ -81,4 +81,4 @@ Dòng cuối thay RSVP: "Đến được hay không, nhắn {self} một tiếng
 
 ## Thư theo nhóm (05/12)
 
-Nội dung thư dài nằm ở `letters.json` (không còn trong `js/main.js`): mẫu `banbe` (dùng chung cho `banrieng`), `anhchi`, `giadinh`, `thayco` và `tri_an` (chung cho mọi khách). Placeholder `{addr}`, `{you}`, `{self}`; đứng đầu câu thì tự viết hoa chữ đầu. Cột `name` của nhóm `anhchi` ghi dạng "anh …" / "chị …".
+Nội dung thư dài nằm ở `letters.json` (không còn trong `js/main.js`): mẫu `banbe` (dùng chung cho `banrieng`), `anhchi`, `giadinh`, `thayco` và `cam_on` (chung cho mọi khách). Placeholder `{addr}`, `{you}`, `{self}`; đứng đầu câu thì tự viết hoa chữ đầu. Cột `name` của nhóm `anhchi` ghi dạng "anh …" / "chị …".
