@@ -926,8 +926,8 @@ html.is-locked { overflow: hidden; }
 .modal:not(.is-in) .modal__xwrap { transition-delay: 0s; transition-duration: .15s; }
 .modal.x-fixed .modal__xwrap { position: fixed; left: auto; top: max(16px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); }
 .modal.x-fixed { padding-top: 72px; }
-.modal.x-fixed .modal__panel--letter .modal__body { max-height: calc(100dvh - 86px); }
-.modal.x-fixed .photo img { max-height: calc(100dvh - 86px); }
+.modal.x-fixed .modal__panel--letter .modal__body { max-height: min(86dvh, calc(100dvh - 86px)); }
+.modal.x-fixed .photo img { max-height: min(86dvh, calc(100dvh - 86px)); }
 .modal__x {
   position: relative;
   display: grid; place-items: center;
