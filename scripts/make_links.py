@@ -157,7 +157,7 @@ def main():
         data["self"] = r.get("self", "") or g["self"]
         # Danh xưng người nhận (mọi nhóm): cột you; để trống thì tự suy từ chữ đầu của tên
         # ("thầy …"/"cô …", "bác …", "gia đình …" -> "cả nhà"); không suy được thì dùng mặc định trong js/main.js
-        you = r.get("you", "") or infer_you(group, name, greeting)
+        you = r.get("you", "") or infer_you(group, name, greeting) or g.get("you", "")
         if group == "anhchi" and not re.match(r"^(anh|chị)\b", name, re.I):
             warns.append(f"Dòng {n} ({name}): nhóm anhchi nên ghi tên dạng 'anh …'/'chị …'")
         if not you and group == "giadinh":

@@ -36,6 +36,11 @@
     banrieng: {
       self: "mình",
       you: "cậu"
+    },
+    // Bạn cùng khóa K22: mình - cậu, câu ngắn giống bạn bè (self/you lấy từ guests/<id>.json nếu có)
+    k22: {
+      self: "mình",
+      you: "cậu"
     }
   };
 
