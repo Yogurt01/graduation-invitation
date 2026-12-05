@@ -368,6 +368,60 @@
       "src": "group_43.jpg",
       "focus": 50,
       "focusX": 50
+    },
+    {
+      "id": "strip-44",
+      "src": "group_44.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-45",
+      "src": "group_45.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-46",
+      "src": "group_46.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-47",
+      "src": "group_47.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-48",
+      "src": "group_48.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-49",
+      "src": "group_49.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-50",
+      "src": "group_50.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-51",
+      "src": "group_51.jpg",
+      "focus": 35,
+      "focusX": 50
+    },
+    {
+      "id": "strip-52",
+      "src": "group_52.jpg",
+      "focus": 35,
+      "focusX": 50
     }
   ],
   "deco": [

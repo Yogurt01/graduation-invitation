@@ -57,7 +57,7 @@ ROUND5_W = (480, 960)             # khung vòm 3:4.2, ảnh nguyên tỉ lệ g�
 GRID_W = 320                      # ô vuông
 # Ngân sách (KB)
 STRIP_FRAME_KB = 20
-STRIP_TOTAL_KB = 900              # mỗi bộ biến thể (360w hoặc 480w), 43 ảnh; chỉ tải khi dải phim sắp vào màn hình
+STRIP_TOTAL_KB = 1100             # mỗi bộ biến thể (360w hoặc 480w), 52 ảnh (~21 KB/ảnh); chỉ tải khi dải phim sắp vào màn hình
 HERO_KB = 150
 ROUND5_KB = 150
 GRID_KB = 16
@@ -286,8 +286,8 @@ def main():
         if not ap.is_file():
             sys.exit(f"Khung vòm: không thấy images/round5/{name} (đặt tên round5_1..5, xem docs/photos.md)")
         o = old.get(("round5", name), {})
-        fy = max(0, min(100, int(o.get("focus", d0["focus"]))))
-        fx = max(0, min(100, int(o.get("focusX", d0["focusX"]))))
+        ry = max(0, min(100, int(o.get("focus", d0["focus"]))))
+        rx = max(0, min(100, int(o.get("focusX", d0["focusX"]))))
         fit = o.get("fit", d0["fit"])
         fit = fit if fit in ("cover", "contain") else "cover"
         src_im = load(ap, color=True)
@@ -303,8 +303,8 @@ def main():
                 warns.append(f"{rid}-{w}.webp vượt {ROUND5_KB} KB")
             print(f"  {rid}-{w}.webp   {kb(len(data)):>9}  q{q}  {out.width}x{out.height}{flag}")
             dims = out.size if w == ROUND5_W[-1] else dims
-        print(f"    gốc {src_im.width}x{src_im.height}, tỉ lệ {src_im.width / src_im.height:.3f}; sáng TB {m0:.0f}" + (f" -> gamma {g:.2f}" if g != 1.0 else " (giữ nguyên)") + f"; focus {fy}/{fx} {fit}")
-        r5_out.append({"id": rid, "src": name, "w": dims[0], "h": dims[1], "focus": fy, "focusX": fx, "fit": fit, "alt": o.get("alt", d0["alt"])})
+        print(f"    gốc {src_im.width}x{src_im.height}, tỉ lệ {src_im.width / src_im.height:.3f}; sáng TB {m0:.0f}" + (f" -> gamma {g:.2f}" if g != 1.0 else " (giữ nguyên)") + f"; focus {ry}/{rx} {fit}")
+        r5_out.append({"id": rid, "src": name, "w": dims[0], "h": dims[1], "focus": ry, "focusX": rx, "fit": fit, "alt": o.get("alt", d0["alt"])})
 
     # --- Lưới nền Lời cảm ơn --------------------------------------------------
     grid = []

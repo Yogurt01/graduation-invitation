@@ -81,6 +81,15 @@
 | received_2327794987650089.jpeg | group_41.jpeg |
 | received_803364695865726.jpeg | group_42.jpeg |
 | z6808645041376_680d425f93e75b0ad03e2f2980d3ec35.jpg | group_43.jpg |
+| FB_IMG_1777854335895.jpg | group_44.jpg |
+| FB_IMG_1796417951562.jpg | group_45.jpg |
+| IMG_20230123_235439.jpg | group_46.jpg |
+| IMG_20230911_194340.jpg | group_47.jpg |
+| IMG_20230929_052114.jpg | group_48.jpg |
+| IMG_20261205_070615.jpg | group_49.jpg |
+| IMG_20261205_070634.jpg | group_50.jpg |
+| received_249341230775987.jpg | group_51.jpg |
+| received_966037192499983.jpg | group_52.jpg |
 
 ## 2. Ảnh group cho dải phim (khung 3:2)
 
@@ -131,14 +140,23 @@ Mỗi ảnh được cắt về 3:2 quanh điểm focus: `focus` = vị trí d�
 | group_41.jpeg | 3024×4032 | 0.75 | dọc | 50% | 65 | 50 |
 | group_42.jpeg | 4032×3024 | 1.33 | ngang | 11% | 60 | 50 |
 | group_43.jpg | 2560×1920 | 1.33 | ngang | 11% | 50 | 50 |
+| group_44.jpg | 1872×1403 | 1.33 | ngang | 11% | 35 | 50 |
+| group_45.jpg | 2048×1536 | 1.33 | ngang | 11% | 35 | 50 |
+| group_46.jpg | 1796×2556 | 0.70 | dọc | 53% | 35 | 50 |
+| group_47.jpg | 2568×1926 | 1.33 | ngang | 11% | 35 | 50 |
+| group_48.jpg | 2568×1926 | 1.33 | ngang | 11% | 35 | 50 |
+| group_49.jpg | 949×1280 | 0.74 | dọc | 51% | 35 | 50 |
+| group_50.jpg | 1924×2560 | 0.75 | dọc | 50% | 35 | 50 |
+| group_51.jpg | 1080×810 | 1.33 | ngang | 11% | 35 | 50 |
+| group_52.jpg | 4032×3024 | 1.33 | ngang | 11% | 35 | 50 |
 
 ### Ảnh dọc (để bạn quyết, chưa loại ảnh nào)
 
-group_23.jpg, group_24.jpg, group_25.jpg, group_29.jpg, group_38.jpeg, group_41.jpeg. Cả 6 ảnh bị cắt 50–56% khi về 3:2, chỉ còn nửa thân trên quanh mặt.
+group_23.jpg, group_24.jpg, group_25.jpg, group_29.jpg, group_38.jpeg, group_41.jpeg, group_46.jpg, group_49.jpg, group_50.jpg. Cả 9 ảnh bị cắt 50–56% khi về 3:2; ảnh mới (46, 49, 50) là ảnh gia đình chụp dọc, đầu mọi người vẫn nằm trong khung ở focus mặc định 35%.
 
 ### Ảnh bị cắt quá 40%
 
-Trùng đúng 6 ảnh dọc ở trên (không có ảnh ngang hay vuông nào vượt 40%: ảnh vuông cắt 33%, ảnh 16:9 cắt 16%).
+Trùng đúng 9 ảnh dọc ở trên (không có ảnh ngang hay vuông nào vượt 40%: ảnh vuông cắt 33%, ảnh 16:9 cắt 16%).
 
 Ghi chú thêm (chưa loại): `group_33` là ảnh chụp màn hình máy tính (đã chọn focus 20% để tránh thanh taskbar); `group_34`, `group_35` là ảnh selfie, mặt nằm thấp trong khung nên focus 100%; `group_1`, `group_3`, `group_13`, `group_28` là ảnh vuông cắt 33%.
 
@@ -147,15 +165,15 @@ Ghi chú thêm (chưa loại): `group_33` là ảnh chụp màn hình máy tính
 | Chỗ dùng | Ảnh | Ghi chú |
 |---|---|---|
 | Hero + `og.jpg` | indi_1 (1536×1024, ngang) | Bản dọc 9:16 cắt 576×1024, focus ngang 15% để lấy đầu, tay và hộp quà. Ảnh gốc chỉ 1536px nên bản dọc hơi mềm trên điện thoại màn lớn. Cắt dọc này cũng loại mẩu logo ở góc dưới phải ảnh. |
-| Khung vòm Hẹn gặp | indi_3 (dọc, mũ cử nhân, cười) | Cắt 8:9, focus dọc 30% giữ mũ và mặt. |
+| Khung vòm Hẹn gặp | 5 ảnh trong `images/round5` (round5_1..5) | Giữ màu, xuất nguyên tỉ lệ gốc 480w/960w; focus và fit từng ảnh ở `photos.json`, mục `round5`. Xem docs/design.md. |
 | Nền lưới Lời cảm ơn | indi_2, 4, 5, 6, 7, 8, 9, 13 | Ô vuông 320px, đen trắng mờ bằng CSS, mỗi ảnh có focus riêng để không cắt mất đầu. Lặp lại đến đủ 30 ô. |
 | Dải ảnh nền dưới bảng kính (khối thông tin) | indi_10 | Đã bỏ (khối Nhắn nhủ nay dùng nền trời sao), không còn sinh ảnh band. |
 | Chưa dùng | indi_11 (ảnh mờ chụp từ sau lưng), indi_12 (ảnh chụp màn hình máy ảnh) | Chất lượng/nội dung chưa hợp làm nền, bạn quyết. |
-| Dải phim | toàn bộ ảnh group (43 ảnh, 22 ảnh mỗi hàng) | Dải phim chỉ dùng ảnh group, không lẫn ảnh indi. |
+| Dải phim | toàn bộ ảnh group (52 ảnh, 26 ảnh mỗi hàng) | Dải phim chỉ dùng ảnh group, không lẫn ảnh indi. |
 
 ## 4. Kết quả chạy `optimize_images.py`
 
-Tổng `assets/photos/` + `og.jpg` ≈ 2.09 MB. Hero dọc 51 KB, hero ngang 66 / 123 KB, dải phim 43 ảnh: bộ 360w 652 KB, bộ 480w 845 KB (chỉ tải khi dải phim gần vào màn hình, tải lần đầu ≈ 131 KB gồm font).
+Tổng `assets/photos/` + `og.jpg` ≈ 4.5 MB (gồm deco, nền khảm, 5 ảnh round5). Hero dọc 51 KB, hero ngang 66 / 123 KB, dải phim 52 ảnh: bộ 360w 797 KB, bộ 480w 1038 KB (chỉ tải khi dải phim gần vào màn hình, tải lần đầu ≈ 140 KB gồm font).
 
 ## 5. Ảnh deco (có màu) và nền khảm
 
