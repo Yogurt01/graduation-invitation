@@ -56,10 +56,7 @@
   <noscript><style>.film { display: none; }</style></noscript>
 </head>
 <body>
-  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Thư mời">
-    <canvas class="sky" aria-hidden="true"></canvas>
-    <div class="intro__grain" aria-hidden="true"></div>
-    <svg class="seal-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <svg class="seal-defs" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
         <radialGradient id="seal-g" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#BE343B"/><stop offset=".55" stop-color="#A3242B"/><stop offset="1" stop-color="#7C1920"/></radialGradient>
         <filter id="seal-wax" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 -.5" result="speck"/><feComposite in="speck" in2="SourceGraphic" operator="in"/></filter>
@@ -79,6 +76,9 @@
         </g>
       </defs>
     </svg>
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Thư mời">
+    <canvas class="sky" aria-hidden="true"></canvas>
+    <div class="intro__grain" aria-hidden="true"></div>
     <div class="intro__stage">
       <p class="intro__greet" data-f="intro" data-personal>Gửi bạn, …</p>
       <div class="env__leave">
@@ -166,31 +166,33 @@
   </header>
 
   <main>
-    <section class="letter" aria-labelledby="greeting" data-personal>
-      <div class="wrap">
-        <h2 id="greeting" class="letter__greeting" data-f="greeting">Thân mời bạn,</h2>
-        <p class="letter__note" data-f="note" hidden></p>
-        <div class="letter__body" data-f="body">
-          <p>Mình tốt nghiệp rồi.</p>
-          <p>Chiều Chủ nhật này, mình muốn được gặp những người đã đi cùng mình suốt mấy năm qua. Ghé trường một lúc, chụp với mình vài tấm ảnh, vậy là đủ&nbsp;vui.</p>
+    <section class="mail" id="mail" aria-labelledby="mail-title">
+      <picture class="mail__bg" aria-hidden="true">
+        <source media="(orientation: portrait)" type="image/webp" srcset="assets/photos/mosaic-portrait.webp">
+        <img src="assets/photos/mosaic-landscape.webp" width="1400" height="840" alt="" loading="lazy" decoding="async">
+      </picture>
+      <div class="mail__veil" aria-hidden="true"></div>
+      <div class="mail__inner wrap">
+        <h2 id="mail-title" class="visually-hidden">Bức thư</h2>
+        <div class="mail__letters" hidden>
+          <button class="card paper card--a" type="button" data-open="letter" aria-haspopup="dialog">
+            <span class="card__title" data-f="cardtitle">Thân gửi, bạn</span>
+            <span class="card__sub" data-f="cardsub">Mình viết riêng cho bạn</span>
+            <span class="card__sign">Bền</span>
+            <svg class="mail__hand" viewBox="0 0 32 36" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <g class="hand__body"><use href="#hand-art" stroke="#0E0F0D" stroke-opacity=".5" stroke-width="3.6"/><use href="#hand-art" stroke="#EFE8D8" stroke-width="1.5"/></g>
+              <g class="hand__rays"><use href="#hand-rays" stroke="#0E0F0D" stroke-opacity=".5" stroke-width="3.6"/><use href="#hand-rays" stroke="#EFE8D8" stroke-width="1.5"/></g>
+            </svg>
+          </button>
+          <button class="card paper card--b" type="button" data-open="thanks" aria-haspopup="dialog">
+            <span class="card__title">Lời tri ân</span>
+            <span class="card__sub">Hữu Bền gửi đến mọi người</span>
+            <span class="card__sign">Bền</span>
+          </button>
         </div>
-        <p class="letter__sign" data-f="signature"><span class="name">Nguyễn Hữu Bền</span></p>
+        <div class="mail__photos" hidden></div>
       </div>
-    </section>
-
-
-    <section class="thanks" aria-labelledby="thanks-title">
-      <div class="thanks__bg" aria-hidden="true"></div>
-      <div class="wrap">
-        <article class="sheet">
-          <h2 id="thanks-title" class="h2 thanks__title">Lời tri ân</h2>
-          <p class="thanks__line">Cảm ơn bố mẹ đã luôn ở phía sau.</p>
-          <p class="thanks__line">Cảm ơn thầy cô đã kiên nhẫn chỉ dạy.</p>
-          <p class="thanks__line">Cảm ơn bạn bè đã đi cùng mình mấy năm qua.</p>
-          <p class="thanks__line">Tấm bằng này có phần của mọi người.</p>
-          <p class="thanks__sign"><span class="name">Bền</span></p>
-        </article>
-      </div>
+      <span class="mail__scroll" aria-hidden="true"><i></i></span>
     </section>
 
     <section class="meet on-dark" aria-labelledby="meet-title" data-target="2026-12-06T09:00:00Z">
@@ -281,5 +283,19 @@
       <p class="end__meta label"><span class="end__time">16:00</span> · 06.12.2026 · Sảnh&nbsp;<span class="serif-i">I</span></p>
     </div>
   </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal__veil"></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <button class="modal__x" type="button" aria-label="Đóng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17"/></svg>
+      </button>
+      <svg class="modal__hand" viewBox="0 0 32 36" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <g class="hand__body"><use href="#hand-art" stroke="#0E0F0D" stroke-opacity=".5" stroke-width="3.6"/><use href="#hand-art" stroke="#EFE8D8" stroke-width="1.5"/></g>
+        <g class="hand__rays"><use href="#hand-rays" stroke="#0E0F0D" stroke-opacity=".5" stroke-width="3.6"/><use href="#hand-rays" stroke="#EFE8D8" stroke-width="1.5"/></g>
+      </svg>
+      <div class="modal__body"></div>
+    </div>
+  </div>
 </body>
 </html>

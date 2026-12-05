@@ -12,52 +12,33 @@
    * ------------------------------------------------------------------ */
   var ID_RE = /^[a-z0-9-]{3,40}$/;
 
-  // Thân thư theo nhóm (docs/brief.md). {self}/{Self} = đại từ tự xưng; {you}/{You} = danh xưng người nhận.
+  // Câu ngắn theo nhóm (Nhắn nhủ, chân trang). Thư dài nằm ở letters.json. {self}/{Self} = đại từ tự xưng; {you}/{You} = danh xưng người nhận.
   var COPY = {
     "default": {
       self: "mình",
       you: "",
       greeting: "Thân mời bạn",
-      signature: "Nguyễn Hữu Bền",
-      body: [
-        "{Self} tốt nghiệp rồi.",
-        "Chiều Chủ nhật này, {self} muốn được gặp những người đã đi cùng {self} suốt mấy năm qua. Ghé trường một lúc, chụp với {self} vài tấm ảnh, vậy là đủ\u00a0vui."
-      ],
       arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh\u00a0I.",
       closing: "Đến được hay không, nhắn {self} một tiếng là\u00a0được."
     },
-    banbe: { signature: "Bền", you: "bạn" },
+    banbe: { you: "bạn" },
     // Anh chị khóa trên: em - anh/chị (danh xưng lấy từ chữ đầu của tên, xem defaultYou)
-    anhchi: { self: "em", you: "anh chị", signature: "Bền" },
+    anhchi: { self: "em", you: "anh chị" },
     thayco: {
       self: "em",
       you: "thầy cô",
-      signature: "Em, Nguyễn Hữu Bền",
-      body: [
-        "{Self} đã hoàn thành chương trình cử nhân.",
-        "Chiều Chủ nhật này, {self} rất mong được gặp {you} ở trường, để nói lời cảm ơn trực tiếp và chụp cùng nhau vài tấm ảnh."
-      ],
       arrive: "{You} đến trường thì gọi {self}, {self} ra đón ở\u00a0sảnh\u00a0I\u00a0ạ.",
       closing: "{You} có đến được không, nhắn {self} một\u00a0tiếng\u00a0ạ."
     },
     giadinh: {
       self: "con",
       you: "người nhà",
-      body: [
-        "{Self} tốt nghiệp rồi.",
-        "Chiều Chủ nhật này, {self} mong được đón {you} ở trường, cùng chụp vài tấm ảnh kỷ niệm."
-      ],
       arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh\u00a0I."
     },
     // Bạn riêng (không thuộc nhóm bạn bè chung): mình - cậu, thân thư như giadinh
     banrieng: {
       self: "mình",
-      you: "cậu",
-      signature: "Bền",
-      body: [
-        "{Self} tốt nghiệp rồi.",
-        "Chiều Chủ nhật này, {self} mong được đón {you} ở trường, cùng chụp vài tấm ảnh kỷ niệm."
-      ]
+      you: "cậu"
     }
   };
 
@@ -167,6 +148,8 @@
 
   /* Khối "Hẹn gặp": câu chữ theo {you}; hết giờ thì đổi sang lời cảm ơn */
   var meet = { you: "bạn", ended: false };
+  // Khối Bức thư: ngữ cảnh điền mẫu thư (render() ghi đè khi có ?id=), mẫu từ letters.json
+  var mail = { ctx: { addr: "bạn", you: "bạn", self: "mình" }, group: "banbe", note: "", data: null, opened: {}, built: false };
   function renderMeet() {
     var l2 = document.querySelector("[data-meet-l2]");
     if (l2) { // chỉ tô đỏ danh xưng {you}; dựng bằng createElement + textContent
@@ -186,9 +169,6 @@
     var self = guest.self || c.self;
     var you = guest.you || defaultYou(guest.group, guest.name, c.you);
 
-    var greeting = guest.greeting || c.greeting;
-    if (!/[,.:!?…]$/.test(greeting)) greeting += ",";
-    setNamed("greeting", greeting, guestNames(guest.name || ""));
     // Hero: "Thân mời," / "Kính mời," và cách gọi khách (cột addr; trống thì theo nhóm)
     var gnm = str(guest.name, 60);
     var plain = guest.group === "thayco" || guest.group === "giadinh" || guest.group === "anhchi";
@@ -215,19 +195,9 @@
       introEl.classList.toggle("is-long", ("Gửi " + (gname || "bạn") + ", …").length > 20); // tên dài thì hạ cỡ
     }
 
-    var note = setText("note", guest.note || "");
-    if (note) note.hidden = !guest.note;
-
-    var body = document.querySelector('[data-f="body"]');
-    if (body) {
-      body.textContent = "";
-      c.body.forEach(function (line) {
-        var p = document.createElement("p");
-        p.textContent = fill(line, self, you);
-        body.appendChild(p);
-      });
-    }
-    setNamed("signature", guest.signature || c.signature, HOST_NAMES);
+    mail.ctx = { addr: addr, you: you || "bạn", self: self };
+    mail.group = guest.group;
+    mail.note = guest.note || "";
     meet.you = you || "bạn";
     renderMeet();
     setHallText("arrive", fill(c.arrive, self, you));
@@ -392,42 +362,6 @@
       io.observe(box);
     } else {
       loadImg(img);
-    }
-  }
-
-  function buildThanksBg() {
-    var bg = document.querySelector(".thanks__bg");
-    if (!bg || !photos) return;
-    // Ô vuông từ ảnh indi (grid-NN); thiếu thì dùng ảnh dải phim
-    var grid = (photos.grid || []).filter(function (p) { return p && /^grid-\d{2}$/.test(p.id); });
-    var list = grid.length ? grid : (photos.strip || []).filter(function (p) { return p && /^strip-\d{2,3}$/.test(p.id); });
-    if (!list.length) return;
-    var gs = grid.length ? "-320.webp" : "-360.webp";
-    bg.textContent = "";
-    for (var i = 0; i < 30; i++) {
-      var p = list[i % list.length];
-      var v = VARIANTS[(i * 5 + 1) % VARIANTS.length];
-      var cell = document.createElement("div");
-      var img = document.createElement("img");
-      img.alt = "";
-      img.decoding = "async";
-      img.width = 360;
-      img.height = 240;
-      img.style.transformOrigin = v[0];
-      img.style.transform = "scale(" + v[1] + ")";
-      img.setAttribute("data-src", "assets/photos/" + p.id + gs);
-      img.setAttribute("data-srcset", "assets/photos/" + p.id + gs + (grid.length ? " 320w" : " 360w"));
-      cell.appendChild(img);
-      bg.appendChild(cell);
-    }
-    var load = function () { bg.querySelectorAll("img[data-src]").forEach(loadImg); };
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        if (entries.some(function (e) { return e.isIntersecting; })) { load(); io.disconnect(); }
-      }, { rootMargin: "600px 0px" });
-      io.observe(bg.parentNode);
-    } else {
-      load();
     }
   }
 
@@ -917,9 +851,8 @@
    *    Chỉ ẩn khi <html class="js">; lỗi thì gỡ hết lớp .rv để nội dung hiện bình thường.
    * ------------------------------------------------------------------ */
   var REVEAL = [
-    ".letter__greeting", ".letter__note", ".letter__body p", ".letter__sign",
     ".slate > div", ".info .actions > *",
-    ".sheet", ".thanks__title", ".thanks__line", ".thanks__sign",
+    ".mail__letters", ".mail__photos",
     ".meet__l1", ".meet__l2", ".arch", ".meet__clock", ".meet__line",
     ".film__head", ".film__rows",
     ".route .h2", ".route__addr", ".route .actions > *", ".route__parking-title", ".parking li",
@@ -1040,6 +973,332 @@
   }
 
   /* ------------------------------------------------------------------
+   * 7b. Khối "Bức thư": hai lá thư rút gọn + cụm ảnh deco; bấm để phóng to (FLIP), thư được đánh máy từng ký tự
+   * ------------------------------------------------------------------ */
+  var segmenter = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter("vi", { granularity: "grapheme" }) : null;
+  function graphemes(text) {
+    text = text.normalize("NFC");
+    if (segmenter) return Array.from(segmenter.segment(text), function (x) { return x.segment; });
+    return Array.from(text);
+  }
+
+  function loadLetters() {
+    return fetch("letters.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.letters && d.tri_an) mail.data = d; })
+      .catch(function () { /* không tải được: khối thư ẩn, cụm ảnh vẫn hiện */ });
+  }
+
+  function letterTemplate(group) {
+    var d = mail.data;
+    var key = (d.alias && Object.prototype.hasOwnProperty.call(d.alias, group)) ? d.alias[group] : group;
+    return Object.prototype.hasOwnProperty.call(d.letters, key) ? d.letters[key] : d.letters.banbe;
+  }
+
+  // Các dòng của thư đã điền. Có lời nhắn riêng (cột note) thì thêm một đoạn trước lời kết.
+  function personalLines() {
+    var lines = fillLetter(letterTemplate(mail.group), mail.ctx).split("\n");
+    if (mail.note && lines.length > 3) lines.splice(lines.length - 2, 0, mail.note);
+    return lines;
+  }
+  function thanksLines() { return mail.data.tri_an.split("\n"); }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // Dựng thân thư: bản đọc cho trình đọc màn hình (đủ chữ, có sẵn) + bản hiển thị aria-hidden gồm từng grapheme
+  // (visibility: hidden, bố cục cuối cùng có ngay từ đầu nên không giật khi gõ). Trả về {root, typed, chars}.
+  function buildLetter(lines, kind) {
+    var root = el("div", "letter");
+    var sr = el("div", "visually-hidden");
+    var typed = el("div", "letter__typed");
+    typed.setAttribute("aria-hidden", "true");
+    var chars = [];
+    var bold = (mail.data.bold || []);
+    var n = lines.length;
+
+    lines.forEach(function (text, i) {
+      var role = i === 0 ? "hello" : i === n - 1 ? "sign" : i === n - 2 ? "close" : /^–\s/.test(text) ? "li" : "p";
+      var tag = role === "hello" ? "h2" : "p";
+      var cls = role === "hello" ? "letter__hello" : role === "sign" ? "letter__sign" : role === "close" ? "letter__close" : role === "li" ? "letter__li" : "";
+      var plain = el(role === "hello" ? "h2" : "p", null, text);
+      if (role === "hello") plain.id = "modal-title";
+      sr.appendChild(plain);
+
+      var line = el(tag, cls);
+      // Phần cần tô: tên người nhận trong lời chào (đỏ), nhãn in đậm của dòng "– Ba mẹ, ..."
+      var parts = [{ t: text, c: null }];
+      if (role === "hello" && kind === "personal" && mail.ctx.addr) {
+        var k = text.indexOf(mail.ctx.addr);
+        if (k >= 0) parts = [{ t: text.slice(0, k) }, { t: mail.ctx.addr, c: "name" }, { t: text.slice(k + mail.ctx.addr.length) }];
+      } else if (role === "li") {
+        var lab = text.slice(2, text.indexOf(","));
+        if (bold.indexOf(lab) >= 0) parts = [{ t: "– " }, { t: lab, c: "strong" }, { t: text.slice(2 + lab.length) }];
+      }
+      parts.forEach(function (part) {
+        if (!part.t) return;
+        var host = part.c === "strong" ? el("strong") : part.c === "name" ? el("span", "name") : line;
+        if (host !== line) line.appendChild(host);
+        graphemes(part.t).forEach(function (g) {
+          if (/^\s+$/.test(g)) {
+            host.appendChild(document.createTextNode(" "));
+            if (chars.length) chars[chars.length - 1].brk = true;
+            return;
+          }
+          var c = el("span", "ch", g);
+          host.appendChild(c);
+          chars.push({ el: c, g: g, line: i, brk: false });
+        });
+      });
+      if (chars.length) chars[chars.length - 1].brk = true;
+      typed.appendChild(line);
+    });
+    root.appendChild(sr);
+    root.appendChild(typed);
+    return { root: root, typed: typed, chars: chars };
+  }
+
+  var modal = { open: false, opener: null, typer: null, closing: false };
+
+  function lockPage(on) {
+    var h = doc;
+    if (on) {
+      var sbw = window.innerWidth - h.clientWidth;
+      if (sbw > 0) h.style.paddingRight = sbw + "px";
+      h.classList.add("is-locked");
+    } else {
+      h.classList.remove("is-locked");
+      h.style.paddingRight = "";
+    }
+  }
+
+  // FLIP: transform đưa panel về đúng vị trí, kích thước, độ nghiêng của phần tử gốc (tâm trùng tâm, scale theo kích thước bố cục)
+  function flipFrom(panel, opener) {
+    var a = opener.getBoundingClientRect();
+    var b = panel.getBoundingClientRect();
+    var rot = parseFloat(getComputedStyle(opener).rotate) || 0;
+    var sx = (opener.offsetWidth || a.width) / b.width;
+    var sy = (opener.offsetHeight || a.height) / b.height;
+    var dx = (a.left + a.width / 2) - (b.left + b.width / 2);
+    var dy = (a.top + a.height / 2) - (b.top + b.height / 2);
+    return "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px) rotate(" + rot + "deg) scale(" + sx.toFixed(4) + "," + sy.toFixed(4) + ")";
+  }
+
+  function openModal(kind, opener, fill) {
+    if (modal.open) return;
+    modal.open = true;
+    modal.opener = opener;
+    modal.closing = false;
+    var box = document.getElementById("modal");
+    var panel = box.querySelector(".modal__panel");
+    var body = box.querySelector(".modal__body");
+    var reduce = reduceMQ.matches;
+
+    box.classList.remove("is-in", "is-typed");
+    panel.className = "modal__panel modal__panel--" + kind + (kind === "letter" ? " paper" : "");
+    panel.style.transition = "none";
+    panel.style.transform = "none";
+    body.textContent = "";
+    var info = fill(body) || {};
+    box.hidden = false;
+    lockPage(true);
+    setInert(true);
+    mailEl.classList.add("is-opened");
+    try { panel.focus({ preventScroll: true }); } catch (e) {}
+
+    if (!reduce) {
+      panel.style.transform = flipFrom(panel, opener);
+      void panel.offsetWidth;                                  // chốt trạng thái đầu rồi mới chạy
+      panel.style.transition = "transform .5s cubic-bezier(.2, .8, .2, 1)";
+      panel.style.transform = "none";
+    }
+    requestAnimationFrame(function () { box.classList.add("is-in"); });
+    if (info.start) {
+      modal.typer = null;
+      setTimeout(function () { if (modal.open && !modal.closing) info.start(); }, reduce ? 0 : 520);
+    }
+  }
+
+  function closeModal() {
+    if (!modal.open || modal.closing) return;
+    modal.closing = true;
+    var box = document.getElementById("modal");
+    var panel = box.querySelector(".modal__panel");
+    var opener = modal.opener;
+    if (modal.typer) modal.typer.stop();
+    modal.typer = null;
+    var reduce = reduceMQ.matches;
+    box.classList.remove("is-in");
+    if (!reduce && opener && document.body.contains(opener)) {
+      panel.style.transition = "transform .5s cubic-bezier(.4, 0, .2, 1)";
+      panel.style.transform = flipFrom(panel, opener);
+    }
+    setTimeout(function () {
+      box.hidden = true;
+      box.querySelector(".modal__body").textContent = "";
+      panel.style.transition = "none";
+      panel.style.transform = "none";
+      lockPage(false);
+      setInert(false);
+      modal.open = false;
+      modal.closing = false;
+      try { if (opener) opener.focus({ preventScroll: true }); } catch (e) {}
+    }, reduce ? 0 : 500);
+  }
+
+  // Đánh máy: ~22ms/ký tự, nghỉ 250ms sau dấu chấm cuối câu, thêm nghỉ ngắn khi xuống đoạn; chạm vào thư = hiện hết ngay
+  function typeLetter(built, scroller, onDone) {
+    var chars = built.chars, i = 0, timer = 0, manual = false, ended = false;
+    function end() {
+      if (ended) return;
+      ended = true;
+      clearTimeout(timer);
+      built.typed.classList.add("is-done");
+      onDone();
+    }
+    function step() {
+      if (i >= chars.length) { end(); return; }
+      var c = chars[i++];
+      c.el.classList.add("on");
+      if (!manual) {
+        var r = c.el.getBoundingClientRect(), sr = scroller.getBoundingClientRect();
+        if (r.bottom > sr.bottom - 24) scroller.scrollTop += r.bottom - sr.bottom + 72;
+      }
+      var d = 22;
+      if (c.g === "." && c.brk) d = 250;
+      else if (c.brk && i < chars.length && chars[i].line !== c.line) d = 140;
+      timer = setTimeout(step, d);
+    }
+    scroller.addEventListener("wheel", function () { manual = true; }, { passive: true });
+    scroller.addEventListener("touchmove", function () { manual = true; }, { passive: true });
+    var api = { stop: function () { ended = true; clearTimeout(timer); }, finish: end };
+    step();
+    return api;
+  }
+
+  function openLetter(kind, opener) {
+    var lines = kind === "personal" ? personalLines() : thanksLines();
+    var key = kind;
+    openModal("letter", opener, function (body) {
+      var built = buildLetter(lines, kind);
+      body.appendChild(built.root);
+      built.root.setAttribute("tabindex", "0");
+      var seen = !!mail.opened[key];
+      mail.opened[key] = true;
+      if (seen || reduceMQ.matches || !built.chars.length) {
+        built.typed.classList.add("is-done");
+        return null;
+      }
+      return {
+        start: function () {
+          var box = document.getElementById("modal");
+          modal.typer = typeLetter(built, built.root, function () { box.classList.add("is-typed"); });
+          built.root.addEventListener("click", function () { if (modal.typer) modal.typer.finish(); });
+        }
+      };
+    });
+  }
+
+  function openPhoto(p, opener) {
+    openModal("photo", opener, function (body) {
+      var frame = el("div", "photo");
+      var img = el("img");
+      img.alt = p.alt || "";
+      img.width = p.lw || 1067;
+      img.height = p.lh || 1600;
+      img.src = "assets/photos/" + p.id + "-600.webp";           // bản nhỏ đã có trong bộ nhớ đệm, thay bằng bản 1600 khi tải xong
+      var big = new Image();
+      big.onload = function () { if (modal.open) img.src = big.src; };
+      big.src = "assets/photos/" + p.id + "-1600.webp";
+      frame.appendChild(img);
+      body.appendChild(frame);
+      return null;
+    });
+  }
+
+  function setupModal() {
+    var box = document.getElementById("modal");
+    if (!box) return;
+    box.querySelector(".modal__x").addEventListener("click", closeModal);
+    box.addEventListener("click", function (e) {
+      if (e.target === box || e.target.classList.contains("modal__veil")) closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!modal.open) return;
+      if (e.key === "Escape") { e.preventDefault(); closeModal(); return; }
+      if (e.key !== "Tab") return;
+      var f = [].filter.call(box.querySelectorAll("button, [tabindex='0']"), function (x) { return !x.hidden && x.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1], act = document.activeElement;
+      if (e.shiftKey && (act === first || act === box.querySelector(".modal__panel"))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && act === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
+  var mailEl = document.getElementById("mail");
+
+  function buildMail() {
+    if (!mailEl || mail.built || !photos) return;
+    if (!persDone || !mail.dataReady) return;
+    mail.built = true;
+
+    // Lá thư
+    var letters = mailEl.querySelector(".mail__letters");
+    if (letters && mail.data) {
+      var tpl = letterTemplate(mail.group).split("\n")[0];
+      var prefix = tpl.split("{addr}")[0].trim() || "Thân gửi";
+      var title = mailEl.querySelector('[data-f="cardtitle"]');
+      title.textContent = prefix + ", ";
+      var nm = el("span", "name", mail.ctx.addr);
+      title.appendChild(nm);
+      mailEl.querySelector('[data-f="cardsub"]').textContent = fillLetter("{self} viết riêng cho {you}", mail.ctx);
+      letters.hidden = false;
+      var ca = letters.querySelector('[data-open="letter"]');
+      var cb = letters.querySelector('[data-open="thanks"]');
+      ca.addEventListener("click", function () { openLetter("personal", ca); });
+      cb.addEventListener("click", function () { openLetter("thanks", cb); });
+    }
+
+    // Cụm ảnh deco: to nhỏ theo thứ tự (lớn, vừa, nhỏ...), ưu tiên ảnh dọc cho ô lớn/vừa; ảnh giữ nguyên tỉ lệ
+    var cluster = mailEl.querySelector(".mail__photos");
+    var list = (photos.deco || []).filter(function (p) { return p && /^deco-\d{1,2}$/.test(p.id) && p.w > 0 && p.h > 0; });
+    if (cluster && list.length) {
+      var order = list.map(function (p, i) { return { p: p, i: i }; });
+      order.sort(function (a, b) { return (b.p.h / b.p.w) - (a.p.h / a.p.w) || a.i - b.i; });
+      var cols = [el("div", "mail__col mail__col--1"), el("div", "mail__col mail__col--2")];
+      var SIZES = ["l", "m", "s"], ROT = [-2, 1.8, 2.6, -1.6, 2, -2.4];
+      order.forEach(function (o, k) {
+        var p = o.p;
+        var b = el("button", "ph ph--" + SIZES[Math.min(k, 2)]);
+        b.type = "button";
+        b.setAttribute("aria-haspopup", "dialog");
+        b.style.setProperty("--i", String(k % 4));
+        b.style.setProperty("--rot", ROT[k % ROT.length] + "deg");
+        b.style.setProperty("--bdel", (-k * 1.3) + "s");
+        var im = el("img");
+        im.alt = p.alt || "";
+        im.width = p.w;
+        im.height = p.h;
+        im.loading = "lazy";
+        im.decoding = "async";
+        im.src = "assets/photos/" + p.id + "-600.webp";
+        b.appendChild(im);
+        b.addEventListener("click", function () { openPhoto(p, b); });
+        cols[k % 2].appendChild(b);
+      });
+      cols.forEach(function (c) { if (c.children.length) cluster.appendChild(c); });
+      if (cols[1].children.length === 0) { cluster.style.maxWidth = "360px"; cluster.style.marginInline = "auto"; }
+      cluster.hidden = false;
+    }
+    if (letters && letters.hidden && cluster && cluster.hidden) mailEl.hidden = true;
+    watchRunning(mailEl);
+  }
+
+  /* ------------------------------------------------------------------
    * 8. Khởi động
    * ------------------------------------------------------------------ */
   try { setupIntro(); } catch (e) { // lỗi bất ngờ: bỏ màn mở đầu, hiện trang bình thường
@@ -1048,6 +1307,9 @@
     releaseGate();
   }
   personalize();
+  loadLetters().then(function () { mail.dataReady = true; buildMail(); });
+  whenPersonalized(buildMail);
+  setupModal();
   setupCountdown();
   setupMeetSky();
   setupCopy();
@@ -1069,7 +1331,7 @@
         hero.style.setProperty("--hero-x", fx + "%");
       }
       buildFilm();
-      buildThanksBg();
+      buildMail();
       buildInfoPhoto();
       if (photos.audio) setupMusic(photos.audio);
     });

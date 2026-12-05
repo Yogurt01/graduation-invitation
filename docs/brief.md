@@ -24,6 +24,7 @@ Kết quả phỏng vấn Bước 1 (03/12/2026). Mục cuối liệt kê giả 
 | `thayco` | Kính gửi thầy/cô {name} | em | Em, Nguyễn Hữu Bền |
 | `giadinh` | Gửi {name} | con | Nguyễn Hữu Bền |
 | `banbe` | Gửi {name} | mình | Bền |
+| `anhchi` (anh chị khóa trên, thêm 05/12) | Thân gửi {name} | em (gọi người nhận là "anh"/"chị" theo chữ đầu của tên) | Bền |
 | `banrieng` (bạn riêng) | Gửi {given} | mình (gọi người nhận là "cậu") | Bền |
 | (không id / id sai) | Thân mời bạn | mình | Nguyễn Hữu Bền |
 
@@ -76,3 +77,8 @@ Dòng cuối thay RSVP: "Đến được hay không, nhắn {self} một tiếng
 - Tự xưng nhóm `giadinh` mặc định "con".
 - Năm học / số năm không ghi (tránh sai).
 - BASE_URL: `https://yogurt01.github.io/<repo>/`, sửa sau khi tạo repo.
+
+
+## Thư theo nhóm (05/12)
+
+Nội dung thư dài nằm ở `letters.json` (không còn trong `js/main.js`): mẫu `banbe` (dùng chung cho `banrieng`), `anhchi`, `giadinh`, `thayco` và `tri_an` (chung cho mọi khách). Placeholder `{addr}`, `{you}`, `{self}`; đứng đầu câu thì tự viết hoa chữ đầu. Cột `name` của nhóm `anhchi` ghi dạng "anh …" / "chị …".
