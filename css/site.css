@@ -894,11 +894,6 @@ html:not(.js) .mail { display: none; }
 .mail .hand__rays { animation: rays 2.5s ease-out infinite; animation-play-state: paused; }
 .mail.is-running .hand__body, .mail.is-running .hand__rays { animation-play-state: running; }
 
-/* Cuối khối: gợi ý cuộn (vạch + chấm sáng, không chữ) */
-.mail__scroll { position: absolute; left: 50%; bottom: 20px; width: 1px; height: 40px; margin-left: -.5px; background: rgba(29, 31, 27, .35); }
-.mail__scroll i { position: absolute; left: -1.5px; top: 0; width: 4px; height: 4px; border-radius: 50%; background: var(--fg); box-shadow: 0 0 5px rgba(29, 31, 27, .5); animation: scroll-dot 2s ease-in-out infinite; animation-play-state: paused; }
-.mail.is-running .mail__scroll i { animation-play-state: running; }
-
 /* ---------- Hộp xem phóng to (lá thư, ảnh) ----------
    FLIP: js/main.js đặt transform từ vị trí phần tử gốc rồi chạy về none (500ms). Nền phủ rgba(0,0,0,.72) + blur(4px). */
 html.is-locked { overflow: hidden; }
@@ -1209,8 +1204,8 @@ html:not(.memory) .film { display: none; }
   .film__row .film__track { height: calc(var(--frame-h) + 2 * var(--rail)); }
   .frame { scroll-snap-align: start; }
   .gbtn { transition: none; }
-  .card, .ph, .card--a::after, .ph::after, .mail .hand__body, .mail .hand__rays, .mail__scroll i, .hero__scroll i { animation: none !important; }
-  .mail__scroll i, .hero__scroll i { top: 18px; }
+  .card, .ph, .card--a::after, .ph::after, .mail .hand__body, .mail .hand__rays, .hero__scroll i { animation: none !important; }
+  .hero__scroll i { top: 18px; }
   .mail__hand { display: none; }
   .modal__veil, .modal__body, .modal__xwrap { transition: none !important; }
   .modal.is-typed .modal__x::after, .modal.is-typed .modal__hand, .modal.is-typed .modal__hand * { animation: none !important; }
