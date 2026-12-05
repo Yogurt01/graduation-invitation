@@ -409,7 +409,7 @@ a { color: inherit; }
 .seal-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .seal__half--l { clip-path: inset(-10% 50% -10% -10%); }
 .seal__half--r { clip-path: inset(-10% -10% -10% 50%); }
-.seal__hand { position: absolute; left: 68%; top: 70%; width: 46px; height: 52px; opacity: 0; overflow: visible; }
+.seal__hand { position: absolute; left: 68%; top: 70%; width: 54px; height: 61px; opacity: 0; overflow: visible; }
 
 /* Gợi ý bấm (sau khi dòng chào viết xong): con dấu thở nhẹ, sóng lan, bàn tay nét viền gõ xuống 6px, 5 tia lóe ra rồi tắt, lặp mỗi 1.8s */
 .is-hint .seal__half { animation: breathe 1.8s ease-in-out infinite; }
@@ -654,12 +654,12 @@ a { color: inherit; }
   position: relative;
   margin-top: 2px;
   padding-bottom: 14px;
-  font: 400 clamp(42px, 5vw, 60px)/1.35 var(--script);
+  font: 400 clamp(48px, 5vw, 60px)/1.3 var(--script);
   color: var(--name);
   text-wrap: balance;
 }
 .hero__addr, .hero__name { text-shadow: 0 0 14px rgba(14, 15, 13, .75), 0 1px 2px rgba(14, 15, 13, .6); }
-.hero__addr::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 2px; background: var(--name); }
+.hero__addr::after { content: ""; position: absolute; left: .3em; bottom: 0; width: 56px; height: 2px; background: var(--name); }
 .hero__small { margin-top: 18px; text-wrap: balance; }
 .hero__name {
   margin-top: 4px;
@@ -878,7 +878,7 @@ html:not(.js) .mail { display: none; }
 .card:focus-visible { outline: 2px solid var(--copper); outline-offset: 6px; }
 .card__title { font: 400 40px/1.25 var(--script); color: var(--sheet-ink); text-wrap: balance; }
 .card__title .name { display: block; color: var(--name-sheet); }
-.card__sub { font: 400 16px/1.6 var(--sans); color: var(--sheet-muted); }
+.card__sub { font: 400 16px/1.6 var(--sans); color: var(--sheet-muted); text-wrap: balance; }
 .card__sign { margin-top: auto; align-self: flex-end; font: 400 44px/1.2 var(--script); color: var(--name-sheet); }
 .mail__letters { display: grid; justify-items: start; padding: 6px 0 0; }
 .card--a { rotate: -3deg; z-index: 2; }
@@ -961,7 +961,7 @@ html:not(.js) .mail { display: none; }
 @keyframes ring-a { 0% { --ang: 0deg; opacity: 1; } 68% { --ang: 360deg; opacity: 1; } 72%, 100% { --ang: 360deg; opacity: 0; } }
 @keyframes ring-p { 0% { --ang: 0deg; opacity: 1; } 24% { --ang: 360deg; opacity: 1; } 26%, 100% { --ang: 360deg; opacity: 0; } }
 
-.mail__hand { position: absolute; right: 96px; bottom: 6px; z-index: 3; width: 40px; height: 46px; pointer-events: none; overflow: visible; }
+.mail__hand { position: absolute; right: 120px; bottom: 4px; z-index: 3; width: 40px; height: 46px; pointer-events: none; overflow: visible; }
 .mail.is-opened .mail__hand { display: none; }
 .hand__rays { transform-origin: 13px 10px; opacity: 0; }
 .mail .hand__body { animation: tap 2.5s ease-in-out infinite; animation-play-state: paused; }
@@ -1009,7 +1009,7 @@ html.is-locked { overflow: hidden; }
 .modal__panel--photo .modal__x { color: #fff; background: rgba(0, 0, 0, .45); border-color: rgba(255, 255, 255, .85); }
 .modal__x::after { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; border: 1.5px solid #A3242B; opacity: 0; pointer-events: none; }
 .modal.is-typed .modal__x::after { animation: ripple 1.2s ease-out 2; }
-.modal__hand { position: absolute; z-index: 4; top: 41px; right: 6px; width: 40px; height: 46px; pointer-events: none; overflow: visible; opacity: 0; }
+.modal__hand { position: absolute; z-index: 4; top: 52px; right: 6px; width: 40px; height: 46px; pointer-events: none; overflow: visible; opacity: 0; }
 .modal.is-typed .modal__hand { animation: hand-x 2.6s ease-in-out forwards; }
 .modal.is-typed .modal__hand .hand__body { animation: tap-up 1.3s ease-in-out 2; }
 .modal.is-typed .modal__hand .hand__rays { animation: rays 1.3s ease-out 2; }
@@ -1017,10 +1017,11 @@ html.is-locked { overflow: hidden; }
 @keyframes tap-up { 0%, 100% { transform: translateY(0); } 25% { transform: translateY(-6px); } 50% { transform: translateY(0); } }
 
 /* Lá thư mở: giấy, chữ thân thư dùng Charm, cuộn bên trong nếu dài */
-.letter { position: relative; flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 40px 36px 32px; -webkit-overflow-scrolling: touch; }
+.letter { position: relative; flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 40px 36px 48px; -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent); }
 .letter:focus-visible { outline: 2px solid var(--copper); outline-offset: -4px; }
 .letter__hello { margin: 0 56px 12px 0; font: 400 clamp(38px, 6vw, 52px)/1.3 var(--script); color: var(--sheet-ink); }
-.letter__hello .name { color: var(--name-sheet); }
+.letter__hello .name { color: var(--name-sheet); white-space: nowrap; }
 .letter p { margin: 0 0 14px; font: 400 clamp(19px, 2.6vw, 22px)/1.6 var(--charm); color: var(--sheet-ink); text-wrap: pretty; }
 .letter p.letter__li { padding-left: 1.1em; text-indent: -1.1em; margin-bottom: 10px; }
 .letter p.letter__close { margin-top: 20px; margin-bottom: 0; }
