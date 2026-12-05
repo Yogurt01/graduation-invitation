@@ -1,6 +1,6 @@
 # Ảnh
 
-Ảnh gốc nằm trong `images/` (đã đưa vào `.gitignore`, không commit). `python3 scripts/optimize_images.py` đọc `images/indi` và `images/group`, ghi ra `assets/photos/` (có commit).
+Ảnh gốc nằm trong `images/` (đã đưa vào `.gitignore`, không commit). `python3 scripts/optimize_images.py` đọc `images/indi`, `images/group` và `images/round5`, ghi ra `assets/photos/` (có commit).
 
 ## 1. Bảng tên cũ → tên mới
 
@@ -23,6 +23,16 @@
 | retouch_2025091923360569.jpg | indi_13.jpg |
 | indi_1.png | indi_1.png (giữ nguyên) |
 | indi_2.png | indi_2.png (giữ nguyên) |
+
+### images/round5/ (trình chiếu khung vòm)
+
+| Tên cũ | Tên mới |
+|---|---|
+| DSC04995.JPG | round5_1.jpg |
+| IMG_20230504_225659.jpg | round5_2.jpg |
+| indi_12.jpg | round5_3.jpg |
+| mrousavy9198742835365363274.jpg | round5_4.jpg |
+| received_1282852074008588.jpg | round5_5.jpg |
 
 ### images/group/
 
