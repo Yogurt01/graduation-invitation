@@ -471,7 +471,7 @@ a { color: inherit; }
   -webkit-tap-highlight-color: transparent;
 }
 .music { transition: opacity .25s ease; }
-.music.is-dim { opacity: .35; }   /* đang nằm trên đồng hồ đếm ngược: mờ để không che số */
+.music.is-dim { opacity: .35; pointer-events: none; }   /* đang nằm trên nội dung quan trọng (data-avoid-music): mờ, không chặn bấm phần tử bên dưới */
 .music:focus-visible { outline-color: var(--copper); }
 .music__bars { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
 .music__bars i {
@@ -619,6 +619,10 @@ a { color: inherit; }
   padding-bottom: calc(72px + var(--sab));
 }
 .hero__text { display: flex; flex-direction: column; align-items: flex-start; }
+/* Điện thoại hẹp: chừa chỗ cho nút nhạc (44px + lề 16px + 8px) ở phía phải khối chữ; tên tự co theo bề rộng còn lại (fitName) */
+@media (max-width: 399px) {
+  .hero__text { padding-right: calc(68px - var(--pad)); }
+}
 .hero__title { font: 400 clamp(56px, 7.2vw, 88px)/1.3 var(--script); text-wrap: balance; }
 .hero__t1 { color: var(--name); }
 .hero__t2 { color: var(--fg); }

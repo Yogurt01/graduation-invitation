@@ -336,4 +336,6 @@ Ba khối cũ gộp thành một `<section class="notes">` (id `notes`) sau Bứ
 
 **Nhạc nền**: `assets/audio/bgm.m4a` (chuẩn hóa -20 LUFS, fade 2s/3s). Không tải trước; bắt đầu khi khách chạm phong bì (hoặc "Bỏ qua"), âm lượng tăng 0 -> 0.35 trong 3s bằng Web Audio, lặp lại; mở thư hoặc ảnh thì nhỏ còn 0.2. Nút tròn 44px; tắt nhạc thì lần sau không tự phát (`localStorage`, khóa `bgm-off`). Không có file thì nút ẩn.
 
+**Nút nhạc tránh nội dung**: phần tử có `data-avoid-music` (chữ hero, bảng ngày giờ, đồng hồ đếm ngược, "Thêm vào lịch", số điện thoại, nút X của hộp thư) mà bị khung nút chạm (đệm 6px) thì nút mờ còn 0.35 và `pointer-events: none`, hết chạm thì về bình thường. Mặc định xét khung từng dòng chữ; `data-avoid-music="box"` xét khung cả phần tử. Hero dưới 400px: khối chữ có `padding-right` chừa chỗ nút (tổng 68px), tên tự co theo bề rộng còn lại.
+
 **Khối memory (`?memory=yogurt01`)**: chỉ khi URL có đúng giá trị này mới có dải phim "Một vài khung hình" (52 ảnh group, mỗi hàng tối đa 26). Không có memory: `.film` bị gỡ khỏi DOM và không tải ảnh strip (chỉ là ẩn, không phải bảo mật). Nền khảm của Bức thư vẫn hiện cho mọi khách (ô nhỏ, đen trắng, dựng sẵn thành 2 file mosaic từ cùng ảnh group).

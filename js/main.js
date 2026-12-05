@@ -419,23 +419,38 @@
     try { off = localStorage.getItem(MUSIC_OFF_KEY) === "1"; } catch (e) { /* chặn lưu trữ: coi như chưa tắt */ }
     btn.hidden = false;
 
-    // Nút cố định không được che số trên đồng hồ đếm ngược (ô "giây" nằm sát nút trên điện thoại): khi hai khung chạm nhau, nút mờ còn 0.35
-    var clockEl = document.querySelector(".meet__clock"), dimRaf = 0;
+    // Nút cố định không được che nội dung quan trọng: phần tử đánh dấu data-avoid-music (chữ hero, đồng hồ, Thêm vào lịch, số điện thoại,
+    // nút X của hộp thư). Khung nút chạm bất kỳ phần tử nào thì nút mờ còn 0.35 và không chặn thao tác bấm bên dưới (CSS .music.is-dim).
+    // data-avoid-music="box": dùng khung của phần tử; mặc định: khung từng dòng chữ bên trong (khối chữ rộng hết hàng không làm nút mờ oan).
+    var dimRaf = 0;
+    function avoidRects(e) {
+      if (!e.getClientRects().length) return [];
+      var out = [];
+      if (e.getAttribute("data-avoid-music") !== "box") {
+        var rg = document.createRange();
+        rg.selectNodeContents(e);
+        out = Array.prototype.slice.call(rg.getClientRects()).filter(function (r) { return r.width > 1 && r.height > 1; });
+      }
+      return out.length ? out : [e.getBoundingClientRect()];
+    }
     function dimCheck() {
       dimRaf = 0;
-      var over = false;
-      if (clockEl && clockEl.getClientRects().length) {
-        var a = btn.getBoundingClientRect(), b = clockEl.getBoundingClientRect(), pad = 6;
-        over = a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
+      var a = btn.getBoundingClientRect(), pad = 6, over = false;
+      var list = document.querySelectorAll("[data-avoid-music]");
+      for (var i = 0; i < list.length && !over; i++) {
+        var rs = avoidRects(list[i]);
+        for (var k = 0; k < rs.length; k++) {
+          var b = rs[k];
+          if (a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad) { over = true; break; }
+        }
       }
       btn.classList.toggle("is-dim", over);
     }
     function dimSoon() { if (!dimRaf) dimRaf = requestAnimationFrame(dimCheck); }
-    if (clockEl) {
-      window.addEventListener("scroll", dimSoon, { passive: true });
-      window.addEventListener("resize", dimSoon);
-      dimCheck();
-    }
+    window.addEventListener("scroll", dimSoon, { passive: true });
+    window.addEventListener("resize", dimSoon);
+    setInterval(dimSoon, 250);   // bắt các thay đổi không do cuộn: chữ hero hiện dần, hộp thư mở, đồng hồ ẩn/hiện
+    dimCheck();
 
     var playing = false, resumeOnShow = false, level = MUSIC_LOUD, vol = 0, raf = 0, tmr = 0;
     var ctx = null, gain = null, graphTried = false;
@@ -1071,7 +1086,8 @@
     var MIN = 34, MAX = 120;
     function fit() {
       p.style.fontSize = "100px";
-      var inner = box.clientWidth;
+      var bs = getComputedStyle(box);
+      var inner = box.clientWidth - (parseFloat(bs.paddingLeft) || 0) - (parseFloat(bs.paddingRight) || 0);   // padding-right chừa chỗ nút nhạc trên màn hẹp
       var w = span.getBoundingClientRect().width;
       if (!w || !inner) return;
       var size = Math.floor(100 * inner / w * 0.985);  // chừa 1.5% cho nét chữ thừa
