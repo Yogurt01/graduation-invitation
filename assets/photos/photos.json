@@ -3,8 +3,8 @@
     "src": "indi_1.png",
     "focus": 50,
     "focusX": 32,
-    "w": 576,
-    "h": 960
+    "w": 1248,
+    "h": 2160
   },
   "arch": {
     "id": "arch",
@@ -369,17 +369,17 @@
   "mosaic": {
     "landscape": {
       "file": "mosaic-landscape.webp",
-      "w": 1400,
-      "h": 840,
-      "cols": 50,
-      "rows": 30
+      "w": 2520,
+      "h": 1620,
+      "cols": 70,
+      "rows": 45
     },
     "portrait": {
       "file": "mosaic-portrait.webp",
-      "w": 576,
-      "h": 960,
-      "cols": 18,
-      "rows": 30
+      "w": 1248,
+      "h": 2160,
+      "cols": 26,
+      "rows": 45
     }
   },
   "audio": null

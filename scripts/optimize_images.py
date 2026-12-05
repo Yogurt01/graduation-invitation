@@ -21,7 +21,7 @@ import re
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC_INDI = ROOT / "images/indi"
@@ -62,10 +62,15 @@ DECO_SMALL = 600
 DECO_LARGE = 1600
 DECO_SMALL_KB = 60
 DECO_LARGE_KB = 260
-# Nền khảm khối Bức thư: ô gần vuông, đen trắng, ảnh từ images/group lặp + xáo theo seed cố định
-MOSAIC_CELL = {"landscape": 28, "portrait": 32}   # px mỗi ô trong file xuất ra (nhỏ hơn thì nhẹ hơn)
-MOSAIC_SPECS = {"landscape": (50, 30), "portrait": (18, 30)}   # (cột, hàng)
-MOSAIC_KB = 300
+# Nền khảm khối Bức thư: ô gần vuông bo góc (~18% cạnh), khe 2px màu #D6DACE, đen trắng; ảnh từ images/group lặp + xáo theo seed cố định.
+# Kích thước đủ lớn để không phải phóng to khi phủ 100svh (desktop rộng >= 2400px, mobile >= 1200px).
+MOSAIC_CELL = {"landscape": 36, "portrait": 48}   # px mỗi ô (gồm khe) trong file xuất ra
+MOSAIC_SPECS = {"landscape": (70, 45), "portrait": (26, 45)}   # (cột, hàng)
+MOSAIC_GAP = 2
+MOSAIC_GAP_COLOR = (0xD6, 0xDA, 0xCE)
+MOSAIC_RADIUS = 0.18
+MOSAIC_KB = 450
+MOSAIC_BLUR = 0.8
 MOSAIC_SEED = 20261206
 
 GRAY = "--gray" in sys.argv
@@ -125,14 +130,27 @@ def find(folder, stem):
     sys.exit(f"Không thấy {folder.name}/{stem}.*")
 
 
+def rounded_mask(size, radius):
+    """Mặt nạ bo góc khử răng cưa (vẽ 4x rồi thu nhỏ)."""
+    from PIL import ImageDraw
+    k = 4
+    m = Image.new("L", (size * k, size * k), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, size * k - 1, size * k - 1), radius=radius * k, fill=255)
+    return m.resize((size, size), Image.LANCZOS)
+
+
 def build_mosaic(group_files, focus_of, cols, rows, cell):
-    """Ghép ảnh khảm cols x rows ô vuông cell px từ danh sách ảnh group (lặp), xáo theo seed,
-    hai ô liền kề (trái, trên) không trùng ảnh. Mỗi ô cắt vuông theo focus, đen trắng."""
+    """Ghép ảnh khảm cols x rows ô (cell px, gồm khe MOSAIC_GAP) từ danh sách ảnh group (lặp), xáo theo seed,
+    hai ô liền kề (trái, trên) không trùng ảnh. Mỗi ô cắt vuông theo focus, đen trắng, bo góc."""
+    inner = cell - MOSAIC_GAP
+    mask = rounded_mask(inner, round(inner * MOSAIC_RADIUS))
     tiles = []
     for p in group_files:
         fy, fx = focus_of(p.name)
         sq = crop_to(load(p), 1.0, fx, fy)
-        tiles.append(ImageOps.grayscale(sq).resize((cell, cell), Image.LANCZOS))
+        t = ImageOps.grayscale(sq).resize((inner, inner), Image.LANCZOS)
+        t = t.filter(ImageFilter.GaussianBlur(MOSAIC_BLUR))   # nền chỉ là hoa văn dưới lớp phủ 55%: bỏ chi tiết mịn cho nhẹ file
+        tiles.append(t.convert("RGB"))
     rng = random.Random(MOSAIC_SEED + cols)
     n = len(tiles)
     grid = [[-1] * cols for _ in range(rows)]
@@ -145,11 +163,12 @@ def build_mosaic(group_files, focus_of, cols, rows, cell):
             bad = {grid[r][c - 1] if c else -1, grid[r - 1][c] if r else -1}
             k = next((i for i, v in enumerate(pool) if v not in bad), 0)
             grid[r][c] = pool.pop(k)
-    out = Image.new("L", (cols * cell, rows * cell))
+    out = Image.new("RGB", (cols * cell, rows * cell), MOSAIC_GAP_COLOR)
+    off = MOSAIC_GAP // 2
     for r in range(rows):
         for c in range(cols):
-            out.paste(tiles[grid[r][c]], (c * cell, r * cell))
-    return out.convert("RGB")
+            out.paste(tiles[grid[r][c]], (c * cell + off, r * cell + off), mask)
+    return out
 
 
 def main():
@@ -319,11 +338,11 @@ def main():
         print(f"  {did}  {small.width}x{small.height} {kb(len(s_data)):>9} q{sq} · {large.width}x{large.height} {kb(len(l_data)):>9} q{lq}  ({p.name}){flag}")
 
     # --- Nền khảm khối Bức thư --------------------------------------------------
-    print(f"\nNền khảm (ô {MOSAIC_CELL['landscape']}/{MOSAIC_CELL['portrait']}px, ảnh group lặp + xáo seed {MOSAIC_SEED}):")
+    print(f"\nNền khảm (ô {MOSAIC_CELL['landscape']}/{MOSAIC_CELL['portrait']}px, khe {MOSAIC_GAP}px, ảnh group lặp + xáo seed {MOSAIC_SEED}):")
     mosaic = {}
     for orient, (cols, rows) in MOSAIC_SPECS.items():
         im = build_mosaic(group, lambda n: focus("strip", n), cols, rows, MOSAIC_CELL[orient])
-        data, q = encode(im, MOSAIC_KB, q_start=70, q_min=30)
+        data, q = encode(im, MOSAIC_KB, q_start=70, q_min=12)
         name = f"mosaic-{orient}.webp"
         write(name, data)
         mosaic[orient] = {"file": name, "w": im.width, "h": im.height, "cols": cols, "rows": rows}
