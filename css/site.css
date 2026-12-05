@@ -1024,23 +1024,35 @@ html.is-locked { overflow: hidden; }
 .modal__panel--letter { width: min(680px, 100%); }
 .modal__panel--letter .modal__body { max-height: 86dvh; display: flex; flex-direction: column; }
 .modal__panel--photo { width: auto; }
+/* Nút X nằm NGOÀI thư/ảnh: góc trên-phải bên ngoài, cách mép 16px; không đủ chỗ thì cố định ở góc trên-phải màn hình
+   (.x-fixed) và hộp co lại, chừa 72px phía trên. Vị trí do js/main.js (placeX) tính. */
+.modal__xwrap { position: absolute; z-index: 5; width: 44px; height: 44px; opacity: 0; transition: opacity .3s ease .3s; }
+.modal.is-in .modal__xwrap { opacity: 1; }
+.modal:not(.is-in) .modal__xwrap { transition-delay: 0s; transition-duration: .15s; }
+.modal.x-fixed .modal__xwrap { position: fixed; left: auto; top: max(16px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); }
+.modal.x-fixed { padding-top: 72px; }
+.modal.x-fixed .modal__panel--letter .modal__body { max-height: calc(100dvh - 86px); }
+.modal.x-fixed .photo img { max-height: calc(100dvh - 86px); }
 .modal__x {
-  position: absolute; z-index: 4;
-  top: 8px; right: 8px;
+  position: relative;
   display: grid; place-items: center;
   width: 44px; height: 44px; padding: 0;
-  border: 1.5px solid currentColor; border-radius: 50%;
-  background: transparent;
-  color: var(--sheet-ink);
+  border: 1.5px solid #EFE8D8; border-radius: 50%;
+  background: rgba(0, 0, 0, .35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #EFE8D8;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .modal__x { background: rgba(20, 20, 18, .8); }
+}
 .modal__x svg { width: 22px; height: 22px; }
-.modal__x:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
-.modal__panel--photo .modal__x { color: #fff; background: rgba(0, 0, 0, .45); border-color: rgba(255, 255, 255, .85); }
-.modal__x::after { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; border: 1.5px solid #A3242B; opacity: 0; pointer-events: none; }
+.modal__x:focus-visible { outline: 2px solid #EFE8D8; outline-offset: 3px; }
+.modal__x::after { content: ""; position: absolute; inset: -1.5px; border-radius: 50%; border: 1.5px solid rgba(239, 232, 216, .9); opacity: 0; pointer-events: none; }
 .modal.is-typed .modal__x::after { animation: ripple 1.2s ease-out 2; }
-.modal__hand { position: absolute; z-index: 4; top: 52px; right: 6px; width: 40px; height: 46px; pointer-events: none; overflow: visible; opacity: 0; }
+.modal__hand { position: absolute; z-index: 1; top: 40px; left: 50%; margin-left: -16px; width: 40px; height: 46px; pointer-events: none; overflow: visible; opacity: 0; }
 .modal.is-typed .modal__hand { animation: hand-x 2.6s ease-in-out forwards; }
 .modal.is-typed .modal__hand .hand__body { animation: tap-up 1.3s ease-in-out 2; }
 .modal.is-typed .modal__hand .hand__rays { animation: rays 1.3s ease-out 2; }
@@ -1272,7 +1284,7 @@ html.is-locked { overflow: hidden; }
   .card, .ph, .card--a::after, .ph::after, .mail .hand__body, .mail .hand__rays, .mail__scroll i, .hero__scroll i { animation: none !important; }
   .mail__scroll i, .hero__scroll i { top: 18px; }
   .mail__hand { display: none; }
-  .modal__veil, .modal__body { transition: none !important; }
+  .modal__veil, .modal__body, .modal__xwrap { transition: none !important; }
   .modal.is-typed .modal__x::after, .modal.is-typed .modal__hand, .modal.is-typed .modal__hand * { animation: none !important; }
   .js .rv { opacity: 1; transform: none; transition: none; }
 }

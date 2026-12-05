@@ -1051,6 +1051,27 @@
     return "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px) rotate(" + rot + "deg) scale(" + sx.toFixed(4) + "," + sy.toFixed(4) + ")";
   }
 
+  // Nút X nằm ngoài hộp: bên ngoài góc trên-phải, cách mép 16px; không đủ chỗ thì cố định ở góc màn hình, hộp chừa 72px phía trên
+  function placeX(box, panel) {
+    var wrap = box.querySelector(".modal__xwrap");
+    var keep = panel.style.transform, keepT = panel.style.transition;
+    panel.style.transition = "none";
+    panel.style.transform = "none";
+    box.classList.remove("x-fixed");
+    var r = panel.getBoundingClientRect();
+    var fits = window.innerWidth - r.right >= 16 + 44 + 8;
+    if (fits) {
+      wrap.style.left = Math.round(r.right + 16) + "px";
+      wrap.style.top = Math.round(Math.max(8, r.top)) + "px";
+    } else {
+      box.classList.add("x-fixed");
+      wrap.style.left = "";
+      wrap.style.top = "";
+    }
+    panel.style.transform = keep;
+    panel.style.transition = keepT;
+  }
+
   function openModal(kind, opener, fill) {
     if (modal.open) return;
     modal.open = true;
@@ -1073,6 +1094,7 @@
     mailEl.classList.add("is-opened");
     try { panel.focus({ preventScroll: true }); } catch (e) {}
 
+    placeX(box, panel);
     if (!reduce) {
       panel.style.transform = flipFrom(panel, opener);
       void panel.offsetWidth;                                  // chốt trạng thái đầu rồi mới chạy
@@ -1187,6 +1209,11 @@
     var box = document.getElementById("modal");
     if (!box) return;
     box.querySelector(".modal__x").addEventListener("click", closeModal);
+    var rt;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { if (modal.open && !modal.closing) placeX(box, box.querySelector(".modal__panel")); }, 120);
+    });
     box.addEventListener("click", function (e) {
       if (e.target === box || e.target.classList.contains("modal__veil")) closeModal();
     });
