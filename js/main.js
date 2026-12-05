@@ -127,12 +127,18 @@
     var closing = field("closing");
     if (closing) closing.textContent = closingText();
   }
-  // Chân trang: "Thật vinh dự nếu {self} được chụp cùng {you} một tấm hình vào ngày đặc biệt của {self}."
-  // self = "mình" thì bỏ {self} đầu câu cho tự nhiên; sau buổi lễ đổi sang "đã được chụp cùng"; thầy cô thêm "ạ".
+  // Chân trang theo nhóm. Anh chị, gia đình, thầy cô: "Thật vinh dự nếu {self} được chụp cùng {you} một tấm hình vào ngày đặc biệt của {self}."
+  // (thầy cô thêm "ạ"; sau buổi lễ: "Thật vinh dự vì đã được chụp cùng {you} ..."). Bạn bè, bạn riêng và khi không có id:
+  // "Mong được chụp cùng {you} một tấm hình vào ngày đặc biệt của mình." / sau buổi lễ "Cảm ơn {you} đã chụp cùng mình một tấm hình vào ngày đặc biệt này."
   function closingText() {
-    var self = notes.self, tail = " một tấm hình vào ngày đặc biệt của\u00a0" + self + (notes.group === "thayco" ? "\u00a0ạ" : "") + ".";
-    if (notes.ended) return "Thật vinh dự vì đã được chụp cùng " + notes.you + tail;
-    return "Thật vinh dự nếu " + (self === "mình" ? "" : self + " ") + "được chụp cùng " + notes.you + tail;
+    var self = notes.self, you = notes.you, g = notes.group;
+    if (g === "anhchi" || g === "giadinh" || g === "thayco") {
+      var tail = " một tấm hình vào ngày đặc biệt của\u00a0" + self + (g === "thayco" ? "\u00a0ạ" : "") + ".";
+      if (notes.ended) return "Thật vinh dự vì đã được chụp cùng " + you + tail;
+      return "Thật vinh dự nếu " + (self === "mình" ? "" : self + " ") + "được chụp cùng " + you + tail;
+    }
+    if (notes.ended) return "Cảm ơn " + you + " đã chụp cùng " + self + " một tấm hình vào ngày đặc biệt này.";
+    return "Mong được chụp cùng " + you + " một tấm hình vào ngày đặc biệt của\u00a0" + self + ".";
   }
 
   function render(guest) {
