@@ -395,22 +395,58 @@
   /* ------------------------------------------------------------------
    * 4. Nhạc nền: nút bật/tắt, không tự phát, tải khi bấm
    * ------------------------------------------------------------------ */
-  var musicStart = null; // gọi trong cú chạm đầu tiên (màn mở đầu) để bắt đầu phát nhạc
+  // Quy tắc: không tải nhạc trước khi khách chạm phong bì (audio preload="none", src chỉ gán lúc phát); phát đúng trong cú chạm
+  // phong bì hoặc "Bỏ qua"; âm lượng 0 -> 0.35 trong 3s; mở thư/ảnh thì 0.2, đóng về 0.35 (600ms); bật/tắt fade 400ms;
+  // lựa chọn tắt nhớ trong localStorage; tab ẩn thì tạm dừng. Không có assets/audio/bgm.m4a thì photos.json không ghi "audio" và nút ẩn.
+  var MUSIC_LOUD = 0.35, MUSIC_DUCK = 0.2, MUSIC_OFF_KEY = "bgm-off";
+  var musicStart = null;       // gọi trong cú chạm đầu tiên (phong bì / Bỏ qua)
+  var musicDuck = null;        // musicDuck(true) khi mở thư/ảnh, musicDuck(false) khi đóng
+  var musicWanted = false;     // khách đã chạm trước khi setupMusic kịp chạy
+  function startMusic() { musicWanted = true; if (musicStart) musicStart(); }
+
   function setupMusic(src) {
     var btn = document.querySelector(".music");
     var audio = document.getElementById("bgm");
     if (!btn || !audio || typeof src !== "string" || !/^assets\/audio\/[\w.-]+\.(m4a|mp3|ogg|opus)$/i.test(src)) return;
+    var off = false;
+    try { off = localStorage.getItem(MUSIC_OFF_KEY) === "1"; } catch (e) { /* chặn lưu trữ: coi như chưa tắt */ }
     btn.hidden = false;
-    var TARGET = 0.6;
-    var raf;
 
-    function fade(to, ms, then) {
+    var playing = false, resumeOnShow = false, level = MUSIC_LOUD, vol = 0, raf = 0, tmr = 0;
+    var ctx = null, gain = null, graphTried = false;
+
+    // iOS Safari không cho đặt audio.volume: đi qua GainNode để fade chạy được mọi nơi
+    function graph() {
+      if (graphTried) return;
+      graphTried = true;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ctx = new AC();
+        var node = ctx.createMediaElementSource(audio);
+        gain = ctx.createGain();
+        gain.gain.value = 0;
+        node.connect(gain);
+        gain.connect(ctx.destination);
+      } catch (e) { ctx = null; gain = null; }
+    }
+    function fadeTo(to, ms, then) {
       cancelAnimationFrame(raf);
+      clearTimeout(tmr);
+      if (gain && ctx) {
+        var t = ctx.currentTime, cur = gain.gain.value;
+        gain.gain.cancelScheduledValues(t);
+        gain.gain.setValueAtTime(cur, t);
+        gain.gain.linearRampToValueAtTime(to, t + ms / 1000);
+        vol = to;
+        if (then) tmr = setTimeout(then, ms);
+        return;
+      }
       var from = audio.volume, t0 = performance.now();
       (function step(now) {
         var k = Math.min(1, (now - t0) / ms);
-        try { audio.volume = from + (to - from) * k; } catch (e) { /* iOS: volume chỉ đọc */ }
-        if (k < 1) raf = requestAnimationFrame(step); else if (then) then();
+        try { audio.volume = from + (to - from) * k; } catch (e) { /* chỉ đọc */ }
+        if (k < 1) raf = requestAnimationFrame(step); else { vol = to; if (then) then(); }
       })(t0);
     }
     function state(on) {
@@ -418,24 +454,50 @@
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       btn.setAttribute("aria-label", on ? "Tắt nhạc nền" : "Bật nhạc nền");
     }
+    function play(ms) {
+      if (!audio.getAttribute("src")) audio.src = src; // lần đầu mới tải file
+      graph();
+      if (ctx && ctx.state === "suspended") ctx.resume();
+      if (gain) gain.gain.value = 0; else { try { audio.volume = 0; } catch (e) {} }
+      var p = audio.play();
+      playing = true;
+      state(true);
+      var ok = function () { fadeTo(level, ms); };
+      if (p && p.then) p.then(ok, function () { playing = false; state(false); }); else ok();
+    }
+    function stop(ms) {
+      playing = false;
+      state(false);
+      fadeTo(0, ms, function () { if (!playing) audio.pause(); });
+    }
+
     btn.addEventListener("click", function () {
-      if (audio.paused) {
-        if (!audio.getAttribute("src")) audio.src = src;
-        try { audio.volume = 0; } catch (e) {}
-        var p = audio.play();
-        state(true);
-        if (p && p.then) {
-          p.then(function () { fade(TARGET, 800); }, function () { state(false); });
-        } else {
-          fade(TARGET, 800);
-        }
+      if (playing) {
+        off = true;
+        stop(400);
       } else {
-        state(false);
-        fade(0, 500, function () { audio.pause(); });
+        off = false;
+        play(400);
+      }
+      try { localStorage.setItem(MUSIC_OFF_KEY, off ? "1" : "0"); } catch (e) {}
+    });
+    audio.addEventListener("error", function () { playing = false; state(false); btn.hidden = true; });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        resumeOnShow = playing;
+        if (playing) { playing = false; fadeTo(0, 0); audio.pause(); state(false); }
+      } else if (resumeOnShow && !off) {
+        resumeOnShow = false;
+        play(400);
       }
     });
-    audio.addEventListener("error", function () { state(false); btn.hidden = true; });
-    musicStart = function () { if (audio.paused && !btn.hidden) btn.click(); };
+    musicDuck = function (on) {
+      level = on ? MUSIC_DUCK : MUSIC_LOUD;
+      if (playing) fadeTo(level, 600);
+    };
+    musicStart = function () { if (!off && !playing) play(3000); };
+    state(false);
+    if (musicWanted) musicStart();
   }
 
   /* ------------------------------------------------------------------
@@ -669,6 +731,7 @@
     }
     // Mờ thẳng vào trang chính (reduced-motion, "Bỏ qua", Escape)
     function fastLeave() {
+      startMusic(); // "Bỏ qua" cũng là thao tác của người dùng
       timers.forEach(clearTimeout);
       timers = [];
       started = true;
@@ -690,7 +753,7 @@
     function start() {
       if (started) return;
       started = true;
-      if (musicStart) musicStart(); // cần nằm trong cú chạm của người dùng
+      startMusic(); // cần nằm trong cú chạm của người dùng
       if (reduce) { fastLeave(); return; }
       timers.forEach(clearTimeout);
       timers = [];
@@ -1023,6 +1086,7 @@
     modal.open = true;
     modal.opener = opener;
     modal.closing = false;
+    if (musicDuck) musicDuck(true);
     var box = document.getElementById("modal");
     var panel = box.querySelector(".modal__panel");
     var body = box.querySelector(".modal__body");
@@ -1057,6 +1121,7 @@
   function closeModal() {
     if (!modal.open || modal.closing) return;
     modal.closing = true;
+    if (musicDuck) musicDuck(false);
     var box = document.getElementById("modal");
     var panel = box.querySelector(".modal__panel");
     var opener = modal.opener;

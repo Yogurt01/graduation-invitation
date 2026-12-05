@@ -454,16 +454,16 @@ a { color: inherit; }
 .music {
   position: fixed;
   z-index: 20;
-  top: calc(12px + var(--sat));
-  right: max(12px, env(safe-area-inset-right, 0px));
-  width: 64px;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(16px + var(--sab));
+  width: 44px;
   height: 44px;
   display: grid;
   place-items: center;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, .28);
-  border-radius: 999px; /* viên thuốc kính mờ; nền đủ tối để biểu tượng ngà đạt 3:1 trên cả nền sáng */
-  background: rgba(29, 31, 27, .55);
+  border-radius: 50%; /* tròn kính tối; nền đủ tối để biểu tượng ngà đạt 3:1 trên cả nền sáng */
+  background: rgba(20, 22, 19, .6);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: #EFE8D8;
