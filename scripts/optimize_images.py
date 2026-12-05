@@ -60,6 +60,8 @@ STRIP_FRAME_KB = 20
 STRIP_TOTAL_KB = 1100             # mỗi bộ biến thể (360w hoặc 480w), 52 ảnh (~21 KB/ảnh); chỉ tải khi dải phim sắp vào màn hình
 HERO_KB = 150
 ROUND5_KB = 150
+ROUND5_KB_OVERRIDE = {("round5_5", 960): 220}   # ảnh phong cảnh nhiều chi tiết (lá cây, đá), 150 KB làm vỡ khối
+ROUND5_MIN_Q = 60                 # không hạ quality dưới mức này (tránh vỡ khối); vượt ngân sách thì cảnh báo
 GRID_KB = 16
 FONTS_KB = 80                     # woff2 trong assets/fonts
 INITIAL_KB = 600
@@ -296,11 +298,12 @@ def main():
         dims = None
         for w in ROUND5_W:
             out = resize_w(base, w)
-            data, q = encode(out, ROUND5_KB, q_start=80, q_min=30)
+            budget = ROUND5_KB_OVERRIDE.get((rid, w), ROUND5_KB)
+            data, q = encode(out, budget, q_start=80, q_min=ROUND5_MIN_Q)
             write(f"{rid}-{w}.webp", data)
-            flag = "" if len(data) <= ROUND5_KB * 1024 else f"  <-- VƯỢT {ROUND5_KB} KB"
+            flag = "" if len(data) <= budget * 1024 else f"  <-- VƯỢT {budget} KB"
             if flag:
-                warns.append(f"{rid}-{w}.webp vượt {ROUND5_KB} KB")
+                warns.append(f"{rid}-{w}.webp vượt {budget} KB")
             print(f"  {rid}-{w}.webp   {kb(len(data)):>9}  q{q}  {out.width}x{out.height}{flag}")
             dims = out.size if w == ROUND5_W[-1] else dims
         print(f"    gốc {src_im.width}x{src_im.height}, tỉ lệ {src_im.width / src_im.height:.3f}; sáng TB {m0:.0f}" + (f" -> gamma {g:.2f}" if g != 1.0 else " (giữ nguyên)") + f"; focus {ry}/{rx} {fit}")
