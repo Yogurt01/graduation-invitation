@@ -12,7 +12,7 @@ Chỗ dùng ảnh indi sửa ở HERO / ARCH / GRID bên dưới (và ghi lại 
 
 photos.json giữ "focus" (vị trí dọc, %, mặc định 35) và "focusX" (ngang, %, mặc định 50) của từng ảnh
 theo vai trò + tên file gốc. Sửa số trong photos.json rồi chạy lại để cắt lại.
-Nhạc: file đầu tiên trong assets/audio/ (.m4a/.mp3/.ogg/.opus) được ghi vào photos.json.
+Nhạc: assets/audio/bgm.m4a (tạo bằng scripts/make_audio.py) được ghi vào photos.json; chưa có thì "audio": null và nút nhạc ẩn.
 """
 import io
 import json
@@ -37,7 +37,6 @@ ARCH = "indi_3"                    # khung vòm ở Hẹn gặp
 GRID = ["indi_2", "indi_4", "indi_5", "indi_6", "indi_7", "indi_8", "indi_9", "indi_13"]  # nền lưới Lời cảm ơn
 
 EXTS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
-AUDIO_EXTS = {".m4a", ".mp3", ".ogg", ".opus"}
 STRIP_WIDTHS = (360, 480)         # khung 180x120 (mobile) / 240x160 (>=768px), 3:2
 HERO_P = (720, 1080)              # dọc 9:16 cho điện thoại (không phóng to quá ảnh gốc)
 HERO_L = (960, 1600)              # ngang, giữ tỉ lệ ảnh gốc
@@ -338,18 +337,16 @@ def main():
         if flag:
             warns.append(f"{name} vượt {MOSAIC_KB} KB")
 
-    # --- Nhạc ---------------------------------------------------------------
-    audio = None
-    if AUDIO.is_dir():
-        tracks = sorted(p for p in AUDIO.iterdir() if p.suffix.lower() in AUDIO_EXTS)
-        if tracks:
-            audio = tracks[0].relative_to(ROOT).as_posix()
-            s = tracks[0].stat().st_size
-            print(f"\nNhạc: {audio} ({kb(s)})")
-            if s > AUDIO_KB * 1024:
-                warns.append(f"File nhạc {kb(s)} > {AUDIO_KB // 1024} MB, nên nén lại (vd. AAC 96 kbps, ~1 phút)")
-    if not audio:
-        print("\nNhạc: chưa có file trong assets/audio/ -> nút nhạc sẽ ẩn")
+    # --- Nhạc: chỉ assets/audio/bgm.m4a (do scripts/make_audio.py tạo) -------------
+    bgm = AUDIO / "bgm.m4a"
+    audio = bgm.relative_to(ROOT).as_posix() if bgm.is_file() else None
+    if audio:
+        s = bgm.stat().st_size
+        print(f"\nNhạc: {audio} ({kb(s)})")
+        if s > AUDIO_KB * 1024:
+            warns.append(f"bgm.m4a {kb(s)} > {AUDIO_KB // 1024} MB, chạy lại scripts/make_audio.py")
+    else:
+        print("\nNhạc: chưa có assets/audio/bgm.m4a (chạy scripts/make_audio.py) -> nút nhạc sẽ ẩn")
 
     manifest = {
         "hero": {"src": hp.name, "focus": fy, "focusX": fx, "w": im.width, "h": im.height},

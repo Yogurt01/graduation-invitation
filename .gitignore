@@ -5,3 +5,7 @@ images/
 node_modules/
 __pycache__/
 .DS_Store
+
+# Nhạc gốc không commit, chỉ bgm.m4a (scripts/make_audio.py)
+assets/audio/*
+!assets/audio/bgm.m4a
