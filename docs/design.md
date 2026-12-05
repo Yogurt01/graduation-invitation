@@ -91,7 +91,7 @@ Chuỗi thử "Thầy Lê Thanh Tùng · Nguyễn Hữu Bền · ẳ ẵ ỡ ợ
 
 Khoảng cách: thang 8px. Lề ngang 24px (≥ 768px: 40px), cộng `env(safe-area-inset-*)`.
 
-**0. Nút nhạc** — cố định góc trên phải (top 12px + safe-area), 44×44px, tròn, nền `rgba(12,11,10,.6)`, viền 1px `--paper` 40%. Bên trong 3 vạch dọc vẽ bằng CSS (khi phát: vạch dao động bằng `transform: scaleY`). `aria-pressed`, `aria-label="Bật nhạc nền"/"Tắt nhạc nền"`. Chỉ hiện khi `photos.json` có `audio` là đường dẫn hợp lệ trong `assets/audio/`; file lỗi thì ẩn lại. Không tự phát, `preload="none"`, fade khi bật/tắt.
+**0. Nút nhạc** — cố định góc trên phải (top 12px + safe-area), 44×44px, tròn, nền `rgba(12,11,10,.6)`, viền 1px `--paper` 40%. Bên trong 3 vạch dọc vẽ bằng CSS (khi phát: vạch dao động bằng `transform: scaleY`). `aria-pressed`, `aria-label="Bật nhạc nền"/"Tắt nhạc nền"`. Chỉ hiện khi `photos.json` có `audio` là đường dẫn hợp lệ trong `assets/audio/`; file lỗi thì ẩn lại. Hành vi phát hiện hành (bắt đầu khi chạm phong bì, fade, nhớ lựa chọn tắt) xem mục 17.
 
 **1. Hero** (`--ink`, cao `100svh`, tối thiểu 600px)
 - `<picture>`: màn hình dọc dùng ảnh đã cắt 9:16 quanh điểm focus (720w/1080w); màn hình ngang dùng 960w/1600w với `object-position: focusX% focus%` từ `photos.json` (mặc định `50% 30%`).
@@ -276,7 +276,7 @@ Nền `--bg #E3E6DC`; nền khối phụ (thông tin, hẹn gặp) `--bg-2 #EEF0
 - Khối Hẹn gặp căn trái; "có {you} là vui." chỉ tô đỏ {you}.
 
 ## 14. Màn mở đầu mới, hero hai cột, Nhắn nhủ (05/12)
-- **Ảnh**: ảnh gốc ở `images/` (không commit), `scripts/optimize_images.py` → `assets/photos/`. Hero và `og.jpg` từ `indi_1`; khung vòm `indi_3`; nền lưới Lời cảm ơn `indi_2, 4–9, 13` (ảnh dải nền `indi_10` đã bỏ, không còn dùng); dải phim toàn bộ 43 ảnh group (xem `docs/photos.md`).
+- **Ảnh**: ảnh gốc ở `images/` (không commit), `scripts/optimize_images.py` → `assets/photos/`. Hero và `og.jpg` từ `indi_1`; khung vòm: trình chiếu 5 ảnh `images/round5` (mục 17); nền lưới Lời cảm ơn `indi_2, 4–9, 13` (ảnh dải nền `indi_10` đã bỏ, không còn dùng); dải phim và nền khảm toàn bộ 52 ảnh group (xem `docs/photos.md`).
 - **Màn mở đầu**: dòng chào "Gửi {name}, …" (tên đỏ `#E2665F`, cỡ `clamp(40px, 4.5vw, 64px)`) → chạm → thư bị xé theo đường răng cưa (dải trên bay lên 700ms, 6 mẩu giấy rơi, con dấu trái tim tách đôi, phần còn lại mờ dần) → đếm 3-2-1 bằng Imperial Script `clamp(120px, 34vw, 220px)` giữa khung 100dvh trên trời đêm + hạt phim (mỗi số: hiện 400ms mờ 14px/scale 1.04 → nét, giữ 350ms, mờ đi 450ms blur 12px; số sau vào khi số trước mờ được nửa) → tối dần về đen 700ms, giữ 200ms → gỡ màn mở đầu, hero hiện từng phần. Chọn Imperial Script cho số vì đọc rõ 3/2/1 (`docs/font-specimen-count.png`). Tâm nét chữ lệch ≤ 1.5px so với tâm màn hình (dịch từng số theo `em` vì chữ nghiêng).
 - **Hero**: ảnh nền mờ vào 900ms, rồi từng phần tử `[data-seq]` fade + dịch lên 12px, cách nhau 120ms, bảng thông tin cuối cùng. Khối chữ: "Thư mời tốt nghiệp" → "Thân mời,"/"Kính mời," (thầy cô) → cách gọi (cột `addr`, mặc định theo nhóm) → "Đến tham dự buổi lễ tốt nghiệp của" → tên → "Tân cử nhân / Khoa học Máy tính". Desktop ≥ 900px: chữ trái, bảng phải, **ảnh lật ngang** để người nằm bên phải, không đè khối chữ. Mobile: xếp chồng, hero cao hơn màn hình, ảnh chỉ phủ phần đầu.
 - **Bảng thông tin (kính tối)**: `rgba(14,15,13,.58)`, `blur(16px) saturate(120%)`, viền `rgba(255,255,255,.28)`, 3 dòng ngày / giờ / địa điểm. Gợi ý cuộn: vạch dọc 40px + chấm sáng, ẩn khi cuộn quá 80px.
@@ -324,3 +324,16 @@ Ba khối cũ gộp thành một `<section class="notes">` (id `notes`) sau Bứ
 Đo bằng pixel thật (ẩn chữ trong thẻ, chụp 6 khung hình, lấy điểm sáng nhất kể cả viền và vệt sao): 1440 là (46,49,56), ngà 10.67:1, phụ 6.17:1, đồng 5.29:1, đỏ 3.91:1; 390 là (34,38,47), ngà 12.41:1, phụ 7.18:1, đồng 6.15:1, đỏ 4.54:1. Tất cả đạt.
 
 **Bức thư (sửa nhỏ)**: kính cụm ảnh co sát ảnh, lề trong 20px trên desktop, khoảng thừa mỗi cạnh <= 24px (đo ở 1920, 1440, 1280, 1024, 768, 390, 320). Hộp thư mở cao tối đa 86dvh kể cả khi nút X cố định góc màn hình. Bỏ vạch gợi ý cuộn dưới khối.
+
+## 17. Khung vòm, nhạc nền, memory (05/12, cập nhật mục 14 và 16)
+
+**Khung vòm ở thẻ Hẹn gặp** (thay ảnh `indi_3` cắt cận mặt):
+- **Hình khối**: tỉ lệ 3:4.2 (rộng 220px, cao 308px), `border-radius: 999px 999px 0 0`, viền 1px `rgba(239,232,216,.6)`; phía sau vầng sáng ấm rất nhẹ `radial-gradient(rgba(226,160,120,.18))` lan ra 40px. Thẻ Hẹn gặp cao cố định (706px ở 390 và 1440x900) nên khung cao hơn không đẩy thẻ ra ngoài khung hình.
+- **Ảnh**: 5 ảnh màu `round5_1..5` (xem `docs/photos.md`), xuất nguyên tỉ lệ gốc 480w/960w, không đen trắng, không filter, không lớp tối. Chỉ ảnh tối (round5_3) được nâng nhẹ gamma 0.7 ngay trong `optimize_images.py`. Mỗi ảnh có `focus`/`focusX` (object-position) và `fit` (`cover` hoặc `contain`) trong `photos.json`, mục `round5`. Hiện cả 5 dùng `cover` và thấy trọn nhân vật; `contain` dùng nền là chính ảnh phóng to + blur 20px + tối nhẹ, đã làm sẵn nhưng chưa ảnh nào cần.
+- **Trình chiếu**: mỗi ảnh 4s, crossfade 900ms, zoom chậm scale 1 -> 1.03 (nhỏ để không cắt mất chân). 5 chấm dưới khung (vùng chạm 44px), chấm đang hiện `#E2665F`, bấm để chuyển ảnh. Chỉ tải trước 1 ảnh kế tiếp; dừng khi thẻ ngoài viewport hoặc tab ẩn. `prefers-reduced-motion`: không zoom, 6s mỗi ảnh, chỉ fade.
+
+**Nhắn nhủ**: xem mục 16 (ba thẻ Hẹn gặp, Vài điều nhỏ, Đường đến trên nền trời sao; chân trang theo nhóm khách). Màn mở đầu lấy lời chào từ cột `greeting` của khách (tên đỏ), không còn lấy cột `name`.
+
+**Nhạc nền**: `assets/audio/bgm.m4a` (chuẩn hóa -20 LUFS, fade 2s/3s). Không tải trước; bắt đầu khi khách chạm phong bì (hoặc "Bỏ qua"), âm lượng tăng 0 -> 0.35 trong 3s bằng Web Audio, lặp lại; mở thư hoặc ảnh thì nhỏ còn 0.2. Nút tròn 44px; tắt nhạc thì lần sau không tự phát (`localStorage`, khóa `bgm-off`). Không có file thì nút ẩn.
+
+**Khối memory (`?memory=yogurt01`)**: chỉ khi URL có đúng giá trị này mới có dải phim "Một vài khung hình" (52 ảnh group, mỗi hàng tối đa 26). Không có memory: `.film` bị gỡ khỏi DOM và không tải ảnh strip (chỉ là ẩn, không phải bảo mật). Nền khảm của Bức thư vẫn hiện cho mọi khách (ô nhỏ, đen trắng, dựng sẵn thành 2 file mosaic từ cùng ảnh group).
