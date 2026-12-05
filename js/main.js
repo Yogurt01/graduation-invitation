@@ -41,6 +41,11 @@
     k22: {
       self: "mình",
       you: "cậu"
+    },
+    // Bạn thân lâu năm (khách đặc biệt): như k22
+    buddy: {
+      self: "mình",
+      you: "cậu"
     }
   };
 

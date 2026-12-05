@@ -34,7 +34,9 @@ GROUPS = {
     "homestay76": {"greeting": "Gửi {given}",  "self": "mình", "signature": "Bền",                 "addr": "bạn {name}", "invite": "Thân mời,"},
     # Bạn cùng khóa K22 (lớp, đội sinh viên tình nguyện): mình - cậu; lời nhắn riêng đứng ngay sau lời chào (mẫu "k22" trong letters.json)
     "k22":      {"greeting": "Gửi {given}",     "self": "mình", "you": "cậu", "signature": "Bền", "addr": "bạn {name}", "invite": "Thân mời,"},
+    # Bạn thân lâu năm (khách đặc biệt): mình - cậu, cách hoạt động như k22 (mẫu "buddy" trong letters.json)
+    "buddy":    {"greeting": "Gửi {given}",     "self": "mình", "you": "cậu", "signature": "Bền", "addr": "bạn {name}", "invite": "Thân mời,"},
 }
 DEFAULT_GROUP = {"greeting": "Gửi {name}", "self": "mình", "signature": "Nguyễn Hữu Bền", "addr": "bạn {name}", "invite": "Thân mời,"}
 NOTE_MAX_WORDS = 40
-NOTE_MAX_WORDS_BY_GROUP = {"homestay76": 120, "k22": 120}   # nhóm có lời nhắn dài hơn; nhóm khác dùng NOTE_MAX_WORDS
+NOTE_MAX_WORDS_BY_GROUP = {"homestay76": 120, "k22": 120, "buddy": 120}   # nhóm có lời nhắn dài hơn; nhóm khác dùng NOTE_MAX_WORDS
