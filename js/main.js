@@ -18,8 +18,7 @@
       self: "mình",
       you: "",
       greeting: "Thân mời bạn",
-      arrive: "Đến cổng trường thì gọi cho {self}, {self} ra đón {you}.",
-      closing: "Đến được hay không, nhắn {self} một tiếng là\u00a0được."
+      arrive: "Đến cổng trường thì gọi cho {self}, {self} ra đón {you}."
     },
     banbe: { you: "bạn" },
     // Anh chị khóa trên: em - anh/chị (danh xưng lấy từ chữ đầu của tên, xem defaultYou)
@@ -27,8 +26,7 @@
     thayco: {
       self: "em",
       you: "thầy cô",
-      arrive: "Đến cổng trường thì gọi cho {self}, {self} ra đón {you}\u00a0ạ.",
-      closing: "{You} có đến được không, nhắn {self} một\u00a0tiếng\u00a0ạ."
+      arrive: "Đến cổng trường thì gọi cho {self}, {self} ra đón {you}\u00a0ạ."
     },
     giadinh: {
       self: "con",
@@ -92,7 +90,7 @@
   }
 
   /* Section "Nhắn nhủ" (tiêu đề, Hẹn gặp, Khi đến): câu chữ theo {you}/{self}; hết giờ thì lời hẹn đổi sang lời cảm ơn. Chỉ dựng bằng text node + textContent. */
-  var notes = { you: "bạn", self: "mình", arrive: COPY["default"].arrive, ended: false };
+  var notes = { you: "bạn", self: "mình", group: "", arrive: COPY["default"].arrive, ended: false };
   // Khối Bức thư: ngữ cảnh điền mẫu thư (render() ghi đè khi có ?id=), mẫu từ letters.json
   var mail = { ctx: { addr: "bạn", you: "bạn", self: "mình" }, group: "banbe", note: "", data: null, opened: {}, built: false };
 
@@ -126,6 +124,15 @@
     if (line) line.textContent = notes.ended ? "Cảm ơn " + you + " đã đến." : "Hẹn gặp " + you + " tại HCMUS.";
     var arrive = field("arrive");
     if (arrive) arrive.textContent = fill(notes.arrive, notes.self, you);
+    var closing = field("closing");
+    if (closing) closing.textContent = closingText();
+  }
+  // Chân trang: "Thật vinh dự nếu {self} được chụp cùng {you} một tấm hình vào ngày đặc biệt của {self}."
+  // self = "mình" thì bỏ {self} đầu câu cho tự nhiên; sau buổi lễ đổi sang "đã được chụp cùng"; thầy cô thêm "ạ".
+  function closingText() {
+    var self = notes.self, tail = " một tấm hình vào ngày đặc biệt của\u00a0" + self + (notes.group === "thayco" ? "\u00a0ạ" : "") + ".";
+    if (notes.ended) return "Thật vinh dự vì đã được chụp cùng " + notes.you + tail;
+    return "Thật vinh dự nếu " + (self === "mình" ? "" : self + " ") + "được chụp cùng " + notes.you + tail;
   }
 
   function render(guest) {
@@ -164,9 +171,9 @@
     mail.note = guest.note || "";
     notes.you = you || "bạn";
     notes.self = self;
+    notes.group = guest.group;
     notes.arrive = c.arrive;
     renderNotes();
-    setText("closing", fill(c.closing, self, you));
   }
 
   var persDone = false, persCbs = [];

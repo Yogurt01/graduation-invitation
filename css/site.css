@@ -168,7 +168,7 @@ a { color: inherit; }
 .arrow { width: 16px; height: 16px; flex: none; }
 .arrow path { stroke-width: 1.8; }
 /* Chống chữ mồ côi cuối dòng */
-.end p, .route__addr { text-wrap: pretty; }
+.route__addr { text-wrap: pretty; }
 
 /* ---------- Màn mở đầu (chỉ có khi <html class="js">) ----------
    Trình tự: hạt phim + trời đêm -> phong bì -> dòng chào viết tay -> gợi ý bấm -> chạm: thư bị xé, con dấu tách đôi,
@@ -1174,9 +1174,9 @@ html:not(.memory) .film { display: none; }
   background: var(--bg-deep);
   color: var(--fg);
 }
-.end__meta { margin-top: 28px; color: var(--fg-muted); }
-/* Giờ nổi hơn ngày: lớn và đậm hơn */
-.end__time { font: 600 1.7em/1 var(--serif); font-variant-numeric: lining-nums; letter-spacing: .04em; color: var(--fg); }
+.end .wrap { text-align: center; }
+.end__thanks { max-width: 24em; margin: 0 auto; font: italic 500 clamp(28px, 6vw, 40px)/1.35 var(--serif); color: var(--fg); text-wrap: balance; }
+.end__meta { margin-top: 28px; font-size: 16px; letter-spacing: .24em; color: var(--fg-muted); }
 
 /* ---------- Cuộn hiện dần (js/main.js gắn .rv; chỉ animate opacity + transform) ---------- */
 .js .rv {
