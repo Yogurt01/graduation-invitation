@@ -147,8 +147,9 @@ def main():
 
         note = r.get("note", "")
         words = len(note.split())
-        if words > C.NOTE_MAX_WORDS:
-            warns.append(f"Dòng {n} ({name}): lời nhắn {words} chữ > {C.NOTE_MAX_WORDS}")
+        limit = C.NOTE_MAX_WORDS_BY_GROUP.get(group, C.NOTE_MAX_WORDS)
+        if words > limit:
+            warns.append(f"Dòng {n} ({name}): lời nhắn {words} chữ > {limit}")
 
         data = {"name": name, "group": group, "greeting": greeting}
         if note:

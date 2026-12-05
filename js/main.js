@@ -92,7 +92,7 @@
   /* Section "Nhắn nhủ" (tiêu đề, Hẹn gặp, Khi đến): câu chữ theo {you}/{self}; hết giờ thì lời hẹn đổi sang lời cảm ơn. Chỉ dựng bằng text node + textContent. */
   var notes = { you: "bạn", self: "mình", group: "", arrive: COPY["default"].arrive, ended: false };
   // Khối Bức thư: ngữ cảnh điền mẫu thư (render() ghi đè khi có ?id=), mẫu từ letters.json
-  var mail = { ctx: { addr: "bạn", you: "bạn", self: "mình" }, group: "banbe", note: "", data: null, opened: {}, built: false };
+  var mail = { ctx: { addr: "bạn", you: "bạn", self: "mình" }, group: "banbe", id: "", note: "", data: null, opened: {}, built: false };
 
   function field(name) { return document.querySelector('[data-f="' + name + '"]'); }
   function youSpan(you) {
@@ -128,7 +128,7 @@
     if (closing) closing.textContent = closingText();
   }
   // Chân trang theo nhóm. Anh chị, gia đình, thầy cô: "Thật vinh dự nếu {self} được chụp cùng {you} một tấm hình vào ngày đặc biệt của {self}."
-  // (thầy cô thêm "ạ"; sau buổi lễ: "Thật vinh dự vì đã được chụp cùng {you} ..."). Bạn bè, bạn riêng và khi không có id:
+  // (thầy cô thêm "ạ"; sau buổi lễ: "Thật vinh dự vì đã được chụp cùng {you} ..."). Bạn bè, bạn riêng, homestay76 (self/you theo từng khách) và khi không có id:
   // "Mong được chụp cùng {you} một tấm hình vào ngày đặc biệt của mình." / sau buổi lễ "Cảm ơn {you} đã chụp cùng mình một tấm hình vào ngày đặc biệt này."
   function closingText() {
     var self = notes.self, you = notes.you, g = notes.group;
@@ -210,13 +210,14 @@
           name: str(d.name, 80),
           group: str(d.group, 20),
           greeting: str(d.greeting, 120),
-          note: str(d.note, 400),
+          note: str(d.note, 800),
           self: str(d.self, 12),
           you: str(d.you, 20),
           signature: str(d.signature, 80)
         };
         if (!guest.greeting && guest.name) guest.greeting = "Gửi " + guest.name;
         if (!guest.greeting) return;
+        mail.id = id;
         render(guest);
       })
       .catch(function () { /* id sai/404/mạng lỗi: giữ thư mời chung, không báo lỗi */ })
@@ -1101,12 +1102,21 @@
   function letterTemplate(group) {
     var d = mail.data;
     var key = (d.alias && Object.prototype.hasOwnProperty.call(d.alias, group)) ? d.alias[group] : group;
+    // Thiệp nhóm (id trùng tên nhóm, vd. homestay76) dùng mẫu "<nhóm>_group" nếu có
+    var gk = key + "_group";
+    if (mail.id && mail.id === group && Object.prototype.hasOwnProperty.call(d.letters, gk)) return d.letters[gk];
     return Object.prototype.hasOwnProperty.call(d.letters, key) ? d.letters[key] : d.letters.banbe;
   }
 
-  // Các dòng của thư đã điền. Có lời nhắn riêng (cột note) thì thêm một đoạn trước lời kết.
+  // Các dòng của thư đã điền. Mẫu có dòng "{note}" (homestay76): lời nhắn riêng đứng đúng chỗ đó (không có note thì bỏ dòng).
+  // Mẫu khác: lời nhắn riêng (cột note) là một đoạn thêm trước lời kết.
   function personalLines() {
-    var lines = fillLetter(letterTemplate(mail.group), mail.ctx).split("\n");
+    var tpl = letterTemplate(mail.group), at = tpl.split("\n");
+    var hasSlot = at.indexOf("{note}") >= 0;
+    var lines = fillLetter(tpl, mail.ctx).split("\n");
+    if (hasSlot) {
+      return lines.map(function (l) { return l === "{note}" ? mail.note : l; }).filter(function (l, i) { return !(at[i] === "{note}" && !l); });
+    }
     if (mail.note && lines.length > 3) lines.splice(lines.length - 2, 0, mail.note);
     return lines;
   }
@@ -1393,7 +1403,8 @@
     var letters = mailEl.querySelector(".mail__letters");
     if (letters && mail.data) {
       var tpl = letterTemplate(mail.group).split("\n")[0];
-      var prefix = tpl.split("{addr}")[0].trim() || "Thân gửi";
+      var pm = /^(.*?\bgửi)\b/i.exec(tpl);   // thiệp nhóm: dòng đầu không có {addr} ("Thân gửi Homestay76,")
+      var prefix = (tpl.indexOf("{addr}") >= 0 ? tpl.split("{addr}")[0].trim() : (pm ? pm[1] : "")) || "Thân gửi";
       var title = mailEl.querySelector('[data-f="cardtitle"]');
       title.textContent = prefix + ", ";
       var nm = el("span", "name", mail.ctx.addr);
