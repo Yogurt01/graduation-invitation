@@ -975,15 +975,15 @@ html:not(.js) .mail { display: none; }
   position: absolute;
   inset: -3px;
   padding: 2.5px;
-  border-radius: 5px;
+  border-radius: calc(var(--r) + 3px);
   pointer-events: none;
   opacity: 0;
-  background: conic-gradient(from var(--ang), transparent 0deg, transparent 240deg, rgba(201, 150, 47, .25) 285deg, #D9A441 340deg, #FFF3CC 358deg, transparent 360deg);
+  background: conic-gradient(from var(--ang), transparent 0deg, transparent 230deg, rgba(255, 255, 255, .25) 290deg, rgba(255, 255, 255, .95) 352deg, transparent 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  filter: drop-shadow(0 0 3px rgba(217, 164, 65, .8));
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, .85));
   animation-play-state: paused;
 }
 .card--a::after { animation: ring-a 5s linear infinite; }
@@ -1063,8 +1063,8 @@ html.is-locked { overflow: hidden; }
 .letter__typed .ch.on, .letter__typed.is-done .ch { visibility: visible; }
 
 /* Ảnh mở: bản 1600 có màu, viền trắng như ảnh in */
-.photo { display: block; padding: 8px; background: #FBFAF6; box-shadow: 0 20px 50px -10px rgba(0, 0, 0, .6); }
-.photo img { display: block; width: auto; height: auto; max-width: min(calc(100vw - 44px), 1100px); max-height: calc(86dvh - 16px); object-fit: contain; }
+.photo { display: block; border-radius: 14px; box-shadow: 0 20px 50px -10px rgba(0, 0, 0, .6); }
+.photo img { display: block; width: auto; height: auto; max-width: min(calc(100vw - 44px), 1100px); max-height: 86dvh; object-fit: contain; border-radius: 14px; }
 
 .meet { position: relative; overflow: hidden; padding: 72px 0 80px; background: linear-gradient(to bottom, #070B14, #000); color: var(--fg); }
 .meet .wrap { position: relative; z-index: 1; }
