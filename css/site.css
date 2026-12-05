@@ -1055,7 +1055,7 @@ html.is-locked { overflow: hidden; }
   inset: -40px;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(closest-side, rgba(226, 160, 120, .18) 0, rgba(226, 160, 120, .18) 68%, transparent 100%);
+  background: radial-gradient(closest-side, rgba(226, 160, 120, .12) 0, rgba(226, 160, 120, .12) 68%, transparent 100%);
 }
 .arch__frame {
   position: relative;

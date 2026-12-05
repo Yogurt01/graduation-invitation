@@ -328,7 +328,7 @@ Ba khối cũ gộp thành một `<section class="notes">` (id `notes`) sau Bứ
 ## 17. Khung vòm, nhạc nền, memory (05/12, cập nhật mục 14 và 16)
 
 **Khung vòm ở thẻ Hẹn gặp** (thay ảnh `indi_3` cắt cận mặt):
-- **Hình khối**: tỉ lệ 3:4.2 (rộng 220px, cao 308px), `border-radius: 999px 999px 0 0`, viền 1px `rgba(239,232,216,.6)`; phía sau vầng sáng ấm rất nhẹ `radial-gradient(rgba(226,160,120,.18))` lan ra 40px. Thẻ Hẹn gặp cao cố định (706px ở 390 và 1440x900) nên khung cao hơn không đẩy thẻ ra ngoài khung hình.
+- **Hình khối**: tỉ lệ 3:4.2 (rộng 220px, cao 308px), `border-radius: 999px 999px 0 0`, viền 1px `rgba(239,232,216,.6)`; phía sau vầng sáng ấm rất nhẹ `radial-gradient(rgba(226,160,120,.12))` lan ra 40px. Thẻ Hẹn gặp cao cố định (706px ở 390 và 1440x900) nên khung cao hơn không đẩy thẻ ra ngoài khung hình.
 - **Ảnh**: 5 ảnh màu `round5_1..5` (xem `docs/photos.md`), xuất nguyên tỉ lệ gốc 480w/960w, không đen trắng, không filter, không lớp tối. Chỉ ảnh tối (round5_3) được nâng nhẹ gamma 0.7 ngay trong `optimize_images.py`. Mỗi ảnh có `focus`/`focusX` (object-position) và `fit` (`cover` hoặc `contain`) trong `photos.json`, mục `round5`. Hiện cả 5 dùng `cover` và thấy trọn nhân vật; `contain` dùng nền là chính ảnh phóng to + blur 20px + tối nhẹ, đã làm sẵn nhưng chưa ảnh nào cần.
 - **Trình chiếu**: mỗi ảnh 4s, crossfade 900ms, zoom chậm scale 1 -> 1.03 (nhỏ để không cắt mất chân). 5 chấm dưới khung (vùng chạm 44px), chấm đang hiện `#E2665F`, bấm để chuyển ảnh. Chỉ tải trước 1 ảnh kế tiếp; dừng khi thẻ ngoài viewport hoặc tab ẩn. `prefers-reduced-motion`: không zoom, 6s mỗi ảnh, chỉ fade.
 
