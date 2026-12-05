@@ -8,7 +8,7 @@ Nguồn (ảnh gốc, nằm trong .gitignore):
   images/indi/indi_N.ext    ảnh chân dung
   images/group/group_N.ext  ảnh nhóm cho dải phim (khung 3:2), theo thứ tự số; cũng là nguồn ghép nền khảm (mosaic)
   images/deco/deco_N.ext    ảnh trang trí có màu (khối Bức thư): xuất bản nhỏ 600w + bản lớn (cạnh dài 1600px), GIỮ MÀU
-Chỗ dùng ảnh indi sửa ở HERO / GRID (khung vòm: photos.json, mục "arch") bên dưới (và ghi lại trong docs/photos.md).
+Chỗ dùng ảnh indi sửa ở HERO / GRID bên dưới (khung vòm: images/round5, ROUND5) (và ghi lại trong docs/photos.md).
 
 photos.json giữ "focus" (vị trí dọc, %, mặc định 35) và "focusX" (ngang, %, mặc định 50) của từng ảnh
 theo vai trò + tên file gốc. Sửa số trong photos.json rồi chạy lại để cắt lại.
@@ -27,37 +27,39 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC_INDI = ROOT / "images/indi"
 SRC_GROUP = ROOT / "images/group"
 SRC_DECO = ROOT / "images/deco"
+SRC_ROUND5 = ROOT / "images/round5"
 OUT = ROOT / "assets/photos"
 AUDIO = ROOT / "assets/audio"
 OG = ROOT / "assets/og.jpg"
 
 # Chỗ dùng ảnh indi (tên không có đuôi)
 HERO = "indi_1"                    # hero + og.jpg
-# Khung vòm ở Hẹn gặp: trình chiếu 5 ảnh (có màu). Danh sách nằm trong photos.json, mục "arch" -> "slides"; sửa ở đó rồi chạy lại.
-# Mỗi ảnh: src (tên file trong images/indi hoặc images/deco), face [x%, y%] = tâm khuôn mặt trong ảnh gốc,
-# zoom (>= 1, càng lớn càng gần mặt), tuỳ chọn gamma (< 1 làm sáng thêm), alt. Ảnh tối tự được nâng sáng (xem lift()).
-ARCH_SLIDES = [
-    {"src": "indi_3.jpg", "face": [34, 37], "zoom": 1.25},
-    {"src": "indi_4.jpg", "face": [44, 31], "zoom": 1.25},
-    {"src": "indi_10.jpg", "face": [43, 35], "zoom": 1.8},
-    {"src": "indi_9.jpg", "face": [50, 25], "zoom": 1.5},
-    {"src": "indi_7.jpg", "face": [60, 40], "zoom": 1.5},
+# Khung vòm ở Hẹn gặp: trình chiếu 5 ảnh trong images/round5 (round5_1..5), thứ tự 1 -> 5. Giữ nguyên màu, không bao giờ đen trắng.
+# Ảnh xuất nguyên tỉ lệ gốc (không cắt); CSS object-fit + object-position cắt theo focus. Sau lần chạy đầu, focus/fit trong
+# photos.json (mục "round5") được giữ lại nên sửa ở đó rồi chạy lại. focus = % theo chiều dọc, focusX = % theo chiều ngang
+# (object-position); fit = "cover" hoặc "contain" (contain: nền là chính ảnh phóng to + blur, làm trong CSS).
+ROUND5 = [
+    {"src": "round5_1.jpg", "focus": 12, "focusX": 50, "fit": "cover", "alt": "Bền trong lễ phục tốt nghiệp, ôm bó hoa"},
+    {"src": "round5_2.jpg", "focus": 50, "focusX": 67, "fit": "cover", "alt": "Bền đi trên bãi biển, nhìn ra khơi"},
+    {"src": "round5_3.jpg", "focus": 50, "focusX": 8, "fit": "cover", "alt": "Bền ngủ gục trên bàn, nhìn qua màn hình máy ảnh"},
+    {"src": "round5_4.jpg", "focus": 50, "focusX": 8, "fit": "cover", "alt": "Bền trong buổi học quân sự"},
+    {"src": "round5_5.jpg", "focus": 50, "focusX": 100, "fit": "cover", "alt": "Bền bên chiếc xe đạp cạnh cột chỉ đường"},
 ]
-ARCH_FACE_UP = 0.40               # khuôn mặt nằm ở 40% chiều cao khung vòm (chừa chỗ cho tóc/mũ, vai phía dưới)
-ARCH_MIN_MEAN = 112               # ảnh sáng trung bình thấp hơn mức này thì nâng gamma cho đủ sáng
+ROUND5_MIN_MEAN = 100             # độ sáng trung bình (0-255) thấp hơn mức này thì nâng nhẹ bằng gamma
+ROUND5_MIN_GAMMA = 0.7            # nâng tối đa tới gamma 0.7 (không làm cháy)
 GRID = ["indi_2", "indi_4", "indi_5", "indi_6", "indi_7", "indi_8", "indi_9", "indi_13"]  # nền lưới Lời cảm ơn
 
 EXTS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
 STRIP_WIDTHS = (360, 480)         # khung 180x120 (mobile) / 240x160 (>=768px), 3:2
 HERO_P = (720, 1080)              # dọc 9:16 cho điện thoại (không phóng to quá ảnh gốc)
 HERO_L = (960, 1600)              # ngang, giữ tỉ lệ ảnh gốc
-ARCH_W = (380, 760)               # khung vòm 8:9
+ROUND5_W = (480, 960)             # khung vòm 3:4.2, ảnh nguyên tỉ lệ gốc
 GRID_W = 320                      # ô vuông
 # Ngân sách (KB)
 STRIP_FRAME_KB = 20
 STRIP_TOTAL_KB = 900              # mỗi bộ biến thể (360w hoặc 480w), 43 ảnh; chỉ tải khi dải phim sắp vào màn hình
 HERO_KB = 150
-ARCH_KB = 60
+ROUND5_KB = 150
 GRID_KB = 16
 FONTS_KB = 80                     # woff2 trong assets/fonts
 INITIAL_KB = 600
@@ -88,10 +90,11 @@ def num(p):
     return int(m.group(1)) if m else 10**6
 
 
-def load(p):
+def load(p, color=False):
+    """color=True: luôn giữ màu, bỏ qua --gray (ảnh khung vòm)."""
     im = Image.open(p)
     im = ImageOps.exif_transpose(im).convert("RGB")
-    if GRAY:
+    if GRAY and not color:
         im = ImageOps.grayscale(im).convert("RGB")
     return im
 
@@ -108,30 +111,16 @@ def crop_to(im, aspect, fx, fy):
     return im.crop((0, y, w, y + nh))
 
 
-def face_crop(im, aspect, fx, fy, zoom, up):
-    """Cắt cửa sổ tỉ lệ aspect quanh khuôn mặt (fx, fy là % trong ảnh gốc). zoom = 1: cửa sổ lớn nhất; lớn hơn: gần mặt hơn.
-    Mặt nằm ở `up` (0..1) chiều cao cửa sổ, cửa sổ luôn nằm trong ảnh."""
-    W, H = im.size
-    if W / H > aspect:
-        bw, bh = H * aspect, H
-    else:
-        bw, bh = W, W / aspect
-    ww, wh = bw / zoom, bh / zoom
-    x0 = min(max(0, W * fx / 100 - ww / 2), W - ww)
-    y0 = min(max(0, H * fy / 100 - wh * up), H - wh)
-    return im.crop((round(x0), round(y0), round(x0 + ww), round(y0 + wh)))
-
-
-def lift(im, gamma=None):
-    """Nâng sáng ảnh tối bằng gamma (< 1). gamma=None: tự tính để độ sáng trung bình >= ARCH_MIN_MEAN. Trả (ảnh, gamma dùng)."""
+def lift(im):
+    """Nâng nhẹ ảnh tối bằng gamma (>= ROUND5_MIN_GAMMA) cho độ sáng trung bình đạt ROUND5_MIN_MEAN; ảnh đủ sáng giữ nguyên.
+    Trả (ảnh, gamma dùng, độ sáng trung bình trước khi nâng)."""
     import math
-    if gamma is None:
-        m = sum(i * n for i, n in enumerate(im.convert("L").histogram())) / (im.width * im.height)
-        gamma = 1.0 if m >= ARCH_MIN_MEAN else max(0.55, math.log(ARCH_MIN_MEAN / 255) / math.log(max(m, 1) / 255))
+    m = sum(i * n for i, n in enumerate(im.convert("L").histogram())) / (im.width * im.height)
+    gamma = 1.0 if m >= ROUND5_MIN_MEAN else max(ROUND5_MIN_GAMMA, math.log(ROUND5_MIN_MEAN / 255) / math.log(max(m, 1) / 255))
     if abs(gamma - 1.0) < 0.01:
-        return im, 1.0
+        return im, 1.0, m
     lut = [round(255 * (i / 255) ** gamma) for i in range(256)]
-    return im.point(lut * 3), gamma
+    return im.point(lut * 3), gamma, m
 
 
 def encode(im, max_kb, q_start=78, q_min=45):
@@ -223,10 +212,13 @@ def main():
     if pj.exists():
         try:
             d = json.loads(pj.read_text(encoding="utf-8"))
-            for role in ("hero", "arch"):
+            for role in ("hero",):
                 e = d.get(role) or {}
                 if e.get("src"):
                     old[(role, e["src"])] = e
+            for e in (d.get("round5") or {}).get("slides") or []:
+                if e.get("src"):
+                    old[("round5", e["src"])] = e
             for role in ("strip", "grid", "deco"):
                 for e in d.get(role) or []:
                     if e.get("src"):
@@ -250,7 +242,7 @@ def main():
         (OUT / name).write_bytes(data)
         total += len(data)
 
-    print(f"Ảnh nguồn: {len(group)} ảnh group · hero {HERO} · vòm {len(ARCH_SLIDES)} ảnh · lưới {len(GRID)} ảnh" + (" · NUNG ĐEN TRẮNG" if GRAY else ""))
+    print(f"Ảnh nguồn: {len(group)} ảnh group · hero {HERO} · vòm {len(ROUND5)} ảnh · lưới {len(GRID)} ảnh" + (" · NUNG ĐEN TRẮNG" if GRAY else ""))
 
     # --- Hero ---------------------------------------------------------------
     hp = find(SRC_INDI, HERO)
@@ -285,33 +277,34 @@ def main():
     total += OG.stat().st_size
     print(f"  og.jpg                 {kb(OG.stat().st_size):>9}  1200x630 (từ {hp.name})")
 
-    # --- Khung vòm: trình chiếu ----------------------------------------------
-    slides_in = ARCH_SLIDES
-    try:
-        cur = json.loads(pj.read_text(encoding="utf-8")).get("arch", {}).get("slides")
-        if isinstance(cur, list) and cur:
-            slides_in = cur
-    except (OSError, ValueError, AttributeError):
-        pass
-    arch_out = []
-    print(f"\nKhung vòm ({len(slides_in)} ảnh):")
-    for i, sl in enumerate(slides_in, 1):
-        name = sl["src"]
-        ap = SRC_INDI / name if (SRC_INDI / name).is_file() else SRC_DECO / name
+    # --- Khung vòm: trình chiếu 5 ảnh round5 -----------------------------------
+    r5_out = []
+    print(f"\nKhung vòm (round5, {len(ROUND5)} ảnh, nguyên tỉ lệ gốc, có màu):")
+    for i, d0 in enumerate(ROUND5, 1):
+        name = d0["src"]
+        ap = SRC_ROUND5 / name
         if not ap.is_file():
-            sys.exit(f"Khung vòm: không thấy {name} trong images/indi hoặc images/deco")
-        fxy = sl.get("face", [50, 35])
-        zoom = max(1.0, float(sl.get("zoom", 1.0)))
-        base = face_crop(load(ap), 8 / 9, float(fxy[0]), float(fxy[1]), zoom, ARCH_FACE_UP)
-        base, g = lift(base, sl.get("gamma"))
-        aid = f"arch-{i}"
-        for w in ARCH_W:
-            data, q = encode(resize_w(base, w), ARCH_KB, q_start=78, q_min=45)
-            write(f"{aid}-{w}.webp", data)
-            print(f"  {aid}-{w}.webp          {kb(len(data)):>9}  q{q}  ({name}, zoom {zoom}, gamma {g:.2f})")
-        arch_out.append({"id": aid, "src": name, "face": [fxy[0], fxy[1]], "zoom": zoom,
-                         **({"gamma": sl["gamma"]} if sl.get("gamma") else {}),
-                         "alt": sl.get("alt", "Bền, ảnh chân dung")})
+            sys.exit(f"Khung vòm: không thấy images/round5/{name} (đặt tên round5_1..5, xem docs/photos.md)")
+        o = old.get(("round5", name), {})
+        fy = max(0, min(100, int(o.get("focus", d0["focus"]))))
+        fx = max(0, min(100, int(o.get("focusX", d0["focusX"]))))
+        fit = o.get("fit", d0["fit"])
+        fit = fit if fit in ("cover", "contain") else "cover"
+        src_im = load(ap, color=True)
+        base, g, m0 = lift(src_im)
+        rid = ap.stem
+        dims = None
+        for w in ROUND5_W:
+            out = resize_w(base, w)
+            data, q = encode(out, ROUND5_KB, q_start=80, q_min=30)
+            write(f"{rid}-{w}.webp", data)
+            flag = "" if len(data) <= ROUND5_KB * 1024 else f"  <-- VƯỢT {ROUND5_KB} KB"
+            if flag:
+                warns.append(f"{rid}-{w}.webp vượt {ROUND5_KB} KB")
+            print(f"  {rid}-{w}.webp   {kb(len(data)):>9}  q{q}  {out.width}x{out.height}{flag}")
+            dims = out.size if w == ROUND5_W[-1] else dims
+        print(f"    gốc {src_im.width}x{src_im.height}, tỉ lệ {src_im.width / src_im.height:.3f}; sáng TB {m0:.0f}" + (f" -> gamma {g:.2f}" if g != 1.0 else " (giữ nguyên)") + f"; focus {fy}/{fx} {fit}")
+        r5_out.append({"id": rid, "src": name, "w": dims[0], "h": dims[1], "focus": fy, "focusX": fx, "fit": fit, "alt": o.get("alt", d0["alt"])})
 
     # --- Lưới nền Lời cảm ơn --------------------------------------------------
     grid = []
@@ -405,7 +398,7 @@ def main():
 
     manifest = {
         "hero": {"src": hp.name, "focus": fy, "focusX": fx, "w": im.width, "h": im.height},
-        "arch": {"slides": arch_out},
+        "round5": {"slides": r5_out},
         "grid": grid,
         "strip": strip,
         "deco": deco,

@@ -6,57 +6,57 @@
     "w": 1248,
     "h": 2160
   },
-  "arch": {
+  "round5": {
     "slides": [
       {
-        "id": "arch-1",
-        "src": "indi_3.jpg",
-        "face": [
-          34,
-          37
-        ],
-        "zoom": 1.25,
-        "alt": "Bền, ảnh chân dung"
+        "id": "round5_1",
+        "src": "round5_1.jpg",
+        "w": 960,
+        "h": 1440,
+        "focus": 12,
+        "focusX": 50,
+        "fit": "cover",
+        "alt": "Bền trong lễ phục tốt nghiệp, ôm bó hoa"
       },
       {
-        "id": "arch-2",
-        "src": "indi_4.jpg",
-        "face": [
-          44,
-          31
-        ],
-        "zoom": 1.25,
-        "alt": "Bền, ảnh chân dung"
+        "id": "round5_2",
+        "src": "round5_2.jpg",
+        "w": 960,
+        "h": 960,
+        "focus": 50,
+        "focusX": 67,
+        "fit": "cover",
+        "alt": "Bền đi trên bãi biển, nhìn ra khơi"
       },
       {
-        "id": "arch-3",
-        "src": "indi_10.jpg",
-        "face": [
-          43,
-          35
-        ],
-        "zoom": 1.8,
-        "alt": "Bền, ảnh chân dung"
+        "id": "round5_3",
+        "src": "round5_3.jpg",
+        "w": 960,
+        "h": 960,
+        "focus": 50,
+        "focusX": 8,
+        "fit": "cover",
+        "alt": "Bền ngủ gục trên bàn, nhìn qua màn hình máy ảnh"
       },
       {
-        "id": "arch-4",
-        "src": "indi_9.jpg",
-        "face": [
-          50,
-          25
-        ],
-        "zoom": 1.5,
-        "alt": "Bền, ảnh chân dung"
+        "id": "round5_4",
+        "src": "round5_4.jpg",
+        "w": 960,
+        "h": 960,
+        "focus": 50,
+        "focusX": 8,
+        "fit": "cover",
+        "alt": "Bền trong buổi học quân sự"
       },
       {
-        "id": "arch-5",
-        "src": "indi_7.jpg",
-        "face": [
-          60,
-          40
-        ],
-        "zoom": 1.5,
-        "alt": "Bền, ảnh chân dung"
+        "id": "round5_5",
+        "src": "round5_5.jpg",
+        "w": 960,
+        "h": 1280,
+        "focus": 50,
+        "focusX": 100,
+        "fit": "cover",
+        "alt": "Bền bên chiếc xe đạp cạnh cột chỉ đường"
       }
     ]
   },
