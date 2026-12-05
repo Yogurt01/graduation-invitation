@@ -1220,6 +1220,8 @@
       title.appendChild(nm);
       mailEl.querySelector('[data-f="cardsub"]').textContent = fillLetter("{self} viết riêng cho {you}", mail.ctx);
       letters.hidden = false;
+      var teaser = mailEl.querySelector('[data-f="teaser"]');
+      if (teaser) teaser.textContent = thanksLines().slice(1, 4).join(" ");   // vài dòng mở đầu, mờ dần ở đáy
       var ca = letters.querySelector('[data-open="letter"]');
       var cb = letters.querySelector('[data-open="thanks"]');
       ca.addEventListener("click", function () { openLetter("personal", ca); });
