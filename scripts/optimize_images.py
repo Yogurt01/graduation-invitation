@@ -8,7 +8,7 @@ Nguồn (ảnh gốc, nằm trong .gitignore):
   images/indi/indi_N.ext    ảnh chân dung
   images/group/group_N.ext  ảnh nhóm cho dải phim (khung 3:2), theo thứ tự số; cũng là nguồn ghép nền khảm (mosaic)
   images/deco/deco_N.ext    ảnh trang trí có màu (khối Bức thư): xuất bản nhỏ 600w + bản lớn (cạnh dài 1600px), GIỮ MÀU
-Chỗ dùng ảnh indi sửa ở HERO / ARCH / GRID bên dưới (và ghi lại trong docs/photos.md).
+Chỗ dùng ảnh indi sửa ở HERO / GRID (khung vòm: photos.json, mục "arch") bên dưới (và ghi lại trong docs/photos.md).
 
 photos.json giữ "focus" (vị trí dọc, %, mặc định 35) và "focusX" (ngang, %, mặc định 50) của từng ảnh
 theo vai trò + tên file gốc. Sửa số trong photos.json rồi chạy lại để cắt lại.
@@ -33,7 +33,18 @@ OG = ROOT / "assets/og.jpg"
 
 # Chỗ dùng ảnh indi (tên không có đuôi)
 HERO = "indi_1"                    # hero + og.jpg
-ARCH = "indi_3"                    # khung vòm ở Hẹn gặp
+# Khung vòm ở Hẹn gặp: trình chiếu 5 ảnh (có màu). Danh sách nằm trong photos.json, mục "arch" -> "slides"; sửa ở đó rồi chạy lại.
+# Mỗi ảnh: src (tên file trong images/indi hoặc images/deco), face [x%, y%] = tâm khuôn mặt trong ảnh gốc,
+# zoom (>= 1, càng lớn càng gần mặt), tuỳ chọn gamma (< 1 làm sáng thêm), alt. Ảnh tối tự được nâng sáng (xem lift()).
+ARCH_SLIDES = [
+    {"src": "indi_3.jpg", "face": [34, 37], "zoom": 1.25},
+    {"src": "indi_4.jpg", "face": [44, 31], "zoom": 1.25},
+    {"src": "indi_10.jpg", "face": [43, 35], "zoom": 1.8},
+    {"src": "indi_9.jpg", "face": [50, 25], "zoom": 1.5},
+    {"src": "indi_7.jpg", "face": [60, 40], "zoom": 1.5},
+]
+ARCH_FACE_UP = 0.40               # khuôn mặt nằm ở 40% chiều cao khung vòm (chừa chỗ cho tóc/mũ, vai phía dưới)
+ARCH_MIN_MEAN = 112               # ảnh sáng trung bình thấp hơn mức này thì nâng gamma cho đủ sáng
 GRID = ["indi_2", "indi_4", "indi_5", "indi_6", "indi_7", "indi_8", "indi_9", "indi_13"]  # nền lưới Lời cảm ơn
 
 EXTS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
@@ -95,6 +106,32 @@ def crop_to(im, aspect, fx, fy):
     nh = round(w / aspect)        # quá cao -> cắt dọc
     y = round((h - nh) * fy / 100)
     return im.crop((0, y, w, y + nh))
+
+
+def face_crop(im, aspect, fx, fy, zoom, up):
+    """Cắt cửa sổ tỉ lệ aspect quanh khuôn mặt (fx, fy là % trong ảnh gốc). zoom = 1: cửa sổ lớn nhất; lớn hơn: gần mặt hơn.
+    Mặt nằm ở `up` (0..1) chiều cao cửa sổ, cửa sổ luôn nằm trong ảnh."""
+    W, H = im.size
+    if W / H > aspect:
+        bw, bh = H * aspect, H
+    else:
+        bw, bh = W, W / aspect
+    ww, wh = bw / zoom, bh / zoom
+    x0 = min(max(0, W * fx / 100 - ww / 2), W - ww)
+    y0 = min(max(0, H * fy / 100 - wh * up), H - wh)
+    return im.crop((round(x0), round(y0), round(x0 + ww), round(y0 + wh)))
+
+
+def lift(im, gamma=None):
+    """Nâng sáng ảnh tối bằng gamma (< 1). gamma=None: tự tính để độ sáng trung bình >= ARCH_MIN_MEAN. Trả (ảnh, gamma dùng)."""
+    import math
+    if gamma is None:
+        m = sum(i * n for i, n in enumerate(im.convert("L").histogram())) / (im.width * im.height)
+        gamma = 1.0 if m >= ARCH_MIN_MEAN else max(0.55, math.log(ARCH_MIN_MEAN / 255) / math.log(max(m, 1) / 255))
+    if abs(gamma - 1.0) < 0.01:
+        return im, 1.0
+    lut = [round(255 * (i / 255) ** gamma) for i in range(256)]
+    return im.point(lut * 3), gamma
 
 
 def encode(im, max_kb, q_start=78, q_min=45):
@@ -213,7 +250,7 @@ def main():
         (OUT / name).write_bytes(data)
         total += len(data)
 
-    print(f"Ảnh nguồn: {len(group)} ảnh group · hero {HERO} · vòm {ARCH} · lưới {len(GRID)} ảnh" + (" · NUNG ĐEN TRẮNG" if GRAY else ""))
+    print(f"Ảnh nguồn: {len(group)} ảnh group · hero {HERO} · vòm {len(ARCH_SLIDES)} ảnh · lưới {len(GRID)} ảnh" + (" · NUNG ĐEN TRẮNG" if GRAY else ""))
 
     # --- Hero ---------------------------------------------------------------
     hp = find(SRC_INDI, HERO)
@@ -248,15 +285,33 @@ def main():
     total += OG.stat().st_size
     print(f"  og.jpg                 {kb(OG.stat().st_size):>9}  1200x630 (từ {hp.name})")
 
-    # --- Khung vòm ----------------------------------------------------------
-    ap = find(SRC_INDI, ARCH)
-    afy, afx = focus("arch", ap.name)
-    arch_base = crop_to(load(ap), 8 / 9, afx, afy)
-    print(f"\nKhung vòm ({ap.name}):")
-    for w in ARCH_W:
-        data, q = encode(resize_w(arch_base, w), ARCH_KB, q_start=78, q_min=45)
-        write(f"arch-{w}.webp", data)
-        print(f"  arch-{w}.webp           {kb(len(data)):>9}  q{q}")
+    # --- Khung vòm: trình chiếu ----------------------------------------------
+    slides_in = ARCH_SLIDES
+    try:
+        cur = json.loads(pj.read_text(encoding="utf-8")).get("arch", {}).get("slides")
+        if isinstance(cur, list) and cur:
+            slides_in = cur
+    except (OSError, ValueError, AttributeError):
+        pass
+    arch_out = []
+    print(f"\nKhung vòm ({len(slides_in)} ảnh):")
+    for i, sl in enumerate(slides_in, 1):
+        name = sl["src"]
+        ap = SRC_INDI / name if (SRC_INDI / name).is_file() else SRC_DECO / name
+        if not ap.is_file():
+            sys.exit(f"Khung vòm: không thấy {name} trong images/indi hoặc images/deco")
+        fxy = sl.get("face", [50, 35])
+        zoom = max(1.0, float(sl.get("zoom", 1.0)))
+        base = face_crop(load(ap), 8 / 9, float(fxy[0]), float(fxy[1]), zoom, ARCH_FACE_UP)
+        base, g = lift(base, sl.get("gamma"))
+        aid = f"arch-{i}"
+        for w in ARCH_W:
+            data, q = encode(resize_w(base, w), ARCH_KB, q_start=78, q_min=45)
+            write(f"{aid}-{w}.webp", data)
+            print(f"  {aid}-{w}.webp          {kb(len(data)):>9}  q{q}  ({name}, zoom {zoom}, gamma {g:.2f})")
+        arch_out.append({"id": aid, "src": name, "face": [fxy[0], fxy[1]], "zoom": zoom,
+                         **({"gamma": sl["gamma"]} if sl.get("gamma") else {}),
+                         "alt": sl.get("alt", "Bền, ảnh chân dung")})
 
     # --- Lưới nền Lời cảm ơn --------------------------------------------------
     grid = []
@@ -350,7 +405,7 @@ def main():
 
     manifest = {
         "hero": {"src": hp.name, "focus": fy, "focusX": fx, "w": im.width, "h": im.height},
-        "arch": {"id": "arch", "src": ap.name, "focus": afy, "focusX": afx},
+        "arch": {"slides": arch_out},
         "grid": grid,
         "strip": strip,
         "deco": deco,

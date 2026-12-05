@@ -505,6 +505,103 @@
   }
 
   /* ------------------------------------------------------------------
+   * 4b. Khung vòm ở thẻ Hẹn gặp: trình chiếu, mỗi ảnh 4s, crossfade 900ms, zoom chậm (CSS), 5 chấm chọn ảnh.
+   *     Danh sách ảnh: photos.json -> arch.slides. Chỉ tải ảnh kế tiếp trước khi cần; dừng khi thẻ ngoài viewport hoặc tab ẩn.
+   *     Reduced motion: không zoom (CSS), 6s mỗi ảnh, chỉ fade.
+   * ------------------------------------------------------------------ */
+  function setupArch(list) {
+    var fig = document.querySelector("[data-arch]");
+    var frame = fig && fig.querySelector(".arch__frame");
+    var dotsBox = fig && fig.querySelector(".arch__dots");
+    var first = frame && frame.querySelector(".arch__img");
+    if (!fig || !frame || !dotsBox || !first || !Array.isArray(list)) return;
+    var slides = list.filter(function (x) { return x && /^arch-\d{1,2}$/.test(x.id); }).slice(0, 8);
+    if (slides.length < 2) return;
+
+    var FADE = 900, HOLD = reduceMQ.matches ? 6000 : 4000;
+    var imgs = [first], dots = [], cur = 0, timer = 0, left = HOLD, t0 = 0, running = false, inView = false, token = 0;
+    first.setAttribute("data-i", "0");
+
+    function ensure(i) {         // tạo + tải ảnh i nếu chưa có
+      if (imgs[i]) return imgs[i];
+      var id = slides[i].id;
+      var im = document.createElement("img");
+      im.className = "arch__img";
+      im.alt = str(slides[i].alt, 80) || "Bền, ảnh chân dung";
+      im.width = 380; im.height = 428;
+      im.decoding = "async";
+      im.setAttribute("aria-hidden", "true");
+      im.sizes = "260px";
+      im.srcset = "assets/photos/" + id + "-380.webp 380w, assets/photos/" + id + "-760.webp 760w";
+      im.src = "assets/photos/" + id + "-380.webp";
+      frame.appendChild(im);
+      imgs[i] = im;
+      return im;
+    }
+    function mark() {
+      dots.forEach(function (d, k) { d.setAttribute("aria-current", k === cur ? "true" : "false"); });
+    }
+    function show(i) {           // chuyển sang ảnh i sau khi ảnh đã tải
+      var my = ++token;
+      var im = ensure(i);
+      var go = function () {
+        if (my !== token) return;
+        var prev = imgs[cur];
+        if (prev && prev !== im) {
+          prev.classList.remove("is-on");
+          prev.classList.add("is-out");
+          prev.setAttribute("aria-hidden", "true");
+          setTimeout(function () { if (!prev.classList.contains("is-on")) prev.classList.remove("is-out"); }, FADE + 60);
+        }
+        im.classList.remove("is-out");
+        void im.offsetWidth;     // khởi động lại hoạt ảnh zoom từ scale 1
+        im.classList.add("is-on");
+        im.removeAttribute("aria-hidden");
+        cur = i;
+        mark();
+        if (slides.length > 1) ensure((i + 1) % slides.length);   // tải trước đúng 1 ảnh kế tiếp
+        left = HOLD; schedule();
+      };
+      if (im.complete && im.naturalWidth) go();
+      else { im.addEventListener("load", go, { once: true }); im.addEventListener("error", function () { if (my === token) { left = HOLD; schedule(); } }, { once: true }); }
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (!running) return;
+      t0 = performance.now();
+      timer = setTimeout(function () { show((cur + 1) % slides.length); }, left);
+    }
+    function update() {
+      var run = inView && !document.hidden;
+      if (run === running) return;
+      running = run;
+      fig.classList.toggle("is-paused", !run);
+      if (run) { schedule(); ensure((cur + 1) % slides.length); }
+      else { clearTimeout(timer); left = Math.max(300, left - (performance.now() - t0)); }
+    }
+
+    slides.forEach(function (_, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Ảnh " + (i + 1) + " trên " + slides.length);
+      b.addEventListener("click", function () {
+        if (i === cur) return;
+        left = HOLD;
+        show(i);
+      });
+      dotsBox.appendChild(b);
+      dots.push(b);
+    });
+    dotsBox.hidden = false;
+    mark();
+    fig.classList.add("is-paused");
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; update(); }, { threshold: 0.25 }).observe(fig);
+    } else { inView = true; update(); }
+    document.addEventListener("visibilitychange", update);
+  }
+
+  /* ------------------------------------------------------------------
    * 5. Đồng hồ đếm ngược đến buổi lễ (16:00 06/12/2026 giờ VN = 09:00Z)
    * ------------------------------------------------------------------ */
   function setupCountdown() {
@@ -1338,6 +1435,7 @@
       }
       buildFilm();
       buildMail();
+      if (photos.arch) setupArch(photos.arch.slides);
       if (photos.audio) setupMusic(photos.audio);
     });
 })();
