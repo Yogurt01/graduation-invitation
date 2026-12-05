@@ -14,7 +14,7 @@ Muốn đổi chỗ cắt ảnh: sửa `focus` (dọc, %) / `focusX` (ngang, %) 
 cp guests.sample.csv guests.csv        # lần đầu: xóa 5 dòng mẫu, điền khách thật (guests.csv không lên git)
 python3 scripts/make_links.py --prune  # sinh guests/<id>.json + links.csv, xóa file khách mẫu
 ```
-Cột: `name, group (thayco|giadinh|anhchi|banbe|banrieng), greeting, note (≤ 40 chữ), id (để trống), self, you`. Cột `you` là danh xưng người nhận, vd. thầy, cô, bác, cả nhà. Để trống thì tự suy từ chữ đầu của tên ("gia đình …" thành "cả nhà"). Cột khác (phone, email…) bị bỏ qua. Chạy lại bao nhiêu lần cũng được, id đã có không đổi. Link gửi khách nằm trong `links.csv`.
+Cột: `name, group (thayco|giadinh|anhchi|banbe|banrieng), greeting, note (≤ 40 chữ), id (để trống), self, you`. Cột `you` là danh xưng người nhận, vd. thầy, cô, bác, cả nhà. Để trống thì tự suy từ chữ đầu của tên ("gia đình …" thành "cả nhà"). Cột `memory` (`yes`|`no`, mặc định `no`): `yes` thì link có thêm `&memory=yogurt01` và khách thấy dải phim "Một vài khung hình"; không có tham số này (hoặc giá trị khác) thì khối bị gỡ khỏi trang, không tải ảnh dải phim. Đây chỉ là ẩn, không phải bảo mật: ai biết tham số vẫn xem được, và các file ảnh dải phim vẫn nằm công khai trong repo. Cột khác (phone, email…) bị bỏ qua. Chạy lại bao nhiêu lần cũng được, id đã có không đổi. Link gửi khách nằm trong `links.csv`.
 
 ## Deploy
 Sửa `BASE_URL` trong `scripts/config.py` thành `https://<user>.github.io/<repo>/`, chạy lại `make_links.py`, rồi:

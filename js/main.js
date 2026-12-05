@@ -236,7 +236,9 @@
     ["40% 80%", 1.8], ["85% 70%", 1.5], ["30% 45%", 2.1]
   ];
   var MAX_PER_ROW = 22;
+  // Chỉ memory=yogurt01 (đúng từng chữ) mới có dải phim; còn lại gỡ hẳn khỏi DOM, không dựng khung, không tải ảnh dải phim
   var film = document.querySelector(".film");
+  if (film && !doc.classList.contains("memory")) { film.remove(); film = null; }
   var photos = null;
 
   function px(el, name) {

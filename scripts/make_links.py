@@ -6,7 +6,7 @@ Dùng:
     python3 scripts/make_links.py --csv guests.sample.csv
     python3 scripts/make_links.py --prune         # xóa guests/*.json không còn trong CSV (vd. khách mẫu)
 
-Cột đọc: name, group, greeting, note, id, self, you, addr (cách gọi ở hero; trống thì theo nhóm). Mọi cột khác (phone, email...) bị bỏ qua
+Cột đọc: name, group, greeting, note, id, self, you, addr (cách gọi ở hero; trống thì theo nhóm), memory (yes|no, trống = no: yes thì link có thêm &memory=yogurt01 để hiện dải phim "Một vài khung hình"; không ghi vào guests/<id>.json). Mọi cột khác (phone, email...) bị bỏ qua
 và KHÔNG bao giờ được ghi vào guests/<id>.json.
 - id đã có thì giữ nguyên (link đã gửi không hỏng); id mới được ghi ngược vào CSV.
 - greeting để trống -> lấy mặc định theo nhóm (scripts/config.py).
@@ -30,7 +30,8 @@ ID_RE = re.compile(r"^[a-z0-9-]{3,40}$")
 ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789"  # bỏ 0/o/1/l
 PHONE_RE = re.compile(r"(?:\+?84|0)[\s.-]?\d(?:[\s.-]?\d){7,9}")
 EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
-FIELDS = ["name", "group", "greeting", "note", "id", "self", "you", "addr"]
+FIELDS = ["name", "group", "greeting", "note", "id", "self", "you", "addr", "memory"]
+MEMORY_PARAM = "&memory=yogurt01"   # khách memory=yes: link có thêm tham số này (chỉ ẩn/hiện dải phim, không phải bảo mật)
 
 
 def slug(text):
@@ -173,7 +174,12 @@ def main():
 
         (GUESTS / f"{gid}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         written += 1
-        links.append({"name": name, "group": group, "link": f"{base}?id={gid}"})
+        mem = r.get("memory", "").lower()
+        if mem not in ("", "yes", "no"):
+            warns.append(f"Dòng {n} ({name}): memory '{mem}' không phải yes/no -> coi như no")
+        if not r.get("memory"):
+            r["memory"] = "no"
+        links.append({"name": name, "group": group, "link": f"{base}?id={gid}" + (MEMORY_PARAM if mem == "yes" else "")})
 
     # Ghi id ngược vào CSV (giữ nguyên mọi cột khác)
     with src.open("w", encoding="utf-8-sig", newline="") as f:

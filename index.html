@@ -38,6 +38,12 @@
   <link rel="preload" href="assets/fonts/imperial-script-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
   <script>
+    /* Khối "Một vài khung hình" chỉ hiện khi URL có memory=yogurt01 (ẩn thôi, không phải bảo mật); js/main.js gỡ hẳn khối khỏi DOM nếu không có */
+    (function () {
+      try { if (new URLSearchParams(location.search).get("memory") === "yogurt01") document.documentElement.classList.add("memory"); } catch (e) {}
+    })();
+  </script>
+  <script>
     /* Ẩn phần chữ cá nhân hóa tối đa 2.5s (khối này nằm dưới màn hình đầu) khi có ?id= hợp lệ, để không nháy từ bản chung sang bản riêng */
     (function () {
       var d = document.documentElement;
