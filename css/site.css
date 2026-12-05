@@ -551,17 +551,17 @@ a { color: inherit; }
   color: var(--fg);
 }
 /* Hiện như đang viết tay (js/main.js, setupHeroSeq đặt --d = độ trễ, --dur = thời lượng cho từng phần tử):
-   1) ảnh nền mờ dần vào 800ms; 2) lớp tối phủ lên 1000ms; 3) từng dòng từ trên xuống: chữ viết tay (Imperial Script,
-   data-seq="write") quét mặt nạ trái -> phải 900ms, chữ in (data-seq="fade") fade + dịch lên 10px 300ms, cách nhau 150ms;
-   4) bảng ngày/giờ/địa điểm fade + dịch lên 500ms; 5) gợi ý cuộn. .is-done = hoàn tất ngay (cuộn/chạm/phím, reduced-motion). */
+   1) ảnh nền mờ dần vào 500ms; 2) lớp tối phủ lên 600ms (chồng 200ms); 3) từng dòng từ trên xuống: chữ viết tay (Imperial Script,
+   data-seq="write") quét mặt nạ trái -> phải 550ms, chữ in (data-seq="fade") fade + dịch lên 10px 250ms, cách nhau 100ms;
+   4) bảng ngày/giờ/địa điểm fade + dịch lên 400ms; 5) gợi ý cuộn. .is-done = hoàn tất ngay (cuộn/chạm/phím, reduced-motion). */
 .js .hero__media, .js .hero__shade { opacity: 0; }
-.js .hero__media { transition: opacity .8s ease-out; }
-.js .hero__shade { transition: opacity 1s ease-in-out .8s; }
+.js .hero__media { transition: opacity .5s ease-out; }
+.js .hero__shade { transition: opacity .6s ease-in-out .3s; }
 .js .hero.is-go .hero__media, .js .hero.is-go .hero__shade { opacity: 1; }
 .js .hero [data-seq="fade"], .js .hero [data-seq="info"] {
   opacity: 0;
   transform: translate3d(0, 10px, 0);
-  transition: opacity var(--dur, .3s) ease-out var(--d, 0s), transform var(--dur, .3s) ease-out var(--d, 0s);
+  transition: opacity var(--dur, .25s) ease-out var(--d, 0s), transform var(--dur, .25s) ease-out var(--d, 0s);
 }
 .js .hero [data-seq="info"] { transform: translate3d(0, 16px, 0); }
 .js .hero.is-go [data-seq="fade"], .js .hero.is-go [data-seq="info"] { opacity: 1; transform: none; }
@@ -580,7 +580,7 @@ a { color: inherit; }
   -webkit-mask-position: 100% 0;
   mask-position: 100% 0;
   transition-property: -webkit-mask-position, mask-position;
-  transition-duration: var(--dur, .9s), var(--dur, .9s);
+  transition-duration: var(--dur, .55s), var(--dur, .55s);
   transition-timing-function: linear, linear;
   transition-delay: var(--d, 0s), var(--d, 0s);
 }

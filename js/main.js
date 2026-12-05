@@ -869,9 +869,9 @@
   whenIntroDone(maybeReveal);
 
   /* Hero hiện như đang viết tay (hiệu ứng ở CSS .js .hero [data-seq]; ở đây chỉ tính độ trễ):
-     ảnh nền 800ms -> lớp tối 1000ms -> từng dòng từ trên xuống (viết tay 900ms, chữ in 300ms, cách nhau 150ms)
-     -> bảng thông tin 500ms -> gợi ý cuộn. Cuộn/chạm/bấm phím trong lúc đang hiện: hoàn tất ngay. */
-  var SEQ = { media: 800, shade: 1000, write: 900, fade: 300, info: 500, gap: 150 };
+     ảnh nền 500ms -> lớp tối 600ms (chồng 200ms) -> từng dòng từ trên xuống (viết tay 550ms, chữ in 250ms, cách nhau 100ms)
+     -> bảng thông tin 400ms -> gợi ý cuộn. Cuộn/chạm/bấm phím trong lúc đang hiện: hoàn tất ngay. */
+  var SEQ = { media: 500, shade: 600, overlap: 200, write: 550, fade: 250, info: 400, gap: 100 };
   function setupHeroSeq(hero) {
     var cue = hero.querySelector(".hero__scroll");
     if (cue) {
@@ -879,7 +879,7 @@
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
     }
-    var t = SEQ.media + SEQ.shade;
+    var t = SEQ.media + SEQ.shade - SEQ.overlap;   // lớp tối bắt đầu khi ảnh còn 200ms
     hero.querySelectorAll("[data-seq]").forEach(function (el) {
       var kind = el.getAttribute("data-seq");
       var dur = SEQ[kind] || SEQ.fade;
