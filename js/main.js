@@ -46,6 +46,11 @@
     buddy: {
       self: "mình",
       you: "cậu"
+    },
+    // Khách đặc biệt: như buddy; chân trang sau buổi lễ riêng (xem closingText)
+    special: {
+      self: "mình",
+      you: "cậu"
     }
   };
 
@@ -147,6 +152,7 @@
       if (notes.ended) return "Thật vinh dự vì đã được chụp cùng " + you + tail;
       return "Thật vinh dự nếu " + (self === "mình" ? "" : self + " ") + "được chụp cùng " + you + tail;
     }
+    if (notes.ended && g === "special") return "Cảm ơn " + you + " đã đến, và đã chụp cùng " + self + " một tấm hình vào ngày đặc biệt này.";
     if (notes.ended) return "Cảm ơn " + you + " đã chụp cùng " + self + " một tấm hình vào ngày đặc biệt này.";
     return "Mong được chụp cùng " + you + " một tấm hình vào ngày đặc biệt của\u00a0" + self + ".";
   }
