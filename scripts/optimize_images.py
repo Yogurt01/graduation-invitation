@@ -8,7 +8,7 @@ Nguồn (ảnh gốc, nằm trong .gitignore):
   images/indi/indi_N.ext    ảnh chân dung
   images/group/group_N.ext  ảnh nhóm cho dải phim (khung 3:2), theo thứ tự số; cũng là nguồn ghép nền khảm (mosaic)
   images/deco/deco_N.ext    ảnh trang trí có màu (khối Bức thư): xuất bản nhỏ 600w + bản lớn (cạnh dài 1600px), GIỮ MÀU
-Chỗ dùng ảnh indi sửa ở HERO / ARCH / BAND / GRID bên dưới (và ghi lại trong docs/photos.md).
+Chỗ dùng ảnh indi sửa ở HERO / ARCH / GRID bên dưới (và ghi lại trong docs/photos.md).
 
 photos.json giữ "focus" (vị trí dọc, %, mặc định 35) và "focusX" (ngang, %, mặc định 50) của từng ảnh
 theo vai trò + tên file gốc. Sửa số trong photos.json rồi chạy lại để cắt lại.
@@ -34,7 +34,6 @@ OG = ROOT / "assets/og.jpg"
 # Chỗ dùng ảnh indi (tên không có đuôi)
 HERO = "indi_1"                    # hero + og.jpg
 ARCH = "indi_3"                    # khung vòm ở Hẹn gặp
-BAND = "indi_10"                   # dải ảnh nền dưới bảng kính của khối thông tin
 GRID = ["indi_2", "indi_4", "indi_5", "indi_6", "indi_7", "indi_8", "indi_9", "indi_13"]  # nền lưới Lời tri ân
 
 EXTS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
@@ -43,13 +42,11 @@ STRIP_WIDTHS = (360, 480)         # khung 180x120 (mobile) / 240x160 (>=768px), 
 HERO_P = (720, 1080)              # dọc 9:16 cho điện thoại (không phóng to quá ảnh gốc)
 HERO_L = (960, 1600)              # ngang, giữ tỉ lệ ảnh gốc
 ARCH_W = (380, 760)               # khung vòm 8:9
-BAND_W = (800, 1280)              # dải nền, giữ tỉ lệ ảnh gốc
 GRID_W = 320                      # ô vuông
 # Ngân sách (KB)
 STRIP_FRAME_KB = 20
 STRIP_TOTAL_KB = 900              # mỗi bộ biến thể (360w hoặc 480w), 43 ảnh; chỉ tải khi dải phim sắp vào màn hình
 HERO_KB = 150
-BAND_KB = 120
 ARCH_KB = 60
 GRID_KB = 16
 FONTS_KB = 80                     # woff2 trong assets/fonts
@@ -190,7 +187,7 @@ def main():
     if pj.exists():
         try:
             d = json.loads(pj.read_text(encoding="utf-8"))
-            for role in ("hero", "arch", "band"):
+            for role in ("hero", "arch"):
                 e = d.get(role) or {}
                 if e.get("src"):
                     old[(role, e["src"])] = e
@@ -217,7 +214,7 @@ def main():
         (OUT / name).write_bytes(data)
         total += len(data)
 
-    print(f"Ảnh nguồn: {len(group)} ảnh group · hero {HERO} · vòm {ARCH} · dải nền {BAND} · lưới {len(GRID)} ảnh" + (" · NUNG ĐEN TRẮNG" if GRAY else ""))
+    print(f"Ảnh nguồn: {len(group)} ảnh group · hero {HERO} · vòm {ARCH} · lưới {len(GRID)} ảnh" + (" · NUNG ĐEN TRẮNG" if GRAY else ""))
 
     # --- Hero ---------------------------------------------------------------
     hp = find(SRC_INDI, HERO)
@@ -261,16 +258,6 @@ def main():
         data, q = encode(resize_w(arch_base, w), ARCH_KB, q_start=78, q_min=45)
         write(f"arch-{w}.webp", data)
         print(f"  arch-{w}.webp           {kb(len(data)):>9}  q{q}")
-
-    # --- Dải nền khối thông tin ---------------------------------------------
-    bp = find(SRC_INDI, BAND)
-    bfy, bfx = focus("band", bp.name)
-    band_im = load(bp)
-    print(f"\nDải nền ({bp.name}):")
-    for w in BAND_W:
-        data, q = encode(resize_w(band_im, w), BAND_KB, q_start=72, q_min=40)
-        write(f"band-{w}.webp", data)
-        print(f"  band-{w}.webp           {kb(len(data)):>9}  q{q}")
 
     # --- Lưới nền Lời tri ân --------------------------------------------------
     grid = []
@@ -367,7 +354,6 @@ def main():
     manifest = {
         "hero": {"src": hp.name, "focus": fy, "focusX": fx, "w": im.width, "h": im.height},
         "arch": {"id": "arch", "src": ap.name, "focus": afy, "focusX": afx},
-        "band": {"id": "band", "src": bp.name, "focus": bfy, "focusX": bfx},
         "grid": grid,
         "strip": strip,
         "deco": deco,

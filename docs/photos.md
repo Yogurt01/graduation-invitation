@@ -139,7 +139,7 @@ Ghi chú thêm (chưa loại): `group_33` là ảnh chụp màn hình máy tính
 | Hero + `og.jpg` | indi_1 (1536×1024, ngang) | Bản dọc 9:16 cắt 576×1024, focus ngang 15% để lấy đầu, tay và hộp quà. Ảnh gốc chỉ 1536px nên bản dọc hơi mềm trên điện thoại màn lớn. Cắt dọc này cũng loại mẩu logo ở góc dưới phải ảnh. |
 | Khung vòm Hẹn gặp | indi_3 (dọc, mũ cử nhân, cười) | Cắt 8:9, focus dọc 30% giữ mũ và mặt. |
 | Nền lưới Lời tri ân | indi_2, 4, 5, 6, 7, 8, 9, 13 | Ô vuông 320px, đen trắng mờ bằng CSS, mỗi ảnh có focus riêng để không cắt mất đầu. Lặp lại đến đủ 30 ô. |
-| Dải ảnh nền dưới bảng kính (khối thông tin) | indi_10 (ngang, tượng vàng) | Giữ tỉ lệ gốc, focus ngang 58%. |
+| Dải ảnh nền dưới bảng kính (khối thông tin) | indi_10 | Đã bỏ (khối Nhắn nhủ nay dùng nền trời sao), không còn sinh ảnh band. |
 | Chưa dùng | indi_11 (ảnh mờ chụp từ sau lưng), indi_12 (ảnh chụp màn hình máy ảnh) | Chất lượng/nội dung chưa hợp làm nền, bạn quyết. |
 | Dải phim | toàn bộ ảnh group (43 ảnh, 22 ảnh mỗi hàng) | Dải phim chỉ dùng ảnh group, không lẫn ảnh indi. |
 

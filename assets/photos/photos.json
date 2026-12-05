@@ -12,12 +12,6 @@
     "focus": 30,
     "focusX": 50
   },
-  "band": {
-    "id": "band",
-    "src": "indi_10.jpg",
-    "focus": 40,
-    "focusX": 58
-  },
   "grid": [
     {
       "id": "grid-01",
