@@ -18,7 +18,7 @@
       self: "mình",
       you: "",
       greeting: "Thân mời bạn",
-      arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh\u00a0I.",
+      arrive: "Đến cổng trường thì gọi cho {self}, {self} ra đón {you}.",
       closing: "Đến được hay không, nhắn {self} một tiếng là\u00a0được."
     },
     banbe: { you: "bạn" },
@@ -27,13 +27,12 @@
     thayco: {
       self: "em",
       you: "thầy cô",
-      arrive: "{You} đến trường thì gọi {self}, {self} ra đón ở\u00a0sảnh\u00a0I\u00a0ạ.",
+      arrive: "Đến cổng trường thì gọi cho {self}, {self} ra đón {you}\u00a0ạ.",
       closing: "{You} có đến được không, nhắn {self} một\u00a0tiếng\u00a0ạ."
     },
     giadinh: {
       self: "con",
-      you: "người nhà",
-      arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh\u00a0I."
+      you: "người nhà"
     },
     // Bạn riêng (không thuộc nhóm bạn bè chung): mình - cậu, thân thư như giadinh
     banrieng: {
@@ -109,22 +108,41 @@
     el.appendChild(document.createTextNode(text.slice(cut + 1)));
   }
 
-  /* Khối "Hẹn gặp": câu chữ theo {you}; hết giờ thì đổi sang lời cảm ơn */
-  var meet = { you: "bạn", ended: false };
+  /* Section "Nhắn nhủ" (tiêu đề, Hẹn gặp, Khi đến): câu chữ theo {you}/{self}; hết giờ thì lời hẹn đổi sang lời cảm ơn. Chỉ dựng bằng text node + textContent. */
+  var notes = { you: "bạn", self: "mình", arrive: COPY["default"].arrive, ended: false };
   // Khối Bức thư: ngữ cảnh điền mẫu thư (render() ghi đè khi có ?id=), mẫu từ letters.json
   var mail = { ctx: { addr: "bạn", you: "bạn", self: "mình" }, group: "banbe", note: "", data: null, opened: {}, built: false };
-  function renderMeet() {
-    var l2 = document.querySelector("[data-meet-l2]");
-    if (l2) { // chỉ tô đỏ danh xưng {you}; dựng bằng createElement + textContent
-      var you = document.createElement("span");
-      you.className = "name";
-      you.textContent = meet.you;
-      l2.textContent = "có ";
-      l2.appendChild(you);
-      l2.appendChild(document.createTextNode(" là vui."));
+
+  function field(name) { return document.querySelector('[data-f="' + name + '"]'); }
+  function youSpan(you) {
+    var sp = document.createElement("span");
+    sp.className = "name";
+    sp.textContent = you;
+    return sp;
+  }
+  function setParts(el, parts) {
+    if (!el) return;
+    el.textContent = "";
+    parts.forEach(function (x) { el.appendChild(typeof x === "string" ? document.createTextNode(x) : x); });
+  }
+  function renderNotes() {
+    var you = notes.you;
+    setParts(field("notes-title"), ["Một chút nhắn nhủ cho ", youSpan(you), " vào ngày hôm đó…"]);
+    var h = field("meet-h");
+    if (h) {
+      var l1 = document.createElement("span"), l2 = document.createElement("span");
+      setParts(l1, ["Chỉ cần ", youSpan(you), " đến,"]);
+      l2.textContent = "vậy là đủ.";
+      h.textContent = "";
+      h.appendChild(l1);
+      h.appendChild(document.createTextNode(" "));
+      h.appendChild(l2);
+      h.hidden = notes.ended;
     }
-    var el = document.querySelector("[data-meet]");
-    if (el && meet.ended) el.textContent = "Cảm ơn " + meet.you + " đã đến.";
+    var line = field("meet-line");
+    if (line) line.textContent = notes.ended ? "Cảm ơn " + you + " đã đến." : "Hẹn gặp " + you + " tại HCMUS.";
+    var arrive = field("arrive");
+    if (arrive) arrive.textContent = fill(notes.arrive, notes.self, you);
   }
 
   function render(guest) {
@@ -161,9 +179,10 @@
     mail.ctx = { addr: addr, you: you || "bạn", self: self };
     mail.group = guest.group;
     mail.note = guest.note || "";
-    meet.you = you || "bạn";
-    renderMeet();
-    setHallText("arrive", fill(c.arrive, self, you));
+    notes.you = you || "bạn";
+    notes.self = self;
+    notes.arrive = c.arrive;
+    renderNotes();
     setHallText("closing", fill(c.closing, self, you));
   }
 
@@ -298,38 +317,6 @@
 
   var eagerImages = false;
 
-  // Nền lưới ảnh của "Lời tri ân": lặp ảnh dải phim từ photos.json, tải khi gần vào màn hình
-  // Dải ảnh dưới bảng kính của khối thông tin: ảnh đầu tiên trong photos.json
-  function buildInfoPhoto() {
-    var box = document.querySelector(".info__photo");
-    if (!box || !photos) return;
-    // Ảnh dải nền "band" (indi); thiếu thì dùng ảnh dải phim đầu tiên
-    var b = photos.band && photos.band.id === "band" ? photos.band : null;
-    var p = b || (photos.strip || []).filter(function (q) { return q && /^strip-\d{2,3}$/.test(q.id); })[0];
-    if (!p) return;
-    var img = document.createElement("img");
-    img.alt = "";
-    img.decoding = "async";
-    img.width = 1280;
-    img.height = 854;
-    var s1 = b ? "assets/photos/band-800.webp" : "assets/photos/" + p.id + "-480.webp";
-    img.setAttribute("data-src", s1);
-    img.setAttribute("data-srcset", b ? "assets/photos/band-800.webp 800w, assets/photos/band-1280.webp 1280w" : s1 + " 480w");
-    img.sizes = "100vw";
-    var bx = Number(p.focusX), by = Number(p.focus);
-    if (b && isFinite(bx) && isFinite(by)) img.style.objectPosition = Math.max(0, Math.min(100, bx)) + "% " + Math.max(0, Math.min(100, by)) + "%";
-    box.textContent = "";
-    box.appendChild(img);
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) {
-        if (es.some(function (e) { return e.isIntersecting; })) { loadImg(img); io.disconnect(); }
-      }, { rootMargin: "600px 0px" });
-      io.observe(box);
-    } else {
-      loadImg(img);
-    }
-  }
-
   function buildFilm() {
     if (!film || !photos) return;
     var rows = film.querySelectorAll(".film__row");
@@ -456,50 +443,10 @@
   }
 
   /* ------------------------------------------------------------------
-   * 5. Sao chép địa chỉ
-   * ------------------------------------------------------------------ */
-  function setupCopy() {
-    var btn = document.querySelector("[data-copy]");
-    var status = document.querySelector(".route__status");
-    if (!btn || !status) return;
-    var t;
-    function say(msg) {
-      status.textContent = msg;
-      clearTimeout(t);
-      t = setTimeout(function () { status.textContent = ""; }, 3000);
-    }
-    function fallback(text) {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta);
-      return ok;
-    }
-    btn.addEventListener("click", function () {
-      var text = btn.getAttribute("data-copy");
-      var ok = function () { say("Đã sao chép địa chỉ."); };
-      var fail = function () {
-        if (fallback(text)) ok(); else say("Chưa sao chép được. Nhấn giữ vào địa chỉ phía trên để sao chép.");
-      };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(ok, fail);
-      } else {
-        fail();
-      }
-    });
-  }
-
-  /* ------------------------------------------------------------------
-   * 5b. Đồng hồ đếm ngược đến buổi lễ (16:00 06/12/2026 giờ VN = 09:00Z)
+   * 5. Đồng hồ đếm ngược đến buổi lễ (16:00 06/12/2026 giờ VN = 09:00Z)
    * ------------------------------------------------------------------ */
   function setupCountdown() {
-    var sec = document.querySelector(".meet");
+    var sec = document.querySelector(".notes");
     var clock = sec && sec.querySelector(".meet__clock");
     if (!clock) return;
     var target = Date.parse(sec.getAttribute("data-target"));
@@ -511,11 +458,9 @@
     function pad(n) { return (n < 10 ? "0" : "") + n; }
     function over() {
       if (iv) { clearInterval(iv); iv = null; }
-      meet.ended = true;
+      notes.ended = true;
       clock.hidden = true;
-      var title = sec.querySelector(".meet__title");
-      if (title) title.hidden = true;
-      renderMeet();
+      renderNotes();
     }
     function tick() {
       var t = Math.floor((target - Date.now()) / 1000);
@@ -525,11 +470,11 @@
       cells.m.textContent = pad(Math.floor(t % 3600 / 60));
       cells.s.textContent = pad(t % 60);
     }
-    function run() { if (!iv && !meet.ended) iv = setInterval(tick, 1000); }
+    function run() { if (!iv && !notes.ended) iv = setInterval(tick, 1000); }
     function stop() { if (iv) { clearInterval(iv); iv = null; } }
 
     tick();
-    if (meet.ended) return;
+    if (notes.ended) return;
     clock.hidden = false;
     run();
     document.addEventListener("visibilitychange", function () {
@@ -654,9 +599,9 @@
     return api;
   }
 
-  // Khối "Hẹn gặp": chỉ chạy khi nằm trong viewport và tab đang hiện
+  // Trời sao của section Nhắn nhủ: chỉ chạy khi nằm trong viewport và tab đang hiện
   function setupMeetSky() {
-    var sec = document.querySelector(".meet");
+    var sec = document.querySelector(".notes");
     var cv = sec && sec.querySelector(".sky");
     if (!cv) return;
     var sky = createSky(cv, null);
@@ -816,11 +761,9 @@
    *    Chỉ ẩn khi <html class="js">; lỗi thì gỡ hết lớp .rv để nội dung hiện bình thường.
    * ------------------------------------------------------------------ */
   var REVEAL = [
-    ".slate > div", ".info .actions > *",
     ".mail__letters", ".mail__photos",
-    ".meet__l1", ".meet__l2", ".arch", ".meet__clock", ".meet__line",
+    ".notes__title", ".gcard",
     ".film__head", ".film__rows",
-    ".route .h2", ".route__addr", ".route .actions > *", ".route__parking-title", ".parking li",
     ".end .wrap > *"
   ].join(",");
   var STEP = 100, MAX_STEPS = 6, revealStarted = false;
@@ -1306,7 +1249,6 @@
   setupModal();
   setupCountdown();
   setupMeetSky();
-  setupCopy();
   var hero = document.querySelector(".hero");
   if (hero) { watchRunning(hero); setupHeroSeq(hero); fitName(hero); }
   setupFilm();
@@ -1326,7 +1268,6 @@
       }
       buildFilm();
       buildMail();
-      buildInfoPhoto();
       if (photos.audio) setupMusic(photos.audio);
     });
 })();

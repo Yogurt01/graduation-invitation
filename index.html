@@ -200,26 +200,6 @@
       <span class="mail__scroll" aria-hidden="true"><i></i></span>
     </section>
 
-    <section class="meet on-dark" aria-labelledby="meet-title" data-target="2026-12-06T09:00:00Z">
-      <canvas class="sky" aria-hidden="true"></canvas>
-      <div class="wrap">
-        <h2 id="meet-title" class="h2 meet__title">
-          <span class="meet__l1">Có hẹn cùng <span class="name">Bền</span>,</span>
-          <span class="meet__l2" data-meet-l2>có <span class="name">bạn</span> là vui.</span>
-        </h2>
-        <figure class="arch">
-          <img src="assets/photos/arch-380.webp" srcset="assets/photos/arch-380.webp 380w, assets/photos/arch-760.webp 760w" sizes="(min-width: 420px) 380px, 90vw" width="380" height="428" alt="Bền, ảnh chân dung" loading="lazy" decoding="async">
-        </figure>
-        <div class="meet__clock" role="timer" aria-label="Thời gian còn lại đến buổi lễ" hidden>
-          <div><b data-u="d">0</b><span>ngày</span></div>
-          <div><b data-u="h">00</b><span>giờ</span></div>
-          <div><b data-u="m">00</b><span>phút</span></div>
-          <div><b data-u="s">00</b><span>giây</span></div>
-        </div>
-        <p class="meet__line" data-meet>Hẹn gặp ở sảnh&nbsp;<span class="serif-i">I</span>.</p>
-      </div>
-    </section>
-
     <section class="film grain on-dark" aria-labelledby="film-title">
       <div class="film__head wrap">
         <h2 id="film-title" class="film__label label">Một vài khung hình</h2>
@@ -231,52 +211,61 @@
       </div>
     </section>
 
-    <section class="route" aria-labelledby="route-title">
-      <div class="wrap">
-        <h2 id="route-title" class="h2">Đường đến</h2>
-        <address class="route__addr" id="address"><strong>Sảnh&nbsp;<span class="serif-i">I</span></strong>, Trường Đại học Khoa học Tự&nbsp;nhiên, <span class="nowrap">ĐHQG-HCM</span><br>227 Nguyễn Văn Cừ, Quận&nbsp;5, <span class="nowrap">TP.HCM</span></address>
-        <div class="actions">
-          <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Khoa%20h%E1%BB%8Dc%20T%E1%BB%B1%20nhi%C3%AAn%2C%20227%20Nguy%E1%BB%85n%20V%C4%83n%20C%E1%BB%AB%2C%20Qu%E1%BA%ADn%205%2C%20TP.HCM" target="_blank" rel="noopener">Chỉ đường</a>
-          <button class="btn btn--ghost" type="button" data-copy="Sảnh I, Trường Đại học Khoa học Tự nhiên, 227 Nguyễn Văn Cừ, Quận&nbsp;5, TP.HCM">Sao chép địa chỉ</button>
-        </div>
-        <p class="route__status" role="status" aria-live="polite"></p>
+    <section class="notes on-dark" id="notes" aria-labelledby="notes-title" data-target="2026-12-06T09:00:00Z">
+      <canvas class="sky" aria-hidden="true"></canvas>
+      <div class="notes__inner">
+        <h2 id="notes-title" class="notes__title" data-f="notes-title" data-personal>Một chút nhắn nhủ cho <span class="name">bạn</span> vào ngày hôm đó…</h2>
+        <div class="notes__cards">
 
-        <h3 class="route__parking-title label">Gửi xe ở một trong các chỗ</h3>
-        <ul class="parking">
+          <article class="gcard gcard--meet" aria-labelledby="meet-h">
+            <h3 id="meet-h" class="gcard__script" data-f="meet-h" data-personal><span>Chỉ cần <span class="name">bạn</span> đến,</span> <span>vậy là đủ.</span></h3>
+            <figure class="arch">
+              <img src="assets/photos/arch-380.webp" srcset="assets/photos/arch-380.webp 380w, assets/photos/arch-760.webp 760w" sizes="260px" width="380" height="428" alt="Bền, ảnh chân dung" loading="lazy" decoding="async">
+            </figure>
+            <div class="meet__clock" role="timer" aria-label="Thời gian còn lại đến buổi lễ" hidden>
+              <div><b data-u="d">0</b><span>ngày</span></div>
+              <div><b data-u="h">00</b><span>giờ</span></div>
+              <div><b data-u="m">00</b><span>phút</span></div>
+              <div><b data-u="s">00</b><span>giây</span></div>
+            </div>
+            <p class="meet__line" data-f="meet-line" data-personal>Hẹn gặp bạn tại HCMUS.</p>
+          </article>
+
+          <article class="gcard gcard--tips" aria-labelledby="tips-h">
+            <h3 id="tips-h" class="gcard__title">Vài điều nhỏ</h3>
+            <dl class="tips">
+              <div>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+                <dt class="label">Khi đến</dt>
+                <dd><p data-f="arrive" data-personal>Đến cổng trường thì gọi cho mình, mình ra đón bạn.</p><a class="tel" href="tel:+84329949072">0329 949 072</a></dd>
+              </div>
+              <div>
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8V6.5a2 2 0 1 0-2-2"/><path d="M12 8 3 14.5a1 1 0 0 0 .6 1.8h16.8a1 1 0 0 0 .6-1.8L12 8z"/></svg>
+                <dt class="label">Trang phục</dt>
+                <dd><p>Thoải mái, lịch sự.</p></dd>
+              </div>
+            </dl>
+            <div class="gcard__actions">
+              <a class="gbtn" href="invitation.ics">Thêm vào lịch</a>
+              <a class="glink" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=L%E1%BB%85%20t%E1%BB%91t%20nghi%E1%BB%87p%20%C2%B7%20Nguy%E1%BB%85n%20H%E1%BB%AFu%20B%E1%BB%81n&amp;dates=20261206T160000/20261206T170000&amp;ctz=Asia%2FHo_Chi_Minh&amp;location=S%E1%BA%A3nh%20I%2C%20Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Khoa%20h%E1%BB%8Dc%20T%E1%BB%B1%20nhi%C3%AAn%2C%20227%20Nguy%E1%BB%85n%20V%C4%83n%20C%E1%BB%AB%2C%20Qu%E1%BA%ADn%205%2C%20TP.HCM&amp;details=%C4%90%E1%BA%BFn%20tr%C6%B0%E1%BB%9Dng%20th%C3%AC%20g%E1%BB%8Di%20%C4%91%E1%BB%83%20%C4%91%C6%B0%E1%BB%A3c%20ra%20%C4%91%C3%B3n%3B%20ng%E1%BB%93i%20ch%E1%BB%9D%20%E1%BB%9F%20s%E1%BA%A3nh%20I.%20G%E1%BB%ADi%20xe%3A%20trong%20tr%C6%B0%E1%BB%9Dng%20KHTN%2C%20TTTM%20Nowzone%2C%20Tr%C6%B0%E1%BB%9Dng%20%C4%90H%20S%C6%B0%20ph%E1%BA%A1m%20ho%E1%BA%B7c%20Tr%C6%B0%E1%BB%9Dng%20THPT%20L%C3%AA%20H%E1%BB%93ng%20Phong.%20Trang%20ph%E1%BB%A5c%20tho%E1%BA%A3i%20m%C3%A1i%2C%20l%E1%BB%8Bch%20s%E1%BB%B1." target="_blank" rel="noopener">Google Calendar <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="visually-hidden"> (mở trong tab mới)</span></a>
+            </div>
+          </article>
+
+          <article class="gcard gcard--route" aria-labelledby="route-h">
+            <h3 id="route-h" class="gcard__title">Đường đến</h3>
+            <address class="route__addr"><strong>HCMUS</strong> · 227 Nguyễn Văn Cừ, Quận&nbsp;5, <span class="nowrap">TP.HCM</span></address>
+            <div class="gcard__actions">
+              <a class="gbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Khoa%20h%E1%BB%8Dc%20T%E1%BB%B1%20nhi%C3%AAn%2C%20227%20Nguy%E1%BB%85n%20V%C4%83n%20C%E1%BB%AB%2C%20Qu%E1%BA%ADn%205%2C%20TP.HCM" target="_blank" rel="noopener">Chỉ đường<span class="visually-hidden"> (mở Google Maps)</span></a>
+            </div>
+            <h4 class="label route__parking-title">Gửi xe</h4>
+            <ul class="parking">
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Khoa%20h%E1%BB%8Dc%20T%E1%BB%B1%20nhi%C3%AAn%2C%20227%20Nguy%E1%BB%85n%20V%C4%83n%20C%E1%BB%AB%2C%20Qu%E1%BA%ADn%205%2C%20TP.HCM" target="_blank" rel="noopener">Trong trường Khoa học Tự nhiên <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="visually-hidden"> (mở Google Maps)</span></a></li>
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Nowzone%20Fashion%20Mall%2C%20Nguy%E1%BB%85n%20V%C4%83n%20C%E1%BB%AB%2C%20TP.HCM" target="_blank" rel="noopener">Trung tâm thương mại Nowzone <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="visually-hidden"> (mở Google Maps)</span></a></li>
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20S%C6%B0%20ph%E1%BA%A1m%20TP.HCM%2C%20An%20D%C6%B0%C6%A1ng%20V%C6%B0%C6%A1ng%2C%20TP.HCM" target="_blank" rel="noopener">Trường Đại học Sư phạm <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="visually-hidden"> (mở Google Maps)</span></a></li>
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Tr%C6%B0%E1%BB%9Dng%20THPT%20chuy%C3%AAn%20L%C3%AA%20H%E1%BB%93ng%20Phong%2C%20Nguy%E1%BB%85n%20V%C4%83n%20C%E1%BB%AB%2C%20TP.HCM" target="_blank" rel="noopener">Trường THPT Lê Hồng Phong <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="visually-hidden"> (mở Google Maps)</span></a></li>
         </ul>
-      </div>
-    </section>
+          </article>
 
-    <section class="info notes" aria-labelledby="notes-title">
-      <div class="info__photo" aria-hidden="true"></div>
-      <div class="wrap">
-        <div class="glass-panel">
-          <h2 id="notes-title" class="h2 notes__title">Nhắn nhủ</h2>
-        <dl class="slate">
-          <div>
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-            <dt class="label">Khi đến</dt>
-            <dd><p data-f="arrive" data-personal>Đến trường thì gọi cho mình, mình ra đón. Cứ ngồi chờ ở sảnh&nbsp;<span class="serif-i">I</span>.</p></dd>
-          </div>
-          <div>
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8V6.5a2 2 0 1 0-2-2"/><path d="M12 8 3 14.5a1 1 0 0 0 .6 1.8h16.8a1 1 0 0 0 .6-1.8L12 8z"/></svg>
-            <dt class="label">Trang phục</dt>
-            <dd><p>Thoải mái, lịch sự.</p></dd>
-          </div>
-          <div>
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 16V11l1.7-4.2A2 2 0 0 1 8.6 5.5h6.8a2 2 0 0 1 1.9 1.3L19 11v5"/><path d="M3.5 16h17v2.5h-17z"/><circle cx="7.5" cy="13.5" r=".6"/><circle cx="16.5" cy="13.5" r=".6"/></svg>
-            <dt class="label">Gửi xe</dt>
-            <dd><p>Có vài chỗ gửi quanh trường.</p><a class="inline-link" href="#route-title">Xem ở mục Đường đến</a></dd>
-          </div>
-        </dl>
-        <div class="actions">
-          <a class="btn btn--primary" href="invitation.ics">Thêm vào lịch</a>
-          <a class="link-alt" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=L%E1%BB%85%20t%E1%BB%91t%20nghi%E1%BB%87p%20%C2%B7%20Nguy%E1%BB%85n%20H%E1%BB%AFu%20B%E1%BB%81n&amp;dates=20261206T160000/20261206T170000&amp;ctz=Asia%2FHo_Chi_Minh&amp;location=S%E1%BA%A3nh%20I%2C%20Tr%C6%B0%E1%BB%9Dng%20%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Khoa%20h%E1%BB%8Dc%20T%E1%BB%B1%20nhi%C3%AAn%2C%20227%20Nguy%E1%BB%85n%20V%C4%83n%20C%E1%BB%AB%2C%20Qu%E1%BA%ADn%205%2C%20TP.HCM&amp;details=%C4%90%E1%BA%BFn%20tr%C6%B0%E1%BB%9Dng%20th%C3%AC%20g%E1%BB%8Di%20%C4%91%E1%BB%83%20%C4%91%C6%B0%E1%BB%A3c%20ra%20%C4%91%C3%B3n%3B%20ng%E1%BB%93i%20ch%E1%BB%9D%20%E1%BB%9F%20s%E1%BA%A3nh%20I.%20G%E1%BB%ADi%20xe%3A%20trong%20tr%C6%B0%E1%BB%9Dng%20KHTN%2C%20TTTM%20Nowzone%2C%20Tr%C6%B0%E1%BB%9Dng%20%C4%90H%20S%C6%B0%20ph%E1%BA%A1m%20ho%E1%BA%B7c%20Tr%C6%B0%E1%BB%9Dng%20THPT%20L%C3%AA%20H%E1%BB%93ng%20Phong.%20Trang%20ph%E1%BB%A5c%20tho%E1%BA%A3i%20m%C3%A1i%2C%20l%E1%BB%8Bch%20s%E1%BB%B1." target="_blank" rel="noopener">Dùng Google Calendar <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
-        </div>
         </div>
       </div>
     </section>
