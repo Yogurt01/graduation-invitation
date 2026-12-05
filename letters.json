@@ -1,0 +1,19 @@
+{
+  "_ghi_chu": "Mẫu thư theo nhóm. Mỗi dòng (ngăn bởi \\n) là một đoạn: dòng đầu = lời chào/tiêu đề, hai dòng cuối = lời kết + chữ ký. Client điền {addr}, {you}, {self}; placeholder đứng đầu câu tự viết hoa chữ đầu. banrieng dùng chung mẫu banbe.",
+  "alias": {
+    "banrieng": "banbe"
+  },
+  "bold": [
+    "Ba mẹ",
+    "Anh chị em",
+    "Thầy cô",
+    "Bạn bè"
+  ],
+  "letters": {
+    "banbe": "Thân gửi {addr},\nMấy năm đại học trôi qua nhanh hơn mình nghĩ. Nhìn lại, mình thấy thật may mắn vì trên đoạn đường ấy có {you}.\nCó những hôm chạy deadline đến khuya, những lần bế tắc tưởng không qua nổi, và cả những lúc chỉ ngồi nói chuyện linh tinh cho nhẹ đầu. {you} đã giúp mình nhiều hơn {you} nghĩ, có khi chỉ bằng một câu hỏi han, hay một lần ở lại cùng mình đến cuối.\nNgày tốt nghiệp này, mình muốn có {you} ở đó. Chiều Chủ nhật 06.12, mình chờ {you} ở sảnh I, cùng chụp vài tấm ảnh, để sau này nhìn lại vẫn nhớ mình từng đi cùng nhau một đoạn.\nThân,\nBền",
+    "anhchi": "Thân gửi {addr},\nEm vẫn nhớ những ngày đầu còn bỡ ngỡ, chưa biết nên bắt đầu từ đâu. Những lời khuyên, những lần {you} chỉ đường cho em, có khi chỉ là một tin nhắn hỏi han đúng lúc, đã giúp em đi vững hơn rất nhiều.\nĐược gặp {you} trên hành trình này là một điều may mắn em luôn trân trọng. Hôm nay em đã đi hết chặng đường đại học, và em muốn được nói lời cảm ơn trực tiếp.\nChiều Chủ nhật 06.12, lúc 16:00, em mong được đón {you} ở sảnh I.\nEm,\nBền",
+    "giadinh": "Thân gửi {addr},\n{self} đã tốt nghiệp rồi. Phía sau tấm bằng ấy là rất nhiều lần {you} lo lắng, hỏi han, nhắc {self} ăn uống, ngủ nghỉ những hôm học khuya. Có những điều {self} chưa từng nói ra, nhưng {self} vẫn luôn nhớ.\n{self} biết mình may mắn vì lúc nào cũng có gia đình ở phía sau.\nChiều Chủ nhật 06.12, {self} mong được đón {you} ở trường, để {you} nhìn thấy nơi {self} đã học mấy năm qua, và cả nhà cùng chụp với {self} vài tấm ảnh.\n{self},\nBền",
+    "thayco": "Kính gửi {addr},\nEm xin được gửi lời cảm ơn chân thành đến {you}. Những buổi học, những lần {you} góp ý và sửa từng chi tiết trong bài làm của em đã giúp em trưởng thành hơn rất nhiều, không chỉ trong chuyên môn mà cả trong cách làm việc.\nHôm nay em đã hoàn thành chặng đường đại học. Em rất mong {you} dành chút thời gian đến dự lễ tốt nghiệp của em lúc 16:00 chiều Chủ nhật 06.12, tại sảnh I.\nEm kính thư,\nNguyễn Hữu Bền"
+  },
+  "tri_an": "Lời tri ân\nMấy năm trước, mình bước vào giảng đường với nhiều bỡ ngỡ. Hôm nay, mình khép lại chặng đường đại học.\nCó những ngày vui vì một bài làm suôn sẻ, có những đêm thức trắng vì deadline, có lúc nản đến muốn dừng lại, có những tháng miệt mài với khóa luận, và cũng có lúc thấy mình lớn lên sau mỗi lần vấp ngã. Tất cả những cung bậc ấy, giờ nhìn lại, đều đáng nhớ.\nMình đã đi hết chặng đường này, nhưng không phải một mình. Trên hành trình ấy, mình rất biết ơn:\n– Ba mẹ, đã luôn ở phía sau, lặng lẽ lo cho mình từng bữa ăn, từng giấc ngủ, và tin mình cả những lúc mình chưa tin chính mình.\n– Anh chị em, đã nhường nhịn, động viên và chỉ đường cho mình những lúc không biết bắt đầu từ đâu.\n– Thầy cô, đã kiên nhẫn chỉ dạy, góp ý từng chi tiết, và cho mình cơ hội được thử, được sai, được làm lại.\n– Bạn bè, đã cùng mình chạy deadline, chia nhau từng tài liệu, và làm những năm tháng này vui hơn rất nhiều.\nTấm bằng này có phần của mọi người.\nCảm ơn, vì đã đi cùng mình.\nBền"
+}

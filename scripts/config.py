@@ -28,6 +28,7 @@ GROUPS = {
     "thayco":  {"greeting": "Kính gửi {name}", "self": "em",   "signature": "Em, Nguyễn Hữu Bền", "addr": "{name}",     "invite": "Kính mời,"},
     "giadinh": {"greeting": "Gửi {name}",      "self": "con",  "signature": "Nguyễn Hữu Bền",      "addr": "{name}",     "invite": "Thân mời,"},
     "banbe":   {"greeting": "Gửi {given}",      "self": "mình", "signature": "Bền",                 "addr": "bạn {name}", "invite": "Thân mời,"},
+    "anhchi":  {"greeting": "Thân gửi {name}", "self": "em",   "signature": "Bền",                 "addr": "{name}",     "invite": "Thân mời,"},  # name ghi dạng "anh ..." / "chị ..."
     "banrieng": {"greeting": "Gửi {given}",     "self": "mình", "signature": "Bền",                 "addr": "bạn {name}", "invite": "Thân mời,"},  # bạn riêng: mình - cậu
 }
 DEFAULT_GROUP = {"greeting": "Gửi {name}", "self": "mình", "signature": "Nguyễn Hữu Bền", "addr": "bạn {name}", "invite": "Thân mời,"}

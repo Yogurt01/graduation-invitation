@@ -26,7 +26,9 @@
       arrive: "Đến trường thì gọi cho {self}, {self} ra đón. Cứ ngồi chờ ở sảnh\u00a0I.",
       closing: "Đến được hay không, nhắn {self} một tiếng là\u00a0được."
     },
-    banbe: { signature: "Bền" },
+    banbe: { signature: "Bền", you: "bạn" },
+    // Anh chị khóa trên: em - anh/chị (danh xưng lấy từ chữ đầu của tên, xem defaultYou)
+    anhchi: { self: "em", you: "anh chị", signature: "Bền" },
     thayco: {
       self: "em",
       you: "thầy cô",
@@ -78,6 +80,29 @@
   function fill(tpl, self, you) {
     return tpl.replace(/\{self\}/g, self).replace(/\{Self\}/g, cap(self))
               .replace(/\{you\}/g, you).replace(/\{You\}/g, cap(you));
+  }
+
+  // Điền mẫu thư (letters.json): {addr}, {you}, {self}. Placeholder đứng đầu câu (đầu dòng, sau . ! ? …) tự viết hoa chữ đầu.
+  // Trả về chuỗi thuần; nơi dùng chỉ gán bằng textContent.
+  function fillLetter(tpl, vars) {
+    return String(tpl).split("\n").map(function (line) {
+      var out = "", last = 0, re = /\{(addr|you|self)\}/g, m;
+      while ((m = re.exec(line))) {
+        out += line.slice(last, m.index);
+        var v = vars[m[1]] || "";
+        if (v && (!out.trim() || /[.!?…]\s*$/.test(out))) v = v.charAt(0).toUpperCase() + v.slice(1);
+        out += v;
+        last = m.index + m[0].length;
+      }
+      return out + line.slice(last);
+    }).join("\n");
+  }
+
+  // Danh xưng mặc định theo nhóm khi cột you trống: anhchi/thayco lấy từ chữ đầu của tên
+  function defaultYou(group, name, fallback) {
+    var m = /^(anh|chị|thầy|cô)(?=\s|$)/i.exec((name || "").trim());
+    if ((group === "anhchi" || group === "thayco") && m) return m[1].toLowerCase();
+    return fallback;
   }
 
   // Gán text, bọc tên riêng (needle đầu tiên tìm thấy, đứng riêng như một từ) trong <span class="name">.
@@ -159,14 +184,14 @@
   function render(guest) {
     var c = pick(guest.group);
     var self = guest.self || c.self;
-    var you = guest.you || c.you;
+    var you = guest.you || defaultYou(guest.group, guest.name, c.you);
 
     var greeting = guest.greeting || c.greeting;
     if (!/[,.:!?…]$/.test(greeting)) greeting += ",";
     setNamed("greeting", greeting, guestNames(guest.name || ""));
     // Hero: "Thân mời," / "Kính mời," và cách gọi khách (cột addr; trống thì theo nhóm)
     var gnm = str(guest.name, 60);
-    var plain = guest.group === "thayco" || guest.group === "giadinh";
+    var plain = guest.group === "thayco" || guest.group === "giadinh" || guest.group === "anhchi";
     var addr = str(guest.addr, 60) || (gnm ? (plain ? gnm : "bạn " + gnm) : "bạn");
     var invite = str(guest.invite, 20) || (guest.group === "thayco" ? "Kính mời," : "Thân mời,");
     setText("invite", invite);

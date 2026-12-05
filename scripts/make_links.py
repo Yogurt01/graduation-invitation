@@ -59,6 +59,9 @@ def infer_you(group, name, greeting):
     if group == "thayco":
         m = re.search(r"\b(thầy|cô)\b", f"{name} {greeting}", re.I)
         return m.group(1).lower() if m else ""
+    if group == "anhchi":
+        m = re.match(r"^(anh|chị)\b", name.strip(), re.I)
+        return m.group(1).lower() if m else ""
     if group == "giadinh":
         low = name.lower()
         for k in KIN:
@@ -153,6 +156,8 @@ def main():
         # Danh xưng người nhận (mọi nhóm): cột you; để trống thì tự suy từ chữ đầu của tên
         # ("thầy …"/"cô …", "bác …", "gia đình …" -> "cả nhà"); không suy được thì dùng mặc định trong js/main.js
         you = r.get("you", "") or infer_you(group, name, greeting)
+        if group == "anhchi" and not re.match(r"^(anh|chị)\b", name, re.I):
+            warns.append(f"Dòng {n} ({name}): nhóm anhchi nên ghi tên dạng 'anh …'/'chị …'")
         if not you and group == "giadinh":
             warns.append(f"Dòng {n} ({name}): không suy được cột you -> thư sẽ viết 'đón người nhà'; điền you (vd. bác, cả nhà) nếu muốn")
         if you:
