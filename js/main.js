@@ -213,6 +213,8 @@
           note: str(d.note, 800),
           self: str(d.self, 12),
           you: str(d.you, 20),
+          addr: str(d.addr, 60),
+          invite: str(d.invite, 20),
           signature: str(d.signature, 80)
         };
         if (!guest.greeting && guest.name) guest.greeting = "Gửi " + guest.name;
