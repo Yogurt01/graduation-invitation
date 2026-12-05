@@ -506,37 +506,59 @@
 
   /* ------------------------------------------------------------------
    * 4b. Khung vòm ở thẻ Hẹn gặp: trình chiếu, mỗi ảnh 4s, crossfade 900ms, zoom chậm (CSS), 5 chấm chọn ảnh.
-   *     Danh sách ảnh: photos.json -> arch.slides. Chỉ tải ảnh kế tiếp trước khi cần; dừng khi thẻ ngoài viewport hoặc tab ẩn.
+   *     Danh sách ảnh: photos.json -> round5.slides (id, w, h, focus/focusX = object-position, fit = cover | contain). Chỉ tải ảnh kế tiếp trước khi cần; dừng khi thẻ ngoài viewport hoặc tab ẩn.
    *     Reduced motion: không zoom (CSS), 6s mỗi ảnh, chỉ fade.
    * ------------------------------------------------------------------ */
   function setupArch(list) {
     var fig = document.querySelector("[data-arch]");
     var frame = fig && fig.querySelector(".arch__frame");
     var dotsBox = fig && fig.querySelector(".arch__dots");
-    var first = frame && frame.querySelector(".arch__img");
+    var first = frame && frame.querySelector(".arch__slide");
     if (!fig || !frame || !dotsBox || !first || !Array.isArray(list)) return;
-    var slides = list.filter(function (x) { return x && /^arch-\d{1,2}$/.test(x.id); }).slice(0, 8);
+    var slides = list.filter(function (x) { return x && /^round5_\d{1,2}$/.test(x.id); }).slice(0, 8);
     if (slides.length < 2) return;
 
     var FADE = 900, HOLD = reduceMQ.matches ? 6000 : 4000;
     var imgs = [first], dots = [], cur = 0, timer = 0, left = HOLD, t0 = 0, running = false, inView = false, token = 0;
-    first.setAttribute("data-i", "0");
+    var pct = function (v, d) { v = Number(v); return isFinite(v) ? Math.max(0, Math.min(100, v)) : d; };
+    function place(slide, sl) {  // object-position theo focus; fit = contain thì thêm nền là chính ảnh phóng to + blur
+      var img = slide.querySelector(".arch__img");
+      img.style.objectPosition = pct(sl.focusX, 50) + "% " + pct(sl.focus, 50) + "%";
+      if (sl.fit === "contain") {
+        slide.classList.add("is-contain");
+        if (!slide.querySelector(".arch__bg")) {
+          var bg = img.cloneNode(false);
+          bg.className = "arch__bg";
+          bg.alt = ""; bg.removeAttribute("loading");
+          bg.setAttribute("aria-hidden", "true");
+          bg.style.objectPosition = "";
+          slide.insertBefore(bg, img);
+        }
+      }
+    }
+    first.querySelector(".arch__img").alt = str(slides[0].alt, 100) || "Bền, ảnh chân dung";
+    place(first, slides[0]);
 
-    function ensure(i) {         // tạo + tải ảnh i nếu chưa có
+    function ensure(i) {         // tạo + tải ảnh i nếu chưa có; trả về slide (div) chứa ảnh
       if (imgs[i]) return imgs[i];
-      var id = slides[i].id;
+      var sl = slides[i], id = sl.id;
+      var w = Number(sl.w) > 0 ? Number(sl.w) : 960, h = Number(sl.h) > 0 ? Number(sl.h) : 960;
+      var box = document.createElement("div");
+      box.className = "arch__slide";
+      box.setAttribute("aria-hidden", "true");
       var im = document.createElement("img");
       im.className = "arch__img";
-      im.alt = str(slides[i].alt, 80) || "Bền, ảnh chân dung";
-      im.width = 380; im.height = 428;
+      im.alt = str(sl.alt, 100) || "Bền, ảnh chân dung";
+      im.width = 480; im.height = Math.round(480 * h / w);
       im.decoding = "async";
-      im.setAttribute("aria-hidden", "true");
-      im.sizes = "260px";
-      im.srcset = "assets/photos/" + id + "-380.webp 380w, assets/photos/" + id + "-760.webp 760w";
-      im.src = "assets/photos/" + id + "-380.webp";
-      frame.appendChild(im);
-      imgs[i] = im;
-      return im;
+      im.sizes = "220px";
+      im.srcset = "assets/photos/" + id + "-480.webp 480w, assets/photos/" + id + "-960.webp 960w";
+      im.src = "assets/photos/" + id + "-480.webp";
+      box.appendChild(im);
+      place(box, sl);
+      frame.appendChild(box);
+      imgs[i] = box;
+      return box;
     }
     function mark() {
       dots.forEach(function (d, k) { d.setAttribute("aria-current", k === cur ? "true" : "false"); });
@@ -544,6 +566,7 @@
     function show(i) {           // chuyển sang ảnh i sau khi ảnh đã tải
       var my = ++token;
       var im = ensure(i);
+      var fg = im.querySelector(".arch__img");
       var go = function () {
         if (my !== token) return;
         var prev = imgs[cur];
@@ -562,8 +585,8 @@
         if (slides.length > 1) ensure((i + 1) % slides.length);   // tải trước đúng 1 ảnh kế tiếp
         left = HOLD; schedule();
       };
-      if (im.complete && im.naturalWidth) go();
-      else { im.addEventListener("load", go, { once: true }); im.addEventListener("error", function () { if (my === token) { left = HOLD; schedule(); } }, { once: true }); }
+      if (fg.complete && fg.naturalWidth) go();
+      else { fg.addEventListener("load", go, { once: true }); fg.addEventListener("error", function () { if (my === token) { left = HOLD; schedule(); } }, { once: true }); }
     }
     function schedule() {
       clearTimeout(timer);
@@ -1435,7 +1458,7 @@
       }
       buildFilm();
       buildMail();
-      if (photos.arch) setupArch(photos.arch.slides);
+      if (photos.round5) setupArch(photos.round5.slides);
       if (photos.audio) setupMusic(photos.audio);
     });
 })();
