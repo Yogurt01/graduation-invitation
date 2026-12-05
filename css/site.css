@@ -470,6 +470,8 @@ a { color: inherit; }
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+.music { transition: opacity .25s ease; }
+.music.is-dim { opacity: .35; }   /* đang nằm trên đồng hồ đếm ngược: mờ để không che số */
 .music:focus-visible { outline-color: var(--copper); }
 .music__bars { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
 .music__bars i {

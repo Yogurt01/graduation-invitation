@@ -416,6 +416,24 @@
     try { off = localStorage.getItem(MUSIC_OFF_KEY) === "1"; } catch (e) { /* chặn lưu trữ: coi như chưa tắt */ }
     btn.hidden = false;
 
+    // Nút cố định không được che số trên đồng hồ đếm ngược (ô "giây" nằm sát nút trên điện thoại): khi hai khung chạm nhau, nút mờ còn 0.35
+    var clockEl = document.querySelector(".meet__clock"), dimRaf = 0;
+    function dimCheck() {
+      dimRaf = 0;
+      var over = false;
+      if (clockEl && clockEl.getClientRects().length) {
+        var a = btn.getBoundingClientRect(), b = clockEl.getBoundingClientRect(), pad = 6;
+        over = a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad;
+      }
+      btn.classList.toggle("is-dim", over);
+    }
+    function dimSoon() { if (!dimRaf) dimRaf = requestAnimationFrame(dimCheck); }
+    if (clockEl) {
+      window.addEventListener("scroll", dimSoon, { passive: true });
+      window.addEventListener("resize", dimSoon);
+      dimCheck();
+    }
+
     var playing = false, resumeOnShow = false, level = MUSIC_LOUD, vol = 0, raf = 0, tmr = 0;
     var ctx = null, gain = null, graphTried = false;
 
