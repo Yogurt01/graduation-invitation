@@ -294,3 +294,33 @@ Nền `--bg #E3E6DC`; nền khối phụ (thông tin, hẹn gặp) `--bg-2 #EEF0
 **Cập nhật nhịp hero (05/12, lần 2).** Ảnh 500ms, lớp tối 600ms (chồng 200ms), chữ viết tay quét 550ms, chữ in 250ms, cách nhau 100ms, bảng thông tin 400ms, rồi gợi ý cuộn (tổng ≈ 4.8s, hằng số `SEQ` trong `js/main.js`). Thay các số 800/1000/900/300/150/500 ở trên.
 
 **Cập nhật khối Bức thư (05/12).** Section `min-height: 100svh`, nền khảm phủ kín mép; desktop cụm thư + ảnh ≈ 90vw x 82svh căn giữa dọc, mobile xếp chồng (16px lề), kính co theo cụm ảnh. Lời tri ân là lá chính (≈1.4 lần, xoay +1.5°, thêm vài dòng đầu thư mờ dần ở đáy); lá Thân gửi nhỏ hơn, xoay -4°, đè góc trên-trái và nằm trên; bỏ chữ ký "Bền" ở cả hai lá rút gọn. Ảnh deco bo 14px, viền 1px rgba(255,255,255,.6) + bóng mềm, không viền trắng kiểu ảnh in; lightbox cũng bo 14px. Viền sáng chạy màu trắng (rgba(255,255,255,.95) mờ dần), theo bo góc từng phần tử. Nút X nằm ngoài thư/ảnh (tròn 44px, viền #EFE8D8, nền rgba(0,0,0,.35) + blur 8px), cách góc 16px; nếu không đủ chỗ thì cố định góc trên-phải màn hình (`.x-fixed`) và hộp chừa 72px phía trên. Mosaic: 45 hàng, 70 cột (ngang) / 26 cột (dọc), ô bo ~18%, khe 2px #D6DACE.
+
+## 16. Trang "Nhắn nhủ" (05/12, thay các khối Hẹn gặp, Nhắn nhủ, Đường đến)
+
+Ba khối cũ gộp thành một `<section class="notes">` (id `notes`) sau Bức thư (và sau dải phim nếu có). Các mô tả về `.meet`, `.route`, `.info`, bảng `.slate`, kính be `.glass-panel` ở các mục trước không còn áp dụng.
+
+- **Khung**: `min-height: 100svh`, nền gradient #070B14 → #000, canvas sao + sao băng dùng lại `createSky` (chỉ chạy khi section trong viewport và tab đang hiện).
+- **Tiêu đề** (Imperial Script, ngà #EFE8D8, {you} #E2665F): "Một chút nhắn nhủ cho {you} vào ngày hôm đó…".
+- **Bố cục**: >= 1024px ba thẻ ngang hàng, cùng chiều cao, khoảng cách 24px; dưới 1024px xếp chồng 1-2-3 (tối đa 560px, giữa trang).
+- **Thẻ 1 (Hẹn gặp)**: "Chỉ cần {you} đến, / vậy là đủ." + ảnh vòm + đồng hồ 4 ô (số 0 đầu) + "Hẹn gặp {you} tại HCMUS." Sau 16:00 06/12/2026: ẩn dòng tiêu đề thẻ và đồng hồ, dòng cuối thành "Cảm ơn {you} đã đến."
+- **Thẻ 2 (Vài điều nhỏ)**: "Khi đến" (điện thoại, câu theo nhóm, số điện thoại là link `tel:`, vùng chạm >= 44px), "Trang phục", nút "Thêm vào lịch" + link "Google Calendar". Không còn dòng "Gửi xe".
+- **Thẻ 3 (Đường đến)**: "HCMUS · 227 Nguyễn Văn Cừ, Quận 5, TP.HCM", nút "Chỉ đường", nhãn "Gửi xe" + 4 link gọn. Không còn nút sao chép địa chỉ.
+- **Kính tối chung cho cả ba thẻ**: nền rgba(255,255,255,.06), `backdrop-filter: blur(16px) saturate(120%)`, viền 1px rgba(255,255,255,.14), `inset 0 1px 0 rgba(255,255,255,.12)`, bo 18px. Chữ #EFE8D8, chữ phụ #B8B2A6, icon và đường kẻ #C2A06A, tên #E2665F. Nút chính nền #EFE8D8 chữ #1D1F1B; nút phụ là link gạch chân. Không hỗ trợ backdrop-filter: nền rgba(20,24,32,.85).
+- **Câu chữ** ({you}, {self} theo khách; đầu câu viết hoa; chỉ `textContent`): "Khi đến" = "Đến cổng trường thì gọi cho {self}, {self} ra đón {you}." (thầy cô thêm "ạ"). Không có `?id=`: {you} = bạn, {self} = mình.
+- **Chân trang** (Cormorant italic, ngà) + "Bền · 06.12.2026" (chữ in nhỏ, giãn chữ). Câu 1: "Thật vinh dự nếu {self} được chụp cùng {you} một tấm hình vào ngày đặc biệt của {self}." Khi {self} là "mình" bỏ {self} đầu câu ("Thật vinh dự nếu được chụp cùng cậu một tấm hình vào ngày đặc biệt của mình."); thầy cô thêm "ạ" cuối câu. Sau 16:00 06/12/2026: "Thật vinh dự vì đã được chụp cùng {you} một tấm hình vào ngày đặc biệt của {self}."
+- **Dải phim "Một vài khung hình"**: chỉ có khi URL có `memory=yogurt01`. Không có (hoặc giá trị khác): `js/main.js` gỡ hẳn `.film` khỏi DOM, không dựng khung, không tải ảnh strip; CSS `html:not(.memory) .film { display: none }` che trước khi JS chạy. Đây chỉ là ẩn, không phải bảo mật.
+- **Địa điểm**: "Sảnh I" đổi thành "HCMUS" ở mọi nơi. Tên đầy đủ "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM" chỉ ghi một lần ở hero; lịch và meta dùng "HCMUS – Trường ĐH Khoa học Tự nhiên, 227 Nguyễn Văn Cừ, Quận 5, TP.HCM".
+
+**Tương phản trên nền sao** (`python3 scripts/check_contrast.py`, thêm các cặp "Nhắn nhủ" và "Chân trang"). Nền thẻ = đáy trời #070B14 + 6% trắng = #161A22; sao sau kính bị blur 16px nên chỉ nâng nền một chút, đo thêm trường hợp rất dư (+8% sao ngà phủ đều, #272A31).
+
+| Cặp | kính #161A22 | kính + sao dư #272A31 | nền dự phòng #12161E | yêu cầu |
+|---|---|---|---|---|
+| chữ ngà #EFE8D8 | 14.28:1 | 11.77:1 | 14.84:1 | 4.5:1 |
+| chữ phụ #B8B2A6 | 8.26:1 | 6.81:1 | 8.59:1 | 4.5:1 |
+| icon, đường kẻ #C2A06A | 7.08:1 | 5.84:1 | 7.36:1 | 3:1 |
+| tên #E2665F (>= 38px) | 5.23:1 | 4.31:1 | 5.43:1 | 3:1 |
+| chữ nút #1D1F1B trên #EFE8D8 | 13.61:1 | | | 4.5:1 |
+
+Đo bằng pixel thật (ẩn chữ trong thẻ, chụp 6 khung hình, lấy điểm sáng nhất kể cả viền và vệt sao): 1440 là (46,49,56), ngà 10.67:1, phụ 6.17:1, đồng 5.29:1, đỏ 3.91:1; 390 là (34,38,47), ngà 12.41:1, phụ 7.18:1, đồng 6.15:1, đỏ 4.54:1. Tất cả đạt.
+
+**Bức thư (sửa nhỏ)**: kính cụm ảnh co sát ảnh, lề trong 20px trên desktop, khoảng thừa mỗi cạnh <= 24px (đo ở 1920, 1440, 1280, 1024, 768, 390, 320). Hộp thư mở cao tối đa 86dvh kể cả khi nút X cố định góc màn hình. Bỏ vạch gợi ý cuộn dưới khối.

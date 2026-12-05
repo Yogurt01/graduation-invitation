@@ -97,6 +97,35 @@ def ratio(a, b):
     return (lb + 0.05) / (la + 0.05)
 
 
+def blend(fg, a, bg):
+    return tuple(round(f * a + b * (1 - a)) for f, b in zip(fg, bg))
+
+
+def hx(rgb):
+    return "#%02X%02X%02X" % rgb
+
+
+# Section Nhắn nhủ: thẻ kính tối rgba(255,255,255,.06) trên đáy trời đêm (#070B14, chỗ sáng nhất của gradient nền).
+# Sao sau kính bị blur 16px nên chỉ còn nâng nền một chút: đo thêm trường hợp rất dư (+8% sao ngà phủ đều sau kính).
+_SKY = hex_rgb("#070B14")
+_GLASS = blend((255, 255, 255), 0.06, _SKY)
+_GLASS_STAR = blend(hex_rgb("#EFE8D8"), 0.08, _GLASS)
+_FALLBACK = blend((20, 24, 32), 0.85, _SKY)  # khi trình duyệt không có backdrop-filter
+NOTES = []
+for _tag, _bg in (("kính", _GLASS), ("kính + sao dư 8%", _GLASS_STAR), ("nền dự phòng không backdrop-filter", _FALLBACK)):
+    NOTES += [
+        (f"Nhắn nhủ ({_tag}): chữ chính ngà #EFE8D8", "#EFE8D8", hx(_bg), False),
+        (f"Nhắn nhủ ({_tag}): chữ phụ #B8B2A6", "#B8B2A6", hx(_bg), False),
+        (f"Nhắn nhủ ({_tag}): icon, đường kẻ #C2A06A — đồ họa 3:1", "#C2A06A", hx(_bg), True),
+        (f"Nhắn nhủ ({_tag}): tên {{you}} #E2665F (tiêu đề >= 38px)", "#E2665F", hx(_bg), True),
+    ]
+NOTES += [
+    ("Nhắn nhủ: chữ nút chính #1D1F1B trên nền nút ngà #EFE8D8", "#1D1F1B", "#EFE8D8", False),
+    ("Chân trang: chữ ngà trên #1D1F1B", "#EFE8D8", "#1D1F1B", False),
+    ("Chân trang: chữ phụ #BDBBA9 trên #1D1F1B", "#BDBBA9", "#1D1F1B", False),
+]
+
+
 def css_filter(gray):
     """gray: giá trị 0..255 sau grayscale(1). Áp contrast rồi brightness như CSS."""
     v = gray / 255
@@ -165,7 +194,7 @@ def main():
     print("## Bảng màu (nền phẳng)")
     print("| Cặp | chữ | nền | tương phản | yêu cầu | |")
     print("|---|---|---|---|---|---|")
-    for n, t, b, large in PALETTE:
+    for n, t, b, large in PALETTE + NOTES:
         r = ratio(hex_rgb(t), hex_rgb(b)); need = 3.0 if large else 4.5
         all_ok &= r >= need
         print(f"| {n} | {t} | {b} | **{r:.2f}:1** | {need}:1 | {'đạt' if r >= need else 'KHÔNG ĐẠT'} |")
