@@ -43,4 +43,4 @@ GROUPS = {
 }
 DEFAULT_GROUP = {"greeting": "Gửi {name}", "self": "mình", "signature": "Nguyễn Hữu Bền", "addr": "bạn {name}", "invite": "Thân mời,"}
 NOTE_MAX_WORDS = 40
-NOTE_MAX_WORDS_BY_GROUP = {"homestay76": 120, "k22": 120, "buddy": 120, "special": 120}   # nhóm có lời nhắn dài hơn; nhóm khác dùng NOTE_MAX_WORDS
+NOTE_MAX_WORDS_BY_GROUP = {"homestay76": 120, "k22": 120, "buddy": 120, "special": 120, "anhchi": 120}   # nhóm có lời nhắn dài hơn; nhóm khác dùng NOTE_MAX_WORDS
