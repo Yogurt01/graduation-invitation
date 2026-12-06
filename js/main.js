@@ -51,6 +51,11 @@
     special: {
       self: "mình",
       you: "cậu"
+    },
+    // Ba mẹ: con - ba mẹ; Hẹn gặp và chân trang có câu riêng (xem renderNotes, closingText)
+    bame: {
+      self: "con",
+      you: "ba mẹ"
     }
   };
 
@@ -136,7 +141,7 @@
       h.hidden = notes.ended;
     }
     var line = field("meet-line");
-    if (line) line.textContent = notes.ended ? "Cảm ơn " + you + " đã đến." : "Hẹn gặp " + you + " tại HCMUS.";
+    if (line) line.textContent = notes.ended ? (notes.group === "bame" ? "Cảm ơn " + you + " đã đến cùng " + notes.self + " hôm nay." : "Cảm ơn " + you + " đã đến.") : "Hẹn gặp " + you + " tại HCMUS.";
     var arrive = field("arrive");
     if (arrive) arrive.textContent = fill(notes.arrive, notes.self, you);
     var closing = field("closing");
@@ -152,6 +157,7 @@
       if (notes.ended) return "Thật vinh dự vì đã được chụp cùng " + you + tail;
       return "Thật vinh dự nếu " + (self === "mình" ? "" : self + " ") + "được chụp cùng " + you + tail;
     }
+    if (g === "bame") return notes.ended ? "Cảm ơn " + you + ", vì hôm nay và vì tất cả." : "Con mong được chụp cùng " + you + " một tấm hình vào ngày đặc biệt này.";
     if (notes.ended && g === "special") return "Cảm ơn " + you + " đã đến, và đã chụp cùng " + self + " một tấm hình vào ngày đặc biệt này.";
     if (notes.ended) return "Cảm ơn " + you + " đã chụp cùng " + self + " một tấm hình vào ngày đặc biệt này.";
     return "Mong được chụp cùng " + you + " một tấm hình vào ngày đặc biệt của\u00a0" + self + ".";

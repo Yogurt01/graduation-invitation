@@ -42,9 +42,9 @@ def slug(text):
     return text
 
 
-def new_id(name, taken):
+def new_id(name, taken, prefix=""):
     words = slug(name).split("-")
-    base = (words[-1] if words and words[-1] else "khach")[:20]
+    base = prefix or (words[-1] if words and words[-1] else "khach")[:20]
     if len(base) < 2:
         base = "khach"
     while True:
@@ -130,7 +130,7 @@ def main():
             warns.append(f"Dòng {n}: id '{gid}' bị trùng -> tạo id mới")
             gid = ""
         if not gid:
-            gid = new_id(name, taken)
+            gid = new_id(name, taken, C.GROUPS.get(r.get("group", ""), {}).get("id_prefix", ""))
             taken.add(gid)
         seen.add(gid)
         r["id"] = gid

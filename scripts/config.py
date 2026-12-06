@@ -38,6 +38,8 @@ GROUPS = {
     "buddy":    {"greeting": "Gửi {given}",     "self": "mình", "you": "cậu", "signature": "Bền", "addr": "bạn {name}", "invite": "Thân mời,"},
     # Khách đặc biệt (một người): như buddy, riêng chân trang sau buổi lễ có thêm "đã đến" (mẫu "special" trong letters.json)
     "special":  {"greeting": "Gửi {given}",     "self": "mình", "you": "cậu", "signature": "Bền", "addr": "bạn {name}", "invite": "Thân mời,"},
+    # Ba mẹ: con - ba mẹ, thư viết trọn trong mẫu "bame" (không dùng cột note); id sinh ra dạng bame-xxxx (id_prefix)
+    "bame":     {"greeting": "Gửi {name}",      "self": "con", "you": "ba mẹ", "signature": "Bền", "addr": "ba mẹ", "invite": "Kính mời,", "id_prefix": "bame"},
 }
 DEFAULT_GROUP = {"greeting": "Gửi {name}", "self": "mình", "signature": "Nguyễn Hữu Bền", "addr": "bạn {name}", "invite": "Thân mời,"}
 NOTE_MAX_WORDS = 40
